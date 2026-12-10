@@ -149,16 +149,11 @@ button { cursor: pointer; }
 @keyframes case-in { from { opacity: 0; } to { opacity: 1; } }
 
 /* sobre */
-.people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 3vw, 32px); }
-.person { position: relative; padding: clamp(24px, 3.4vw, 40px); border: 1.5px solid var(--edge); }
+.person { position: relative; padding: clamp(24px, 3.4vw, 40px); border: 1.5px solid var(--edge); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 24px 24px; }
 .person h3 { margin-top: 28px; font-size: clamp(1.625rem, 2.6vw, 2.25rem); letter-spacing: -.02em; line-height: 1.1; }
 .role { margin-top: 6px; color: var(--muted); font-size: .9375rem; }
 .person p:not(.role) { margin-top: 16px; max-width: 40ch; }
 .avatar { width: 76px; height: 76px; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 2.25rem; line-height: 1; }
-.person-soft { border-radius: 40px; background: var(--tint); }
-.person-soft .avatar { border-radius: 50%; }
-.person-rigid { border-radius: 0; background-color: transparent; background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 24px 24px; }
-.person-rigid .avatar { border-radius: 0; }
 
 /* processo */
 .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
@@ -170,7 +165,6 @@ button { cursor: pointer; }
 .step-both .marker { border-radius: 50% 0 50% 0; }
 .step h3 { font-size: 1.5rem; letter-spacing: -.015em; line-height: 1.2; }
 .step p { margin-top: 10px; color: var(--muted); }
-.step .who { margin-top: 16px; font-size: .875rem; color: var(--fg); }
 
 /* contato */
 .email-box { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); }
@@ -206,7 +200,6 @@ button { cursor: pointer; }
   .marker { top: 0; }
 }
 @media (max-width: 639px) {
-  .people { grid-template-columns: minmax(0, 1fr); }
   .brand-name { font-size: 1.0625rem; }
   .actions .btn { flex: 1 1 100%; }
 }
