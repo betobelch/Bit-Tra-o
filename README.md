@@ -1,4 +1,4 @@
-# Portfólio da empresa (Bit & Traço)
+# Portfólio do Roberto (Bit & Traço)
 
 Site estático de uma página, em português e inglês, com tema claro/escuro e um fundo animado
 ("design vira código"): à esquerda, curvas suaves com pontos de ancoragem como no Figma; à direita,
@@ -22,11 +22,11 @@ Tudo abaixo foi proposto como exemplo e precisa da sua aprovação antes de publ
 | O quê | Onde mudar |
 |---|---|
 | Nome **Bit & Traço** (fictício) | `index.html` (busque por `Bit &amp; Traço`), `assets/js/i18n.js` (títulos e `nav.home`) e o rodapé |
-| E-mail `ola@example.com` (fictício) | `index.html`, no trecho `id="email-addr"` |
+| E-mail de contato (`bittracos@gmail.com`, já definido) | `index.html`, no trecho `id="email-addr"` |
 | Todos os textos em português | `index.html` (atributos `data-i18n`) |
 | Todos os textos em inglês | `assets/js/i18n.js` (objeto `EN`) |
 | Descrições dos cases **AI Code Evaluation** e **AI Skill Tester** | escritas a partir dos nomes; troque pelo que o projeto realmente faz |
-| Iniciais **N** e **R** no lugar de fotos | `index.html`, seção `#sobre` |
+| Inicial **R** no lugar de foto | `index.html`, seção `#sobre` |
 | Formulário sem serviço de envio | `FORM_ENDPOINT` em `assets/js/main.js` |
 
 Não há links externos, preços, prazos de pagamento nem garantias na página, de propósito.
