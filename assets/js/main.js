@@ -2,9 +2,10 @@
 (function () {
   'use strict';
 
-  // Quando tiver um serviço de formulário (Formspree, Getform, Basin...), cole o endereço aqui
-  // e libere o domínio dele em "connect-src" na tag de CSP do index.html.
-  var FORM_ENDPOINT = '';
+  // Endereço do formulário no Formspree, no formato 'https://formspree.io/f/xxxxxxxx'.
+  // Se ficar vazio, o formulário valida os campos e avisa que o envio não está ativo.
+  // O domínio formspree.io já está liberado em "connect-src" na tag de CSP do index.html.
+  var FORM_ENDPOINT = 'https://formspree.io/f/moejlkky';
 
   var BT = window.BT;
   var $ = function (id) { return document.getElementById(id); };
@@ -185,6 +186,10 @@
     });
     if (firstBad) { firstBad.focus(); return; }
 
+    // Campo-isca preenchido = robô. Finge sucesso e não envia nada.
+    var trap = $('f-gotcha');
+    if (trap && trap.value) { form.reset(); showMsg(status, 'form.ok'); return; }
+
     if (!FORM_ENDPOINT) { showMsg(status, 'form.noEndpoint'); return; }
 
     submit.disabled = true;
@@ -195,7 +200,8 @@
       body: JSON.stringify({
         name: fields[0].input.value.trim(),
         email: fields[1].input.value.trim(),
-        message: fields[2].input.value.trim()
+        message: fields[2].input.value.trim(),
+        _gotcha: ''
       })
     }).then(function (res) {
       if (!res.ok) throw new Error('http ' + res.status);

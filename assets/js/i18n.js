@@ -52,24 +52,19 @@
     'tag.frontend': 'front-end',
     'tag.security': 'security',
     'tag.tests': 'tests',
-    'tag.own': 'own project',
-    'tag.ai': 'AI',
-    'tag.code': 'code',
+    'tag.fictional': 'fictional brand',
     'cases.title': 'Projects',
     'cases.lead': 'A few projects that show how I think and work.',
     'cases.tabs': 'Projects',
     'case1.alt': 'Home screen of the Yakisoba Lucky prototype: dark background with a bowl of yakisoba front and center.',
     'case1.kind': 'Restaurant website prototype',
     'case1.d': 'Seven pages: home, menu, product, cart, checkout, confirmation and the design system page.',
-    'case2.alt': 'XSS demo from Secure Code Review: the injected script is shown running inside an isolated frame.',
-    'case2.kind': 'Vulnerable code, fixed and tested',
-    'case2.d': 'Two example flaws, SQL injection and XSS, each with a vulnerable version, a fixed version, automated tests (30 in total) and a report. The presentation page includes an XSS demo isolated in a sandbox.',
-    'case3.alt': 'Illustration of a code snippet with the buggy line marked in red and the fix in green.',
-    'case3.kind': 'Code evaluation with AI',
-    'case3.d': 'A workflow for evaluating code with AI support: find the bug, explain why it happens and suggest the fix.',
-    'case4.alt': 'Illustration of a 0 to 100 gauge next to bars for weighted criteria.',
-    'case4.kind': 'Tests for AI skills',
-    'case4.d': 'A tester that runs cases defined in a file and gives a score from 0 to 100, adding up criteria with different weights.',
+    'case2.alt': 'Top of the Feirinha landing page: the headline “Saiba onde tem feira hoje e quando começa a xepa” (find out where the street market is today and when the xepa starts), two buttons and the first blocks, with the markets open now and the xepa alert.',
+    'case2.kind': 'Landing page for a street-market app',
+    'case2.d': 'A page for a fictional app that finds street markets: what is open now, the week’s schedule by day, the xepa alert and an email waitlist. Markets and times are sample data.',
+    'case3.alt': 'Top of the Barro Vivo landing page: the headline “Uma xícara feita por você. Queimada a 1.240 °C.” (A cup made by you. Fired at 1,240 °C.), the book-a-class button and an illustration of a vase, a bowl and a mug.',
+    'case3.kind': 'Landing page for a ceramics studio',
+    'case3.d': 'A page for a fictional ceramics studio: wheel and hand-building classes, the steps of the two firings, glazes, three plans and frequently asked questions. Prices and classes are sample data.',
     'about.title': 'About me',
     'about.lead': 'I work with clients in Brazil and abroad, in Portuguese and in English.',
     'about.roberto.role': 'Web and Software Developer',
@@ -87,11 +82,16 @@
     'contact.lead': 'Tell me what you need and I will reply by email.',
     'contact.emailLabel': 'Email',
     'contact.copy': 'Copy email',
+    'contact.insta': 'Instagram:',
     'form.name': 'Name',
     'form.email': 'Your email',
     'form.msg': 'About the project',
     'form.msgPh': 'What do you want to build? By when?',
     'form.submit': 'Send message',
+    'nf.meta': 'Page not found — Bit & Traço',
+    'nf.title': 'Page not found.',
+    'nf.lead': 'The address may be wrong or the page may have moved. Go back to the home page to see my work.',
+    'nf.cta': 'Back to home',
     'footer.credit': 'Roberto, web and software developer',
     'theme.toLight': 'Switch to light theme',
     'theme.toDark': 'Switch to dark theme',
@@ -162,10 +162,8 @@
 
   var initial = null;
   try { initial = localStorage.getItem('bt-lang'); } catch (e) { /* ignora */ }
-  if (initial !== 'pt' && initial !== 'en') {
-    var nav = (navigator.languages && navigator.languages[0]) || navigator.language || 'pt';
-    initial = /^pt/i.test(nav) ? 'pt' : 'en';
-  }
+  // Sem escolha salva, o site abre em português, qualquer que seja o idioma do navegador.
+  if (initial !== 'pt' && initial !== 'en') initial = 'pt';
 
   window.BT = { t: t, getLang: function () { return lang; } };
   lang = initial;
