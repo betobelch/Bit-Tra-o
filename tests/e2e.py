@@ -26,6 +26,14 @@ async def canvas_hash(pg):
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch()
+        ENDPOINT='https://formspree.io/f/moejlkky'
+        async def _block_formspree(route): await route.abort()   # nunca falar com o Formspree de verdade
+        _orig_new_context=b.new_context
+        async def _new_context(**kw):
+            c=await _orig_new_context(**kw)
+            await c.route('https://formspree.io/**', _block_formspree)
+            return c
+        b.new_context=_new_context
         # ---------- desktop dark PT ----------
         ctx=await b.new_context(viewport={'width':1440,'height':900}, color_scheme='dark', locale='pt-BR')
         pg=await ctx.new_page()
@@ -94,26 +102,34 @@ async def main():
         check('back to PT', 'Sites desenhados' in await pg.inner_text('h1'))
         # ---------- vitrine de projetos (abas) ----------
         await pg.evaluate("document.querySelector('.showcase').scrollIntoView({block:'center'})"); await pg.wait_for_timeout(300)
-        check('tabs: 4 tabs built, tablist visible', await pg.evaluate("document.querySelectorAll('[role=tab]').length")==4 and await pg.is_visible('.tabs'))
-        check('tabs: first selected, only its panel visible', await pg.evaluate("[...document.querySelectorAll('.case')].map(c=>!c.hidden).join()")=='true,false,false,false' and await pg.get_attribute('#tab-1','aria-selected')=='true')
-        check('tabs: roving tabindex', await pg.evaluate("[...document.querySelectorAll('[role=tab]')].map(t=>t.tabIndex).join()")=='0,-1,-1,-1')
+        check('tabs: 3 tabs built, tablist visible', await pg.evaluate("document.querySelectorAll('[role=tab]').length")==3 and await pg.is_visible('.tabs'))
+        check('tabs: first selected, only its panel visible', await pg.evaluate("[...document.querySelectorAll('.case')].map(c=>!c.hidden).join()")=='true,false,false' and await pg.get_attribute('#tab-1','aria-selected')=='true')
+        check('tabs: roving tabindex', await pg.evaluate("[...document.querySelectorAll('[role=tab]')].map(t=>t.tabIndex).join()")=='0,-1,-1')
         check('tabs: aria links (controls/labelledby)', await pg.evaluate("[...document.querySelectorAll('[role=tab]')].every(t=>document.getElementById(t.getAttribute('aria-controls')).getAttribute('aria-labelledby')===t.id)"))
-        await pg.click('#tab-3'); await pg.wait_for_timeout(300)
-        check('tabs: click switches panel', await pg.is_visible('#case-3') and not await pg.is_visible('#case-1') and await pg.get_attribute('#tab-3','aria-selected')=='true')
-        check('tabs: image of tab 3 loaded', await pg.evaluate("(()=>{const i=document.querySelector('#case-3 img');return i.complete&&i.naturalWidth>0})()"))
-        await pg.focus('#tab-3'); await pg.keyboard.press('ArrowRight'); await pg.wait_for_timeout(200)
-        check('tabs: ArrowRight -> tab 4 selected and focused', await pg.get_attribute('#tab-4','aria-selected')=='true' and await pg.evaluate("document.activeElement.id")=='tab-4')
+        names=await pg.evaluate("[...document.querySelectorAll('[role=tab]')].map(t=>t.textContent).join('|')")
+        check('tabs: names are the 3 landing pages', names=='Yakisoba Lucky|Feirinha|Barro Vivo', names)
+        await pg.click('#tab-2'); await pg.wait_for_timeout(300)
+        check('tabs: click switches panel', await pg.is_visible('#case-2') and not await pg.is_visible('#case-1') and await pg.get_attribute('#tab-2','aria-selected')=='true')
+        check('tabs: image of tab 2 loaded', await pg.evaluate("(()=>{const i=document.querySelector('#case-2 img');return i.complete&&i.naturalWidth>0})()"))
+        await pg.focus('#tab-2'); await pg.keyboard.press('ArrowRight'); await pg.wait_for_timeout(200)
+        check('tabs: ArrowRight -> tab 3 selected and focused', await pg.get_attribute('#tab-3','aria-selected')=='true' and await pg.evaluate("document.activeElement.id")=='tab-3')
         await pg.keyboard.press('ArrowRight'); await pg.wait_for_timeout(200)
         check('tabs: ArrowRight wraps to tab 1', await pg.get_attribute('#tab-1','aria-selected')=='true')
         await pg.keyboard.press('End'); await pg.wait_for_timeout(200)
-        check('tabs: End -> last tab', await pg.get_attribute('#tab-4','aria-selected')=='true')
+        check('tabs: End -> last tab', await pg.get_attribute('#tab-3','aria-selected')=='true')
         await pg.keyboard.press('Home'); await pg.keyboard.press('ArrowLeft'); await pg.wait_for_timeout(200)
-        check('tabs: ArrowLeft wraps to last', await pg.get_attribute('#tab-4','aria-selected')=='true')
+        check('tabs: ArrowLeft wraps to last', await pg.get_attribute('#tab-3','aria-selected')=='true')
+        fict=await pg.evaluate("[...document.querySelectorAll('.case')].every(c=>c.querySelector('.tag-own')&&c.querySelector('.tag-own').textContent==='marca fictícia')")
+        check('cases: every card labelled as fictional brand', fict)
         imgs=await pg.evaluate("[...document.querySelectorAll('.case img')].map(i=>{const p=i.closest('.case');p.hidden=false;const ok=i.complete&&i.naturalWidth>0;p.hidden=!ok&&false;return ok})")
-        check('tabs: all 4 case images load', all(imgs), imgs)
+        check('tabs: all 3 case images load', all(imgs), imgs)
         await pg.click('#tab-1')
         await pg.click('[data-lang="en"]'); await pg.wait_for_timeout(200)
         check('tabs: tablist label translated', await pg.get_attribute('.tabs','aria-label')=='Projects')
+        alts=await pg.evaluate("[...document.querySelectorAll('.case img')].map(i=>i.alt)")
+        check('cases: EN alt + tags translated', 'Top of the Feirinha' in alts[1] and 'Top of the Barro Vivo' in alts[2] and await pg.inner_text('#case-2 .tag-own')=='fictional brand', alts)
+        raw=await pg.evaluate("[...document.querySelectorAll('.case [data-i18n]')].filter(e=>e.textContent===e.getAttribute('data-i18n')).length")
+        check('cases: no raw keys in EN', raw==0)
         await pg.click('[data-lang="pt"]')
         # ---------- form ----------
         await pg.evaluate("document.getElementById('contato').scrollIntoView()")
@@ -123,17 +139,31 @@ async def main():
         await pg.fill('#f-name','Ana'); await pg.fill('#f-email','ana@@x'); await pg.fill('#f-msg','Quero um site.')
         await pg.click('#submit-btn'); await pg.wait_for_timeout(200)
         check('form: invalid email message', 'e-mail válido' in await pg.inner_text('#f-email-err'))
-        await pg.fill('#f-email','ana@exemplo.com'); await pg.click('#submit-btn'); await pg.wait_for_timeout(200)
+        sent0=[]
+        async def ok_fs(route):
+            sent0.append((route.request.url, route.request.method))
+            await route.fulfill(status=200, content_type='application/json', headers={'access-control-allow-origin':'*'}, body='{"ok":true}')
+        await pg.route('https://formspree.io/**', ok_fs)
+        await pg.fill('#f-email','ana@exemplo.com'); await pg.click('#submit-btn'); await pg.wait_for_timeout(500)
         st=await pg.inner_text('#form-status')
-        check('form: honest message when endpoint is empty', 'ainda não está ativo' in st, st)
+        check('form: real page posts to the configured Formspree endpoint (simulated reply)', sent0==[(ENDPOINT,'POST')] and 'enviada' in st, (sent0, st))
         await pg.click('[data-lang="en"]'); await pg.wait_for_timeout(200)
-        check('form status follows language', 'not active yet' in await pg.inner_text('#form-status'))
+        check('form status follows language', 'Message sent' in await pg.inner_text('#form-status'))
         await pg.click('[data-lang="pt"]')
         await pg.screenshot(path=OUT+'d-dark-form-state.png')
         # copy email
         await ctx.grant_permissions(['clipboard-read','clipboard-write'])
         await pg.click('#copy-btn'); await pg.wait_for_timeout(300)
         check('copy email feedback', 'copiado' in (await pg.inner_text('#copy-status')).lower())
+        clip=await pg.evaluate("navigator.clipboard.readText()")
+        check('copied address is the studio email', clip=='bittracos@gmail.com', clip)
+        # ---------- contato: e-mail, Instagram, CSP ----------
+        check('email shown in contact', await pg.inner_text('#email-addr')=='bittracos@gmail.com')
+        ig=await pg.evaluate("[...document.querySelectorAll('a[href*=\"instagram.com\"]')].map(a=>[a.href,a.target,a.rel])")
+        check('instagram links (contact + footer) open safely', len(ig)==2 and all(x[0]=='https://www.instagram.com/bit_tracos/' and x[1]=='_blank' and 'noopener' in x[2] and 'noreferrer' in x[2] for x in ig), ig)
+        csp=await pg.get_attribute('meta[http-equiv="Content-Security-Policy"]','content')
+        check('csp allows only formspree.io for connect-src', "connect-src 'self' https://formspree.io;" in csp and 'unsafe' not in csp, csp)
+        foot=(await pg.inner_text('footer')).upper(); check('no CNPJ/MEI in footer', not re.search(r'\b(CNPJ|MEI)\b', foot))
         # keyboard focus visible
         await pg.goto(URL); await pg.wait_for_timeout(300)
         await pg.evaluate("document.documentElement.style.scrollBehavior='auto'; window.scrollTo(0,0)"); await pg.wait_for_timeout(200)
@@ -146,7 +176,110 @@ async def main():
         # logs
         bad=[l for l in logs if l[0] in ('error','warning','pageerror','requestfailed') or l[0]=='http']
         check('console/network clean (desktop)', not bad, bad)
+
+        # ---------- formulário com endereço do Formspree (simulado: nenhuma chamada real) ----------
+        src=pathlib.Path(__file__).parent.parent/'assets'/'js'/'main.js'
+        src_txt=src.read_text(encoding='utf-8')
+        check('main.js has the Formspree endpoint set', "var FORM_ENDPOINT = '"+ENDPOINT+"';" in src_txt)
+        pf=await ctx.new_page(); sent=[]; flogs=[]
+        pf.on('console', lambda m: flogs.append((m.type,m.text)))
+        async def fake_fs(route):
+            sent.append((route.request.method, route.request.headers, route.request.post_data))
+            await route.fulfill(status=200, content_type='application/json', headers={'access-control-allow-origin':'*'}, body='{"ok":true}')
+        await pf.route('https://formspree.io/**', fake_fs)
+        await pf.goto(URL); await pf.wait_for_timeout(500)
+        await pf.fill('#f-name','Ana'); await pf.fill('#f-email','ana@exemplo.com'); await pf.fill('#f-msg','Quero um site.')
+        await pf.click('#submit-btn'); await pf.wait_for_timeout(600)
+        check('formspree: one POST with JSON body and Accept json', len(sent)==1 and sent[0][0]=='POST' and 'application/json' in sent[0][1].get('accept','') and 'application/json' in sent[0][1].get('content-type',''), sent)
+        check('formspree: body has name, email, message', sent and '"name":"Ana"' in sent[0][2] and '"email":"ana@exemplo.com"' in sent[0][2] and '"message":"Quero um site."' in sent[0][2])
+        check('formspree: body carries empty _gotcha', '"_gotcha":""' in sent[0][2])
+        check('formspree: success message and form cleared', 'enviada' in (await pf.inner_text('#form-status')).lower() and await pf.input_value('#f-name')=='' and not await pf.is_disabled('#submit-btn'))
+        csp_err=[l for l in flogs if 'Content Security Policy' in l[1] or 'Refused to connect' in l[1]]
+        check('formspree: CSP did not block the request', not csp_err, csp_err)
+        # campo-isca: invisível, fora da ordem de tabulação, e preenchido = nenhum envio
+        hp=await pf.evaluate("(()=>{const e=document.getElementById('f-gotcha');const r=e.getBoundingClientRect();return {tab:e.tabIndex,left:r.left,aria:!!e.closest('[aria-hidden=true]'),name:e.name}})()")
+        check('honeypot: offscreen, tabindex -1, aria-hidden, named _gotcha', hp['tab']==-1 and hp['left']<-1000 and hp['aria'] and hp['name']=='_gotcha', hp)
+        before=len(sent)
+        await pf.evaluate("document.getElementById('f-gotcha').value='spam'")
+        await pf.fill('#f-name','Bot'); await pf.fill('#f-email','bot@x.com'); await pf.fill('#f-msg','compre agora')
+        await pf.click('#submit-btn'); await pf.wait_for_timeout(500)
+        check('honeypot: filled field sends nothing', len(sent)==before, len(sent)-before)
+        await pf.evaluate("document.getElementById('f-gotcha').value=''")
+        await pf.unroute('https://formspree.io/**')
+        async def fail_fs(route): await route.fulfill(status=500, headers={'access-control-allow-origin':'*'}, body='{}')
+        await pf.route('https://formspree.io/**', fail_fs)
+        await pf.fill('#f-name','Ana'); await pf.fill('#f-email','ana@exemplo.com'); await pf.fill('#f-msg','Quero um site.')
+        await pf.click('#submit-btn'); await pf.wait_for_timeout(600)
+        check('formspree: server error shows failure message and keeps the text', 'Não foi possível enviar' in await pf.inner_text('#form-status') and await pf.input_value('#f-msg')=='Quero um site.')
+        await pf.close()
+        # ramo sem endereço (main.js alterado só neste teste): aviso honesto, sem chamada
+        import re as _re
+        empty=_re.sub(r"var FORM_ENDPOINT = '[^']*';", "var FORM_ENDPOINT = '';", src_txt)
+        pn=await ctx.new_page(); calls=[]
+        async def fake_main2(route): await route.fulfill(status=200, content_type='application/javascript', body=empty)
+        async def count_fs(route):
+            calls.append(route.request.url); await route.abort()
+        await pn.route('**/assets/js/main.js', fake_main2); await pn.route('https://formspree.io/**', count_fs)
+        await pn.goto(URL); await pn.wait_for_timeout(400)
+        await pn.fill('#f-name','Ana'); await pn.fill('#f-email','ana@exemplo.com'); await pn.fill('#f-msg','Quero um site.')
+        await pn.click('#submit-btn'); await pn.wait_for_timeout(300)
+        check('form: honest message and no request when endpoint is empty', 'ainda não está ativo' in await pn.inner_text('#form-status') and not calls, calls)
+        await pn.close()
         await ctx.close()
+
+        # ---------- idioma padrão, 404, favicon, OG, arquivos de publicação ----------
+        base=URL.rsplit('/',1)[0]
+        ROOT=pathlib.Path(__file__).parent.parent
+        cx=await b.new_context(viewport={'width':1280,'height':800}, locale='en-US')
+        pe=await cx.new_page(); elogs=[]
+        pe.on('console', lambda m: elogs.append((m.type,m.text)))
+        await pe.goto(URL); await pe.wait_for_timeout(500)
+        check('default language is PT even in an English browser', await pe.evaluate("document.documentElement.lang")=='pt-BR' and 'Sites desenhados' in await pe.inner_text('h1'))
+        await pe.click('[data-lang="en"]'); await pe.wait_for_timeout(200)
+        check('chosen EN language still wins', 'Websites designed' in await pe.inner_text('h1'))
+        meta=await pe.evaluate("""()=>{const g=s=>document.querySelector(s);const at=(s,a)=>g(s)&&g(s).getAttribute(a);return {
+          ico:at('link[rel=icon][sizes="32x32"]','href'),
+          svg:at('link[rel=icon][type="image/svg+xml"]','href'),
+          apple:at('link[rel=apple-touch-icon]','href'),
+          og:['og:type','og:title','og:description','og:url','og:image','og:image:width','og:image:height','og:image:alt','og:locale'].map(k=>[k,!!g('meta[property="'+k+'"]')]),
+          tw:at('meta[name="twitter:card"]','content'),
+          canon:at('link[rel=canonical]','href'),
+          ogimg:at('meta[property="og:image"]','content'), ogurl:at('meta[property="og:url"]','content'),
+          themes:[...document.querySelectorAll('meta[name=theme-color]')].map(m=>m.media)}}""")
+        check('head: icons, apple-touch, twitter card', meta['ico']=='favicon.ico' and meta['svg']=='assets/img/favicon.svg' and meta['apple']=='apple-touch-icon.png' and meta['tw']=='summary_large_image', meta)
+        check('head: all OG tags present', all(v for _,v in meta['og']), meta['og'])
+        check('head: canonical/og:url/og:image share one domain token', meta['canon']=='https://any.bittracos.workers.dev/' and meta['ogurl']=='https://any.bittracos.workers.dev/' and meta['ogimg']=='https://any.bittracos.workers.dev/assets/img/og-image.png', meta)
+        check('head: theme-color for light and dark', len(meta['themes'])==2, meta['themes'])
+        dims=await pe.evaluate("""async()=>{const load=s=>new Promise(r=>{const i=new Image();i.onload=()=>r([i.naturalWidth,i.naturalHeight]);i.onerror=()=>r(null);i.src=s});
+          return {og:await load('assets/img/og-image.png'),apple:await load('apple-touch-icon.png'),svg:await load('assets/img/favicon.svg')}}""")
+        check('og-image is 1200x630, apple-touch 180x180, svg favicon loads', dims['og']==[1200,630] and dims['apple']==[180,180] and dims['svg'] is not None, dims)
+        rsp=await pe.request.get(base+'/favicon.ico'); check('favicon.ico served', rsp.ok, rsp.status)
+        await pe.evaluate("localStorage.removeItem('bt-lang')")
+        p4=await cx.new_page(); l4=[]
+        p4.on('console', lambda m: l4.append((m.type,m.text)))
+        await p4.goto(base+'/404.html'); await p4.wait_for_timeout(400)
+        check('404: PT by default, noindex, home link', 'não encontrada' in (await p4.inner_text('h1')).lower() and await p4.get_attribute('meta[name=robots]','content')=='noindex' and await p4.get_attribute('.btn-primary','href')=='/')
+        check('404: stylesheet applied (header sticky)', await p4.evaluate("getComputedStyle(document.querySelector('.site-header')).position")=='sticky')
+        await p4.evaluate("localStorage.setItem('bt-lang','en')"); await p4.reload(); await p4.wait_for_timeout(400)
+        check('404: English when EN was chosen', 'Page not found' in await p4.inner_text('h1') and await p4.evaluate("document.documentElement.lang")=='en' and 'Page not found' in await p4.title())
+        await p4.screenshot(path=OUT+'404-en.png')
+        bad4=[l for l in l4 if l[0] in ('error','warning','pageerror')]
+        check('404: console clean', not bad4, bad4)
+        await p4.close()
+        badE=[l for l in elogs if l[0] in ('error','warning','pageerror')]
+        check('en-US context: console clean', not badE, badE)
+        await cx.close()
+        hdr=(ROOT/'_headers').read_text(encoding='utf-8')
+        mcsp=re.search(r'Content-Security-Policy" content="([^"]+)"', (ROOT/'index.html').read_text(encoding='utf-8')).group(1)
+        hcsp=re.search(r'Content-Security-Policy: (.+)', hdr).group(1).strip()
+        check('_headers CSP = meta CSP + frame-ancestors none', hcsp==mcsp+"; frame-ancestors 'none'", hcsp)
+        need=('X-Content-Type-Options: nosniff','Referrer-Policy:','Permissions-Policy:','Strict-Transport-Security:','#https://:project.pages.dev/*','#  X-Robots-Tag: noindex')
+        active=[l for l in hdr.splitlines() if not l.startswith('#')]
+        check('_headers: security headers on; pages.dev noindex off (commented, ready for the custom domain)', all(k in hdr for k in need) and not any('X-Robots-Tag' in l for l in active))
+        rules=[l for l in hdr.splitlines() if l and not l.startswith(('#',' '))]
+        check('_headers within Cloudflare limits (<=100 rules, lines <=2000)', len(rules)<=100 and max(len(l) for l in hdr.splitlines())<=2000, len(rules))
+        rb=(ROOT/'robots.txt').read_text(encoding='utf-8'); sm=(ROOT/'sitemap.xml').read_text(encoding='utf-8')
+        check('robots.txt and sitemap.xml point to the same host token', 'Sitemap: https://any.bittracos.workers.dev/sitemap.xml' in rb and '<loc>https://any.bittracos.workers.dev/</loc>' in sm)
 
         # ---------- mobile ----------
         for w,hh in [(390,844),(360,740)]:
@@ -182,8 +315,8 @@ async def main():
         ctx=await b.new_context(viewport={'width':1280,'height':800}, java_script_enabled=False, locale='pt-BR')
         pg=await ctx.new_page(); await pg.goto(URL); await pg.wait_for_timeout(500)
         check('no-JS: tablist stays hidden', not await pg.is_visible('.tabs'))
-        vis=[await pg.is_visible(f'#case-{i}') for i in (1,2,3,4)]
-        check('no-JS: all 4 projects visible', all(vis), vis)
+        vis=[await pg.is_visible(f'#case-{i}') for i in (1,2,3)]
+        check('no-JS: all 3 projects visible', all(vis), vis)
         check('no-JS: Portuguese content present', 'Sites desenhados' in await pg.inner_text('h1'))
         await ctx.close()
 
@@ -195,8 +328,8 @@ async def main():
         check('reduced motion: static', a==c)
         check('reduced motion: full curve is drawn (not blank)', await pg.evaluate("(()=>{const c=document.getElementById('bg');const g=c.getContext('2d');const d=g.getImageData(0,0,c.width,c.height).data;let n=0;for(let i=3;i<d.length;i+=4*50) if(d[i]>0) n++;return n})()")>200)
         check('light theme from system preference', await pg.evaluate("document.documentElement.dataset.theme")=='light')
-        check('EN from browser locale en-US', await pg.evaluate("document.documentElement.lang")=='en')
-        await pg.screenshot(path=OUT+'d-light-en-hero.png')
+        check('PT stays default with browser locale en-US', await pg.evaluate("document.documentElement.lang")=='pt-BR')
+        await pg.screenshot(path=OUT+'d-light-hero-browser-enUS.png')
         await ctx.close()
         await b.close()
     print('\nFAILS:',fails)

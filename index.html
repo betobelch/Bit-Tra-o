@@ -3,11 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formspree.io; form-action 'self'; base-uri 'none'">
   <title data-i18n="meta.title">Bit &amp; Traço — desenvolvimento web e software</title>
   <meta name="description" content="Roberto, desenvolvedor web e de software. Sites e sistemas do primeiro rascunho ao ar, para clientes no Brasil e no exterior." data-i18n-attr="content:meta.desc">
   <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://any.bittracos.workers.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bit &amp; Traço">
+  <meta property="og:title" content="Bit &amp; Traço — desenvolvimento web e software">
+  <meta property="og:description" content="Roberto, desenvolvedor web e de software. Sites e sistemas do primeiro rascunho ao ar, para clientes no Brasil e no exterior.">
+  <meta property="og:url" content="https://any.bittracos.workers.dev/">
+  <meta property="og:image" content="https://any.bittracos.workers.dev/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bit &amp; Traço: sites desenhados e programados pela mesma pessoa. Design + código.">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
   <script src="assets/js/theme-init.js"></script>
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="preload" href="assets/fonts/adventor-bold.woff" as="font" type="font/woff" crossorigin>
@@ -125,52 +142,37 @@
             <h3>Yakisoba Lucky</h3>
             <p class="case-kind mono" data-i18n="case1.kind">Protótipo de site para restaurante</p>
             <p data-i18n="case1.d">Sete páginas: home, cardápio, produto, carrinho, checkout, confirmação e a página do design system.</p>
-            <ul class="tags mono"><li class="tag-own" data-i18n="tag.own">projeto próprio</li><li data-i18n="tag.design">design</li><li data-i18n="tag.frontend">front-end</li></ul>
+            <ul class="tags mono"><li class="tag-own" data-i18n="tag.fictional">marca fictícia</li><li data-i18n="tag.design">design</li><li data-i18n="tag.frontend">front-end</li></ul>
           </div>
           </div>
         </article>
         <article class="case" id="case-2">
-          <div class="case-bar mono" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>secure-code-review</span></div>
+          <div class="case-bar mono" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>feirinha</span></div>
           <div class="case-main">
           <figure class="case-shot">
-            <img src="assets/img/cases/secure-code-review.webp" width="1200" height="750" decoding="async"
-                 alt="Demonstração de XSS do Secure Code Review: o script injetado aparece rodando dentro de um quadro isolado." data-i18n-attr="alt:case2.alt">
+            <img src="assets/img/cases/feirinha.webp" width="1200" height="750" decoding="async"
+                 alt="Topo da landing page do Feirinha: o título “Saiba onde tem feira hoje e quando começa a xepa”, dois botões e os primeiros blocos, com as feiras abertas agora e o aviso de xepa." data-i18n-attr="alt:case2.alt">
           </figure>
           <div class="case-body">
-            <h3>Secure Code Review</h3>
-            <p class="case-kind mono" data-i18n="case2.kind">Código vulnerável, corrigido e testado</p>
-            <p data-i18n="case2.d">Dois exemplos de falha, SQL Injection e XSS, cada um com a versão vulnerável, a versão corrigida, testes automatizados (30 no total) e um relatório. A página de apresentação traz uma demonstração de XSS isolada em sandbox.</p>
-            <ul class="tags mono"><li class="tag-own" data-i18n="tag.own">projeto próprio</li><li data-i18n="tag.security">segurança</li><li data-i18n="tag.tests">testes</li></ul>
+            <h3>Feirinha</h3>
+            <p class="case-kind mono" data-i18n="case2.kind">Landing page de app de feiras livres</p>
+            <p data-i18n="case2.d">Página de um app fictício para achar feiras livres: o que está aberto agora, a agenda da semana por dia, o aviso de xepa e uma lista de espera por e-mail. Feiras e horários são dados de exemplo.</p>
+            <ul class="tags mono"><li class="tag-own" data-i18n="tag.fictional">marca fictícia</li><li data-i18n="tag.design">design</li><li data-i18n="tag.frontend">front-end</li></ul>
           </div>
           </div>
         </article>
         <article class="case" id="case-3">
-          <div class="case-bar mono" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>ai-code-evaluation</span></div>
+          <div class="case-bar mono" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>barro-vivo</span></div>
           <div class="case-main">
           <figure class="case-shot">
-            <img src="assets/img/cases/ai-code-evaluation.svg" width="1200" height="750" decoding="async"
-                 alt="Ilustração de um trecho de código com a linha do bug marcada em vermelho e a correção em verde." data-i18n-attr="alt:case3.alt">
+            <img src="assets/img/cases/barro-vivo.webp" width="1200" height="750" decoding="async"
+                 alt="Topo da landing page do Barro Vivo: o título “Uma xícara feita por você. Queimada a 1.240 °C.”, o botão para reservar aula e a ilustração de um vaso, uma tigela e uma caneca." data-i18n-attr="alt:case3.alt">
           </figure>
           <div class="case-body">
-            <h3>AI Code Evaluation</h3>
-            <p class="case-kind mono" data-i18n="case3.kind">Avaliação de código com IA</p>
-            <p data-i18n="case3.d">Um fluxo para avaliar código com apoio de IA: encontrar o bug, explicar o motivo e propor a correção.</p>
-            <ul class="tags mono"><li data-i18n="tag.ai">IA</li><li data-i18n="tag.code">código</li></ul>
-          </div>
-          </div>
-        </article>
-        <article class="case" id="case-4">
-          <div class="case-bar mono" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>ai-skill-tester</span></div>
-          <div class="case-main">
-          <figure class="case-shot">
-            <img src="assets/img/cases/ai-skill-tester.svg" width="1200" height="750" decoding="async"
-                 alt="Ilustração de um medidor de 0 a 100 ao lado de barras de critérios com pesos." data-i18n-attr="alt:case4.alt">
-          </figure>
-          <div class="case-body">
-            <h3>AI Skill Tester</h3>
-            <p class="case-kind mono" data-i18n="case4.kind">Testes para skills de IA</p>
-            <p data-i18n="case4.d">Um testador que roda casos definidos em um arquivo e dá uma nota de 0 a 100, somando critérios com pesos diferentes.</p>
-            <ul class="tags mono"><li data-i18n="tag.ai">IA</li><li data-i18n="tag.tests">testes</li></ul>
+            <h3>Barro Vivo</h3>
+            <p class="case-kind mono" data-i18n="case3.kind">Landing page de ateliê de cerâmica</p>
+            <p data-i18n="case3.d">Página de um ateliê fictício de cerâmica: aulas de torno e modelagem, as etapas das duas queimas, esmaltes, três planos e perguntas frequentes. Preços e turmas são de exemplo.</p>
+            <ul class="tags mono"><li class="tag-own" data-i18n="tag.fictional">marca fictícia</li><li data-i18n="tag.design">design</li><li data-i18n="tag.frontend">front-end</li></ul>
           </div>
           </div>
         </article>
@@ -235,6 +237,7 @@
               <button type="button" class="btn btn-small" id="copy-btn" data-i18n="contact.copy">Copiar e-mail</button>
             </p>
             <p class="status" id="copy-status" role="status" aria-live="polite"></p>
+            <p class="social mono"><span data-i18n="contact.insta">Instagram:</span> <a href="https://www.instagram.com/bit_tracos/" target="_blank" rel="noopener noreferrer">@bit_tracos</a></p>
           </div>
         </div>
 
@@ -254,6 +257,10 @@
             <textarea id="f-msg" name="message" rows="5" required maxlength="3000" placeholder="O que você quer criar? Para quando?" data-i18n-attr="placeholder:form.msgPh"></textarea>
             <p class="field-error" id="f-msg-err" hidden></p>
           </div>
+          <div class="hp" aria-hidden="true">
+            <label for="f-gotcha">Não preencha este campo</label>
+            <input id="f-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+          </div>
           <div class="form-actions">
             <button type="submit" class="btn btn-primary" id="submit-btn" data-i18n="form.submit">Enviar mensagem</button>
             <p class="status" id="form-status" role="status" aria-live="polite"></p>
@@ -267,6 +274,7 @@
     <div class="wrap footer-row mono">
       <p>© <span id="year">2026</span> Bit &amp; Traço</p>
       <p data-i18n="footer.credit">Roberto, desenvolvedor web e software</p>
+      <p><a href="https://www.instagram.com/bit_tracos/" target="_blank" rel="noopener noreferrer">Instagram @bit_tracos</a></p>
     </div>
   </footer>
 
