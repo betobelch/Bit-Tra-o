@@ -38,7 +38,7 @@ Preços, prazos de pagamento e garantias não aparecem na página, de propósito
   página aparecer para o tema não "piscar".
 - **Fundo animado:** `assets/js/bg.js` (canvas). Move-se sozinho, tem botão de pausa e começa pausado
   para quem pediu "reduzir movimento" no sistema.
-- **Projetos:** vitrine com abas (setas, Home e End trocam de aba). Sem JavaScript, os seis projetos aparecem
+- **Projetos:** vitrine com abas (setas, Home e End trocam de aba). Sem JavaScript, os sete projetos aparecem
   um embaixo do outro. Para adicionar um projeto, copie um bloco `<article class="case" id="case-N">` no `index.html`
   e as chaves `caseN.*` no `i18n.js`; a aba é criada sozinha, com o título (`<h3>`) do card como nome.
 - **Cores:** variáveis no começo de `assets/css/styles.css`. O laranja é `#FF5A1F`. No tema claro, textos
@@ -66,7 +66,7 @@ O site está no Cloudflare Workers, no projeto **any**: https://any.bittracos.wo
 
 1. Se o endereço mudar, troque `any.bittracos.workers.dev` em `index.html`, `robots.txt` e `sitemap.xml` antes de subir.
 2. Suba só o que o site usa: `index.html`, `404.html`, `_headers`, `robots.txt`, `sitemap.xml`, `favicon.ico`,
-   `apple-touch-icon.png` e a pasta `assets/`. A pasta `tests/` e este README não precisam ir ao ar.
+   `apple-touch-icon.png` e as pastas `assets/` e `demos/`. As pastas `tests/` e `tools/` e este README não precisam ir ao ar.
 3. Depois de publicar, confira: o site abre, o formulário envia, `/qualquer-coisa` mostra a página 404 e o
    cabeçalho `content-security-policy` aparece nas respostas.
 
@@ -87,10 +87,33 @@ Enquanto `FORM_ENDPOINT` estiver vazio, o formulário valida os campos e avisa q
   Bit & Traço, gerado em 16/12/2026; a plataforma de cursos mostra o protótipo, com nome e dados provisórios.
 
 - `yakisoba-lucky.webp`, `feirinha.webp` e `barro-vivo.webp`: capturas do topo de cada landing page (1200×750).
-- **Feirinha** e **Barro Vivo** foram capturadas com fontes substitutas (Inter, DejaVu Sans Mono, GFS Baskerville),
-  porque as fontes originais do Google Fonts não estavam acessíveis na hora da captura. Para ficar fiel, abra a
+- `farol.webp`: o painel do Farol desenhado no navegador com uma sessão de exemplo (o app real é para Windows).
+- `barro-vivo.webp` foi refeita com as fontes originais. **Feirinha** ainda está com fontes substitutas (Inter e
+  DejaVu Sans Mono), porque as do Google Fonts não estavam acessíveis na hora da captura. Para ficar fiel, abra a
   página no navegador, tire uma captura do topo e troque o arquivo (mesmo nome, 1200×750).
-- Os cards são rotulados "marca fictícia" (Sol da Vila, Yakisoba Lucky, Feirinha e Barro Vivo são marcas de exemplo) ou "dados fictícios" (plataforma de cursos). O auditor não leva rótulo: é uma ferramenta real.
+- Os cards são rotulados "marca fictícia" (Sol da Vila, Yakisoba Lucky, Feirinha e Barro Vivo são marcas de exemplo) ou "dados fictícios" (plataforma de cursos). O auditor e o Farol não levam rótulo: são ferramentas reais.
+
+## Demos dos projetos
+
+A pasta `demos/` tem versões navegáveis de quatro projetos, abertas pelos botões dos cards:
+
+| Endereço | De onde vem |
+|---|---|
+| `/demos/sol-da-vila/` e `/demos/roda-livre/` | `Projetos/modelo-site-negocios/site` e `site-bicicletaria` |
+| `/demos/plataforma-de-cursos/` | `Projetos/ead-piloto/prototipo` |
+| `/demos/barro-vivo/` | `barro-vivo-main/barro-vivo.html` |
+
+Não edite `demos/` à mão (só `demos/demo.css`). Depois de mudar um projeto, rode `node tools/montar-demos.mjs`
+dentro desta pasta: ele copia tudo de novo, põe a faixa "Demonstração · dados fictícios" com o link de volta,
+marca as páginas como `noindex` e tira o script inline do Barro Vivo.
+
+- **Fora do Google:** as demos têm marcas, endereços e telefones inventados. `_headers` manda `X-Robots-Tag: noindex`
+  em `/demos/*`, e cada página tem `<meta name="robots" content="noindex">`.
+- **Segurança:** cada demo tem a sua política de conteúdo em `_headers`, mais aberta que a do site só no que ela usa:
+  estilos inline (as três), o mapa do Google (modelo de site) e o Google Fonts (Barro Vivo). Scripts inline continuam bloqueados.
+- **Só GitHub:** o Farol é um app de Windows e tem só o link do repositório. O auditor ainda não tem link: o repositório
+  dele (`betobelch/auditor-sites`) é privado.
+- O endereço `any.bittracos.workers.dev` também aparece em `tools/montar-demos.mjs` (`URL_SITE`): troque quando houver domínio.
 
 ## Quando comprar o domínio
 

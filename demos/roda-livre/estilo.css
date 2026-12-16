@@ -1,0 +1,200 @@
+/* IDEIA   a fachada de um comércio de bairro: letreiro pintado, toldo, vitrine, calçadão
+   CORES   vêm do config.json: --parede, --toldo, --cartaz, --fundo, --texto
+   LETRAS  Letreiro (pintada, placa ou elegante) + Figtree no texto */
+@font-face { font-family: "Figtree"; font-weight: 300 900; font-display: swap; src: url("fontes/texto.woff2") format("woff2"); }
+
+*, *::before, *::after { box-sizing: border-box; }
+* { min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 20px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--fundo); color: var(--texto); font: 17px/1.55 "Figtree", "Segoe UI", system-ui, sans-serif; overflow-x: clip; }
+h1, h2, h3, p, ul, address { margin: 0; }
+ul { padding: 0; list-style: none; }
+address { font-style: normal; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+html:not(.com-js) .so-com-js { display: none; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+.centro { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 48px); }
+.pular { position: absolute; left: 16px; top: -60px; z-index: 20; padding: 10px 16px; background: var(--texto); color: var(--fundo); }
+.pular:focus { top: 8px; }
+
+h2 { font: 400 clamp(34px, 5vw, 56px)/1.08 "Letreiro", Georgia, serif; text-wrap: balance; overflow-wrap: break-word; }
+.letra-placa h2 { font-size: clamp(27px, 4vw, 46px); line-height: 1.1; }
+h3 { font-size: 22px; line-height: 1.25; font-weight: 800; }
+
+/* Botões */
+.botao { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 50px; padding: 10px 22px; border: 0; border-radius: 8px; background: var(--toldo); color: var(--sobre-toldo); font: 700 17px/1.2 "Figtree", "Segoe UI", sans-serif; text-decoration: none; cursor: pointer; transition: background-color .15s; }
+.botao:hover { background: var(--toldo-sombra); color: #fff; }
+.botao:active { transform: translateY(1px); }
+.botao.pequeno { min-height: 44px; padding: 8px 16px; font-size: 16px; }
+.botao.contorno { background: none; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
+.botao.contorno:hover { background: rgb(0 0 0 / .08); }
+.botao.claro { background: var(--fundo); color: var(--texto); }
+.botao.claro:hover { background: var(--texto); color: var(--fundo); }
+.icone { width: 20px; height: 20px; flex: none; }
+.acoes { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Topo */
+.topo { display: flex; align-items: center; gap: 12px 32px; padding-block: 10px; }
+.marca { font: 400 24px/1.1 "Letreiro", Georgia, serif; text-decoration: none; color: var(--toldo-texto); }
+.letra-placa .marca { font-size: 20px; }
+.topo nav { display: flex; gap: 4px 26px; margin-left: auto; }
+.topo nav a { padding: 10px 0; font-weight: 600; text-decoration: none; }
+.topo nav a:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+
+/* Fachada */
+.fachada { background: var(--parede); color: var(--sobre-parede); }
+.letreiro { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 20px 56px; align-items: end; padding-block: clamp(28px, 4vw, 52px) clamp(26px, 3vw, 40px); }
+.letreiro h1 { container-type: inline-size; --letra: .66; }
+.letra-placa .letreiro h1 { --letra: .82; }
+.nome { display: block; font: 400 min(clamp(56px, 10vw, var(--teto)), 100cqw / (var(--maior) * var(--letra)))/.98 "Letreiro", Georgia, serif; letter-spacing: -.01em; text-wrap: balance; overflow-wrap: break-word; }
+.letra-placa .nome { font-size: min(clamp(46px, 8.4vw, var(--teto) * .85), 100cqw / (var(--maior) * var(--letra))); letter-spacing: -.02em; }
+.chamada { display: block; margin-top: 16px; font-size: clamp(20px, 2.2vw, 27px); font-weight: 800; line-height: 1.2; }
+.convite { display: grid; gap: 20px; font-size: 18px; }
+.toldo { display: block; width: 100%; height: 84px; position: relative; z-index: 1; filter: drop-shadow(0 8px 0 rgb(0 0 0 / .16)); }
+.simbolos { position: absolute; }
+.loja { display: grid; grid-template-columns: minmax(0, 1fr) 196px minmax(0, 1fr); gap: 28px; align-items: end; margin-top: -30px; }
+.janela { height: 266px; border: 10px solid #fff; border-bottom-width: 16px; background: var(--interior); overflow: hidden; }
+.janela svg, .janela img { display: block; width: 100%; height: 100%; }
+.janela img { object-fit: cover; }
+.loja.com-foto { grid-template-columns: minmax(0, 1fr) 196px; }
+.loja.com-foto .segunda { display: none; }
+.loja.com-foto .janela { height: 340px; }
+.porta { position: relative; height: 292px; border: 10px solid #fff; border-bottom: 0; background: var(--toldo); }
+.porta::before { content: ""; position: absolute; inset: 14px 14px 56px; background: linear-gradient(115deg, transparent 42%, rgb(255 255 255 / .1) 42% 58%, transparent 58%), var(--interior); }
+.porta::after { content: ""; position: absolute; right: 3px; top: 58%; width: 8px; height: 44px; border-radius: 4px; background: #fff; }
+.plaquinha { position: absolute; z-index: 1; left: 22px; right: 22px; top: 92px; padding: 12px 8px; border-radius: 6px; background: var(--cartaz); color: var(--sobre-cartaz); text-align: center; text-decoration: none; line-height: 1.25; }
+.plaquinha::before { content: ""; position: absolute; left: 50%; top: -23px; width: 46px; height: 46px; margin-left: -23px; border: solid #fff; border-width: 2px 0 0 2px; transform: rotate(45deg); z-index: -1; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.plaquinha b { display: block; font-size: 19px; font-weight: 800; }
+.plaquinha span { display: block; font-size: 15px; font-weight: 600; }
+.calcada { display: block; width: 100%; height: 56px; }
+
+/* Seções */
+section { padding-block: clamp(56px, 7vw, 96px); }
+.parede { background: var(--parede); color: var(--sobre-parede); }
+.cabecalho { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 14px 56px; align-items: end; margin-bottom: 40px; }
+
+/* Cartazes de preço */
+.cartazes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 24px; margin-bottom: 56px; }
+.cartaz { display: flex; flex-direction: column; align-items: center; padding: 24px 20px 22px; background: var(--cartaz); color: var(--sobre-cartaz); text-align: center; transform: rotate(-.7deg); }
+.cartaz:nth-child(even) { transform: rotate(.8deg); }
+.cartaz h3 { font-size: 24px; }
+.preco { margin: 10px 0 8px; font: 400 clamp(72px, 8vw, 104px)/.95 "Letreiro", Georgia, serif; color: var(--preco-cartaz); white-space: nowrap; }
+.letra-placa .preco { font-size: clamp(62px, 7vw, 88px); }
+.preco span { font-size: .26em; vertical-align: 1.9em; margin-right: .2em; }
+.preco sup { font-size: .36em; vertical-align: 1.25em; line-height: 0; }
+.preco-texto { margin: 18px 0; font: 400 34px/1 "Letreiro", Georgia, serif; color: var(--preco-cartaz); }
+.cartaz p:not(.preco, .preco-texto) { max-width: 26ch; }
+.cartaz .botao { margin-top: auto; }
+.cartaz .botao { translate: 0 4px; }
+.cartaz p + .botao { margin-top: 16px; }
+
+/* Cardápio */
+.categorias { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 48px 48px; }
+.categorias h3 { padding-bottom: 12px; border-bottom: 3px solid var(--toldo); font-size: 24px; }
+.itens li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--linha); }
+.itens strong { display: block; font-weight: 700; line-height: 1.3; }
+.itens span { display: block; font-size: 15.5px; line-height: 1.4; color: var(--suave); }
+.itens b { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.com-js .itens li[data-item] { grid-template-columns: minmax(0, 1fr) auto 44px; }
+.quantidade { display: contents; }
+.quantidade button { width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--toldo); color: var(--sobre-toldo); font: 700 24px/1 "Figtree", sans-serif; cursor: pointer; }
+.quantidade button:hover { background: var(--toldo-sombra); color: #fff; }
+.com-js .itens li.escolhido { grid-template-columns: minmax(0, 1fr) auto 44px 26px 44px; gap: 8px; background: color-mix(in srgb, var(--cartaz) 32%, var(--fundo)); box-shadow: -10px 0 0 color-mix(in srgb, var(--cartaz) 32%, var(--fundo)), 10px 0 0 color-mix(in srgb, var(--cartaz) 32%, var(--fundo)); }
+.quantidade output { text-align: center; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+/* Serviços */
+.servicos { border-top: 3px solid var(--toldo); }
+.servicos li { display: grid; grid-template-columns: minmax(0, 1fr) 150px auto; gap: 8px 32px; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--linha); }
+.servicos li p { color: var(--suave); }
+.servicos .valor { text-align: right; }
+.servicos .valor b { display: block; font-size: 20px; color: var(--texto); white-space: nowrap; }
+.servicos .valor span { font-size: 15.5px; }
+
+/* Sobre */
+.sobre { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 64px; }
+.sobre .texto { display: grid; gap: 14px; font-size: 19px; }
+.sobre img { grid-column: 1 / -1; width: 100%; aspect-ratio: 16 / 7; object-fit: cover; border: 10px solid #fff; }
+.numeros { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 28px 48px; margin-top: 16px; }
+.numeros li { padding-top: 16px; border-top: 3px solid currentColor; }
+.numeros b { display: block; font: 400 clamp(44px, 5vw, 64px)/1.05 "Letreiro", Georgia, serif; }
+.letra-placa .numeros b { font-size: clamp(36px, 4.4vw, 54px); }
+
+/* Fotos */
+.fotos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+.fotos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+
+/* Perguntas */
+.duas-colunas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: 28px 56px; align-items: start; }
+.perguntas { border-top: 3px solid var(--toldo); }
+details { border-bottom: 1px solid var(--linha); }
+summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; font-size: 20px; font-weight: 700; line-height: 1.3; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-size: 28px; line-height: 1; color: var(--toldo-texto); }
+details[open] summary::after { content: "−"; }
+details p { padding-bottom: 20px; max-width: 62ch; }
+
+/* Contato */
+.contato { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px 64px; align-items: start; }
+.contato address { margin: 24px 0 10px; font-size: 23px; font-weight: 700; line-height: 1.4; }
+.contato .acoes { margin-top: 24px; }
+.placa-horarios { padding: 28px 28px 24px; background: var(--cartaz); color: var(--sobre-cartaz); border: 8px solid #fff; }
+.placa-horarios table { width: 100%; margin-top: 12px; border-collapse: collapse; }
+.placa-horarios th, .placa-horarios td { padding: 10px 0; border-bottom: 1px solid rgb(0 0 0 / .16); vertical-align: top; }
+.placa-horarios th { padding-right: 16px; text-align: left; font-weight: 500; }
+.placa-horarios td { text-align: right; }
+.placa-horarios .hoje th, .placa-horarios .hoje td { font-weight: 800; }
+.placa-horarios p { margin-top: 14px; font-size: 16px; }
+.mapa { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 32px; padding: 24px 28px; background: var(--fundo); color: var(--texto); }
+.mapa .acoes { margin: 0; }
+.mapa iframe { display: block; flex: 1 0 100%; width: 100%; height: 380px; border: 0; }
+
+/* Rodapé e pedido */
+footer { background: #23201e; color: #fff; }
+footer .centro { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 40px; padding-block: 32px; font-size: 16px; }
+footer a { display: inline-block; padding: 8px 0; margin-right: 22px; }
+.pedido { position: sticky; bottom: 0; z-index: 10; background: var(--texto); color: var(--fundo); }
+.pedido .centro { display: flex; align-items: center; gap: 12px 20px; padding-block: 12px; }
+.pedido p { margin-right: auto; font-size: 18px; line-height: 1.3; }
+.pedido b { white-space: nowrap; }
+.limpar { min-height: 44px; padding: 0 8px; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+
+@media (max-width: 900px) {
+  .letreiro, .cabecalho, .sobre, .duas-colunas, .contato { grid-template-columns: minmax(0, 1fr); }
+  .letreiro { gap: 18px; }
+  .cabecalho { margin-bottom: 32px; }
+  .loja { grid-template-columns: minmax(0, 1fr) 176px; gap: 18px; }
+  .loja .segunda { display: none; }
+  .loja.com-foto { grid-template-columns: minmax(0, 1fr) 176px; }
+}
+@media (max-width: 640px) {
+  body { font-size: 16.5px; }
+  .topo { flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; padding-bottom: 4px; }
+  .topo nav { order: 3; width: 100%; margin: 0; justify-content: space-between; gap: 0 14px; overflow-x: auto; }
+  .topo nav a { white-space: nowrap; }
+  .loja { grid-template-columns: minmax(0, 1fr) 142px; gap: 12px; }
+  .loja.com-foto { grid-template-columns: minmax(0, 1fr) 142px; }
+  .janela, .loja.com-foto .janela { height: 206px; }
+  .porta { height: 228px; }
+  .plaquinha { left: 8px; right: 8px; top: 74px; padding: 10px 4px; }
+  .plaquinha b { font-size: 17px; }
+  .plaquinha span { font-size: 14px; }
+  .convite .botao, .contato > div:first-child .botao { width: 100%; }
+  .servicos li { grid-template-columns: minmax(0, 1fr) auto; }
+  .servicos li > div { grid-column: 1 / -1; }
+  .servicos .valor { text-align: left; }
+  .placa-horarios { padding: 20px 18px; }
+  .mapa { padding: 20px 18px; }
+  .pedido .botao { min-height: 46px; padding: 8px 14px; }
+  .pedido .centro { gap: 8px; }
+  .pedido p { font-size: 16px; }
+  .pedido p span { display: block; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+@media print {
+  .topo nav, .acoes, .pedido, .calcada, .quantidade { display: none !important; }
+}

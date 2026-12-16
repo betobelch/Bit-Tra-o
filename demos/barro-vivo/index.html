@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barro Vivo — Ateliê de cerâmica em São Paulo</title>
+<meta name="description" content="Aulas de torno e modelagem manual para iniciantes, em turmas de até 8 pessoas. Projeto de exemplo com marca fictícia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+/* Barro Vivo — landing page de exemplo
+   Tokens: troque --accent para mudar a cor forte da página inteira. */
+:root {
+  --ground: #E8EDEB;
+  --ink: #0F1A19;
+  --muted: #3F5250;
+  --line: #C2CEC9;
+  --panel: #F4F7F6;
+  --field-border: #9AABA5;
+  --accent: #1C3FBF;
+
+  --glaze-celadon: #9CC0AB;
+  --glaze-cobalt: #1F3C9E;
+  --glaze-cobalt-rim: #3858C4;
+  --glaze-tenmoku: #2A1B14;
+
+  --display: 'Instrument Serif', Georgia, serif;
+  --body: 'Hanken Grotesk', system-ui, sans-serif;
+  --mono: 'DM Mono', ui-monospace, monospace;
+
+  --gutter: clamp(16px, 4vw, 48px);
+  --section-y: clamp(56px, 8vw, 104px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  font-family: var(--body);
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--ground);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+h1, h2, h3, p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid #7F9BFF;
+  outline-offset: 3px;
+}
+
+/* Estrutura */
+.wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+.section { padding: var(--section-y) 0; }
+.section--ruled { border-top: 1px solid var(--line); }
+
+/* Tipografia */
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+.h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(36px, 4.8vw, 60px);
+  line-height: 1.02;
+  max-width: 760px;
+  margin-bottom: 48px;
+  text-wrap: balance;
+}
+.h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1.1;
+}
+.mono-label {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Botões */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 24px;
+  border-radius: 6px;
+  font-family: var(--body);
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+}
+.btn--primary { background: var(--accent); color: #fff; min-height: 56px; padding: 0 30px; font-size: 18px; }
+.btn--outline { border-color: var(--ink); color: var(--ink); background: transparent; }
+.btn--white { background: #fff; color: var(--ink); }
+
+/* Cabeçalho */
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 32px;
+  padding: 20px 0;
+}
+.logo {
+  font-family: var(--display);
+  font-size: 34px;
+  line-height: 1;
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 28px;
+  font-size: 16px;
+}
+.nav a {
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.nav .btn { min-height: 44px; padding: 0 20px; font-size: 16px; }
+
+/* Abertura */
+.hero { padding-bottom: var(--section-y); }
+.hero__grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 48px 56px;
+  padding-top: clamp(32px, 6vw, 72px);
+}
+.hero__text {
+  flex: 1 1 520px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.hero__title {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(48px, 7.2vw, 96px);
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.hero__title em { font-style: italic; color: var(--accent); }
+.hero__lead { max-width: 560px; font-size: 20px; color: var(--muted); }
+.hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+.hero__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 17px;
+  font-weight: 500;
+}
+.hero__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+/* Peças em CSS (tamanhos em % para escalar com a coluna) */
+.hero__art { flex: 1 1 360px; min-width: 0; max-width: 520px; }
+.shelf {
+  display: flex;
+  align-items: flex-end;
+  gap: 3%;
+  width: 100%;
+  padding-right: 6%;
+  border-bottom: 2px solid var(--ink);
+}
+.hero__caption { margin-top: 12px; font-size: 12px; letter-spacing: 0.08em; }
+
+.vase { width: 25%; display: flex; flex-direction: column; align-items: center; }
+.vase__neck {
+  width: 38%;
+  aspect-ratio: 38 / 36;
+  background: var(--glaze-celadon);
+  border-radius: 22% 22% 0 0;
+  margin-bottom: -6%;
+}
+.vase__body {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.2;
+  background: var(--glaze-celadon);
+  border-radius: 50% 50% 44% 44% / 56% 56% 40% 40%;
+}
+.vase__shine {
+  position: absolute;
+  left: 16%; top: 22%;
+  width: 11%; height: 38%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.32);
+}
+
+.bowl { width: 44%; display: flex; flex-direction: column; align-items: center; }
+.bowl__rim {
+  width: 106%;
+  aspect-ratio: 106 / 6;
+  background: var(--glaze-cobalt-rim);
+  border-radius: 999px;
+  margin-bottom: -1px;
+}
+.bowl__body {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  background: var(--glaze-cobalt);
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+.bowl__shine {
+  position: absolute;
+  left: 14%; top: 18%;
+  width: 22%; height: 14%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.mug { position: relative; width: 19%; }
+.mug__body {
+  width: 100%;
+  aspect-ratio: 1 / 1.25;
+  background: var(--glaze-tenmoku);
+  border-radius: 6% 6% 24% 24% / 5% 5% 20% 20%;
+}
+.mug__handle {
+  position: absolute;
+  right: -30%; top: 20%;
+  width: 36%;
+  aspect-ratio: 1 / 1.4;
+  border: 8px solid var(--glaze-tenmoku);
+  border-left: none;
+  border-radius: 0 999px 999px 0;
+}
+
+/* Aulas */
+.class-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px 40px;
+  padding: 32px 0;
+  border-top: 1px solid var(--line);
+}
+.class-row:last-child { border-bottom: 1px solid var(--line); }
+.class-row__name { flex: 1 1 240px; min-width: 0; font-size: 36px; line-height: 1.05; }
+.class-row__text { flex: 2 1 320px; min-width: 0; color: var(--muted); }
+.class-row__meta {
+  flex: 1 1 220px;
+  min-width: 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.7;
+  letter-spacing: 0.04em;
+}
+
+/* Processo */
+.process { background: var(--accent); color: #fff; }
+.process .eyebrow { color: rgba(255, 255, 255, 0.8); }
+.process .h2 { margin-bottom: 56px; }
+.process__grid { display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: flex-start; }
+.steps { flex: 1 1 440px; min-width: 0; }
+.step {
+  display: flex;
+  gap: 20px;
+  padding: 22px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.32);
+}
+.step:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.32); }
+.step__num {
+  flex: 0 0 28px;
+  padding-top: 8px;
+  font-family: var(--mono);
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+}
+.step__body { min-width: 0; }
+.step__title { font-size: 30px; margin-bottom: 6px; }
+.step__text { font-size: 17px; color: rgba(255, 255, 255, 0.88); }
+
+.chart {
+  flex: 1 1 480px;
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 6px;
+}
+.chart__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-bottom: 16px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.88);
+}
+.chart svg { display: block; width: 100%; height: auto; }
+.chart__note {
+  margin-top: 16px;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* Esmaltes */
+.glazes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 40px 24px;
+}
+.glaze { min-width: 0; }
+.glaze__swatch {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 6px;
+  background: radial-gradient(circle at 28% 24%, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0) 55%), var(--swatch);
+}
+.glaze__swatch--celadon { --swatch: var(--glaze-celadon); }
+.glaze__swatch--cobalt { --swatch: var(--glaze-cobalt); }
+.glaze__swatch--tenmoku { --swatch: var(--glaze-tenmoku); }
+.glaze__swatch--white {
+  --swatch: #EEF1F0;
+  border: 1px solid var(--line);
+  background: radial-gradient(circle at 28% 24%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 55%), var(--swatch);
+}
+.glaze__name { font-size: 30px; margin: 16px 0 6px; }
+.glaze__text { font-size: 16px; color: var(--muted); }
+
+/* Planos */
+.plans { display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch; }
+.plan {
+  flex: 1 1 300px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.plan--featured { background: var(--accent); color: #fff; border-color: var(--accent); }
+.plan__name { font-size: 32px; margin-bottom: 20px; }
+.plan__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: 24px; }
+.plan__amount { font-family: var(--display); font-size: 60px; line-height: 1; }
+.plan__unit { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.plan--featured .plan__unit { color: rgba(255, 255, 255, 0.88); }
+.plan__list { margin-bottom: 28px; font-size: 17px; }
+.plan__list li { padding: 12px 0; border-top: 1px solid var(--line); }
+.plan--featured .plan__list li { border-top-color: rgba(255, 255, 255, 0.35); }
+.plan .btn { margin-top: auto; }
+
+/* Dúvidas */
+.faq {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 40px 56px;
+}
+.faq__q { font-size: 28px; line-height: 1.15; margin-bottom: 8px; }
+.faq__a { font-size: 17px; color: var(--muted); }
+
+/* Reserva */
+.booking { display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: flex-start; }
+.booking__text { flex: 1 1 420px; min-width: 0; }
+.booking__title {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(40px, 5.4vw, 72px);
+  line-height: 1;
+  text-wrap: balance;
+  margin-bottom: 20px;
+}
+.booking__lead { max-width: 480px; font-size: 19px; color: var(--muted); }
+.form {
+  flex: 1 1 380px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 32px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field input, .field select {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 16px;
+  font-family: var(--body);
+  font-size: 17px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--field-border);
+  border-radius: 6px;
+}
+.form .btn { min-height: 56px; font-size: 18px; }
+.form__status { min-height: 1.55em; font-size: 15px; color: var(--muted); }
+
+/* Rodapé */
+.footer { padding: 56px 0 40px; background: var(--ink); color: var(--ground); }
+.footer__grid { display: flex; flex-wrap: wrap; gap: 32px 64px; justify-content: space-between; }
+.footer__brand { flex: 1 1 240px; min-width: 0; }
+.footer__logo { font-family: var(--display); font-size: 36px; line-height: 1; margin-bottom: 8px; }
+.footer__sub { font-size: 16px; color: #B7C5C0; }
+.footer__info {
+  flex: 1 1 240px;
+  min-width: 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.9;
+  letter-spacing: 0.04em;
+  color: #B7C5C0;
+}
+.footer__info span { display: block; }
+.footer__note {
+  flex: 1 1 100%;
+  padding-top: 24px;
+  border-top: 1px solid #34423F;
+  font-size: 14px;
+  color: #B7C5C0;
+}
+</style>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/demos/demo.css">
+</head>
+<body id="topo">
+<div class="bt-demo" role="note"><a href="/#cases">← Bit &amp; Traço</a><span>Demonstração · dados fictícios</span></div>
+
+<!-- Abertura -->
+<section class="hero">
+  <div class="wrap">
+    <header class="header">
+      <a class="logo" href="#topo">Barro Vivo</a>
+      <nav class="nav" aria-label="Principal">
+        <a href="#aulas">Aulas</a>
+        <a href="#processo">Processo</a>
+        <a href="#esmaltes">Esmaltes</a>
+        <a href="#planos">Planos</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a class="btn btn--outline" href="#reservar">Reservar aula</a>
+      </nav>
+    </header>
+
+    <div class="hero__grid">
+      <div class="hero__text">
+        <p class="mono-label" style="font-size:13px">Ateliê de cerâmica · São Paulo</p>
+        <h1 class="hero__title">Uma xícara feita por você. Queimada a <em>1.240 °C</em>.</h1>
+        <p class="hero__lead">Aulas de torno e modelagem manual para quem nunca tocou em argila. Turmas pequenas, queima incluída e as peças vão para a sua casa.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#reservar">Reservar aula experimental</a>
+          <a class="hero__link" href="#processo">Ver como a peça é feita →</a>
+        </div>
+        <div class="hero__facts">
+          <span>Até 8 pessoas por turma</span>
+          <span>Argila e queima incluídas</span>
+          <span>Sem experiência prévia</span>
+        </div>
+      </div>
+
+      <div class="hero__art">
+        <div class="shelf" role="img" aria-label="Três peças de cerâmica: um vaso celadon, uma tigela azul cobalto e uma caneca tenmoku">
+          <div class="vase">
+            <div class="vase__neck"></div>
+            <div class="vase__body"><div class="vase__shine"></div></div>
+          </div>
+          <div class="bowl">
+            <div class="bowl__rim"></div>
+            <div class="bowl__body"><div class="bowl__shine"></div></div>
+          </div>
+          <div class="mug">
+            <div class="mug__body"></div>
+            <div class="mug__handle"></div>
+          </div>
+        </div>
+        <p class="mono-label hero__caption">Celadon · azul cobalto · tenmoku</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Aulas -->
+<section class="section section--ruled" id="aulas">
+  <div class="wrap">
+    <p class="eyebrow">Aulas</p>
+    <h2 class="h2">Três formas de colocar a mão na argila</h2>
+
+    <div>
+      <div class="class-row">
+        <h3 class="h3 class-row__name">Torno</h3>
+        <p class="class-row__text">Você aprende a centralizar a argila, abrir o fundo e puxar as paredes. Começamos com canecas e tigelas, que ensinam o movimento certo.</p>
+        <p class="class-row__meta">Iniciante<br>2 h por encontro<br>8 vagas por turma</p>
+      </div>
+      <div class="class-row">
+        <h3 class="h3 class-row__name">Modelagem manual</h3>
+        <p class="class-row__text">Beliscado, rolinho e placa. Técnicas que dispensam o torno e servem para pratos, vasos, porta-velas e luminárias.</p>
+        <p class="class-row__meta">Todos os níveis<br>2 h por encontro<br>8 vagas por turma</p>
+      </div>
+      <div class="class-row">
+        <h3 class="h3 class-row__name">Esmaltação</h3>
+        <p class="class-row__text">Oficina avulsa para quem já tem peças em biscoito. Você prepara o esmalte, aplica e entende como ele muda de cor no forno.</p>
+        <p class="class-row__meta">Oficina avulsa<br>3 h<br>6 vagas por turma</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Processo -->
+<section class="section process" id="processo">
+  <div class="wrap">
+    <p class="eyebrow">Processo</p>
+    <h2 class="h2">Duas queimas, cinco etapas</h2>
+
+    <div class="process__grid">
+      <ol class="steps">
+        <li class="step">
+          <span class="step__num">1</span>
+          <div class="step__body">
+            <h3 class="h3 step__title">Modelar</h3>
+            <p class="step__text">No torno ou à mão, com argila úmida. A peça nasce maior do que vai ficar.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step__num">2</span>
+          <div class="step__body">
+            <h3 class="h3 step__title">Secar</h3>
+            <p class="step__text">De 7 a 10 dias ao ar, devagar, para a peça não trincar.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step__num">3</span>
+          <div class="step__body">
+            <h3 class="h3 step__title">Queima de biscoito</h3>
+            <p class="step__text">Cerca de 950 °C. A argila vira cerâmica porosa, pronta para receber o esmalte.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step__num">4</span>
+          <div class="step__body">
+            <h3 class="h3 step__title">Esmaltar</h3>
+            <p class="step__text">Cada esmalte muda de cor depois da queima, por isso mostramos amostras antes de você escolher.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step__num">5</span>
+          <div class="step__body">
+            <h3 class="h3 step__title">Queima de esmalte</h3>
+            <p class="step__text">Cerca de 1.240 °C. O esmalte vira vidro e a peça encolhe cerca de 12% desde a argila úmida.</p>
+          </div>
+        </li>
+      </ol>
+
+      <figure class="chart" style="margin:0">
+        <div class="chart__head">
+          <span>Curva de queima de esmalte</span>
+          <span>°C por hora</span>
+        </div>
+        <svg viewBox="0 0 580 256" role="img" aria-label="Gráfico da queima de esmalte: a temperatura sobe devagar até 1.240 graus Celsius por volta da décima hora e depois o forno esfria. Uma linha tracejada marca os 950 graus da queima de biscoito.">
+          <line x1="48" y1="164.6" x2="540" y2="164.6" stroke="rgba(255,255,255,0.22)" stroke-width="1"></line>
+          <line x1="48" y1="109.2" x2="540" y2="109.2" stroke="rgba(255,255,255,0.22)" stroke-width="1"></line>
+          <line x1="48" y1="53.8" x2="540" y2="53.8" stroke="rgba(255,255,255,0.22)" stroke-width="1"></line>
+          <line x1="48" y1="220" x2="540" y2="220" stroke="rgba(255,255,255,0.7)" stroke-width="1.5"></line>
+          <line x1="48" y1="88.5" x2="540" y2="88.5" stroke="rgba(255,255,255,0.7)" stroke-width="1.5" stroke-dasharray="5 5"></line>
+          <text x="56" y="80" font-family="DM Mono, monospace" font-size="12" fill="#FFFFFF">biscoito · 950 °C</text>
+          <text x="40" y="224" text-anchor="end" font-family="DM Mono, monospace" font-size="11" fill="rgba(255,255,255,0.85)">0</text>
+          <text x="40" y="168.6" text-anchor="end" font-family="DM Mono, monospace" font-size="11" fill="rgba(255,255,255,0.85)">400</text>
+          <text x="40" y="113.2" text-anchor="end" font-family="DM Mono, monospace" font-size="11" fill="rgba(255,255,255,0.85)">800</text>
+          <text x="40" y="57.8" text-anchor="end" font-family="DM Mono, monospace" font-size="11" fill="rgba(255,255,255,0.85)">1200</text>
+          <text x="48" y="240" text-anchor="middle" font-family="DM Mono, monospace" font-size="11" fill="rgba(255,255,255,0.85)">0 h</text>
+          <text x="171" y="240" text-anchor="middle" font-family="DM Mono, monospace" font-size="11" fill="rgba(255,255,255,0.85)">4 h</text>
+          <text x="294" y="240" text-anchor="middle" font-family="DM Mono, monospace" font-size="11" fill="rgba(255,255,255,0.85)">8 h</text>
+          <text x="417" y="240" text-anchor="middle" font-family="DM Mono, monospace" font-size="11" fill="rgba(255,255,255,0.85)">12 h</text>
+          <text x="540" y="240" text-anchor="middle" font-family="DM Mono, monospace" font-size="11" fill="rgba(255,255,255,0.85)">16 h</text>
+          <polygon points="48,216.5 171,171.5 294,95.4 370.9,48.3 386.3,48.3 540,123.1 540,220 48,220" fill="rgba(255,255,255,0.1)"></polygon>
+          <polyline points="48,216.5 171,171.5 294,95.4 370.9,48.3 386.3,48.3 540,123.1" fill="none" stroke="#DDEBE3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></polyline>
+          <circle cx="378.6" cy="48.3" r="5" fill="#FFFFFF"></circle>
+          <text x="378.6" y="34" text-anchor="middle" font-family="DM Mono, monospace" font-size="13" font-weight="500" fill="#FFFFFF">1.240 °C</text>
+        </svg>
+        <figcaption class="chart__note">Exemplo de uma queima de esmalte. A subida é lenta e o forno leva cerca de um dia para esfriar antes de ser aberto. A linha tracejada marca a temperatura da queima de biscoito.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Esmaltes -->
+<section class="section" id="esmaltes">
+  <div class="wrap">
+    <p class="eyebrow">Esmaltes</p>
+    <h2 class="h2">Quatro esmaltes para a primeira queima</h2>
+
+    <div class="glazes">
+      <div class="glaze">
+        <div class="glaze__swatch glaze__swatch--celadon"></div>
+        <h3 class="h3 glaze__name">Celadon</h3>
+        <p class="glaze__text">Verde-água translúcido de origem chinesa. Fica mais escuro onde o esmalte se acumula.</p>
+      </div>
+      <div class="glaze">
+        <div class="glaze__swatch glaze__swatch--cobalt"></div>
+        <h3 class="h3 glaze__name">Azul cobalto</h3>
+        <p class="glaze__text">Uma pitada de óxido de cobalto já tinge o esmalte inteiro, e o azul resiste bem à queima.</p>
+      </div>
+      <div class="glaze">
+        <div class="glaze__swatch glaze__swatch--tenmoku"></div>
+        <h3 class="h3 glaze__name">Tenmoku</h3>
+        <p class="glaze__text">Preto amarronzado rico em ferro. Nas bordas finas da peça, vira castanho avermelhado.</p>
+      </div>
+      <div class="glaze">
+        <div class="glaze__swatch glaze__swatch--white"></div>
+        <h3 class="h3 glaze__name">Branco fosco</h3>
+        <p class="glaze__text">Superfície de seda que deixa a textura da argila aparecer. Boa escolha para a primeira peça.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Planos -->
+<section class="section section--ruled" id="planos">
+  <div class="wrap">
+    <p class="eyebrow">Planos</p>
+    <h2 class="h2">Comece com uma aula, continue se gostar</h2>
+
+    <div class="plans">
+      <article class="plan">
+        <h3 class="h3 plan__name">Aula experimental</h3>
+        <p class="plan__price"><span class="plan__amount">R$ 160</span><span class="plan__unit">por aula</span></p>
+        <ul class="plan__list">
+          <li>1 encontro de 2 h</li>
+          <li>Uma peça modelada e queimada</li>
+          <li>Sem compromisso de continuar</li>
+        </ul>
+        <a class="btn btn--outline" href="#reservar">Reservar aula</a>
+      </article>
+
+      <article class="plan plan--featured">
+        <h3 class="h3 plan__name">Mensal</h3>
+        <p class="plan__price"><span class="plan__amount">R$ 460</span><span class="plan__unit">por mês</span></p>
+        <ul class="plan__list">
+          <li>4 encontros de 2 h</li>
+          <li>2 kg de argila incluídos</li>
+          <li>Queima de biscoito e de esmalte incluídas</li>
+        </ul>
+        <a class="btn btn--white" href="#reservar">Quero este plano</a>
+      </article>
+
+      <article class="plan">
+        <h3 class="h3 plan__name">Ateliê aberto</h3>
+        <p class="plan__price"><span class="plan__amount">R$ 640</span><span class="plan__unit">por mês</span></p>
+        <ul class="plan__list">
+          <li>10 horas livres no ateliê</li>
+          <li>Para quem já domina o básico do torno</li>
+          <li>Argila vendida à parte, queimas incluídas</li>
+        </ul>
+        <a class="btn btn--outline" href="#reservar">Falar com o ateliê</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Dúvidas -->
+<section class="section section--ruled" id="duvidas">
+  <div class="wrap">
+    <p class="eyebrow">Dúvidas</p>
+    <h2 class="h2">O que perguntam antes da primeira aula</h2>
+
+    <div class="faq">
+      <div>
+        <h3 class="h3 faq__q">Preciso de experiência?</h3>
+        <p class="faq__a">Não. A primeira aula parte do zero: sentar no torno, sentir a argila e fazer uma peça simples.</p>
+      </div>
+      <div>
+        <h3 class="h3 faq__q">Quando minha peça fica pronta?</h3>
+        <p class="faq__a">Em média, de três a quatro semanas. A secagem leva de 7 a 10 dias e depois a peça passa pelas duas queimas.</p>
+      </div>
+      <div>
+        <h3 class="h3 faq__q">Posso usar a peça no dia a dia?</h3>
+        <p class="faq__a">Peças com esmalte de uso alimentar vão ao micro-ondas e à lava-louças. Se um esmalte for só decorativo, avisamos antes da queima.</p>
+      </div>
+      <div>
+        <h3 class="h3 faq__q">Preciso levar algum material?</h3>
+        <p class="faq__a">Só roupa que possa sujar. Avental, ferramentas e argila ficam por nossa conta durante a aula.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Reserva -->
+<section class="section section--ruled" id="reservar">
+  <div class="wrap">
+    <div class="booking">
+      <div class="booking__text">
+        <h2 class="booking__title">Sua primeira peça sai do forno em cerca de três semanas</h2>
+        <p class="booking__lead">Escolha o turno que combina com você para a aula experimental. Respondemos em até um dia útil.</p>
+      </div>
+
+      <form class="form" id="form-reserva" novalidate>
+        <div class="field">
+          <label class="mono-label" for="nome">Nome</label>
+          <input id="nome" name="nome" type="text" autocomplete="name" placeholder="Como podemos te chamar">
+        </div>
+        <div class="field">
+          <label class="mono-label" for="whatsapp">WhatsApp</label>
+          <input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" placeholder="(11) 90000-0000">
+        </div>
+        <div class="field">
+          <label class="mono-label" for="turno">Turno preferido</label>
+          <select id="turno" name="turno">
+            <option>Manhã, de segunda a sexta</option>
+            <option>Noite, de segunda a sexta</option>
+            <option>Sábado de manhã</option>
+          </select>
+        </div>
+        <button class="btn btn--primary" type="submit">Quero uma aula experimental</button>
+        <p class="form__status" id="form-status" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Rodapé -->
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div class="footer__brand">
+      <p class="footer__logo">Barro Vivo</p>
+      <p class="footer__sub">Ateliê de cerâmica em São Paulo</p>
+    </div>
+    <div class="footer__info">
+      <span>[ENDEREÇO DO ATELIÊ]</span>
+      <span>[HORÁRIO DE FUNCIONAMENTO]</span>
+      <span>[WHATSAPP]</span>
+    </div>
+    <p class="footer__note">Projeto de exemplo. Barro Vivo é uma marca fictícia criada para demonstração.</p>
+  </div>
+</footer>
+
+<script src="reserva.js"></script>
+</body>
+</html>

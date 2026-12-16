@@ -1,0 +1,38 @@
+/* Gerado a partir de brand.json por ferramentas/gerar.mjs. [PROVISÓRIA] */
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  src: url('../fontes/atkinson-hyperlegible-next.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  --ead-primaria: #0B5D5E;
+  --ead-primaria-escura: #083F42;
+  --ead-primaria-suave: #DCEBE7;
+  --ead-destaque: #F2AE3D;
+  --ead-destaque-suave: #FCEFD6;
+  --ead-texto: #14262A;
+  --ead-texto-suave: #4B5F63;
+  --ead-fundo: #F5F8F7;
+  --ead-superficie: #FFFFFF;
+  --ead-borda: #D3DEDC;
+  --ead-borda-campo: #7A8C8F;
+  --ead-sucesso: #1C6B43;
+  --ead-erro: #B3261E;
+  --ead-fonte: 'Atkinson Hyperlegible Next', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ead-texto-base: 1.0625rem;
+  --ead-peso-texto: 400;
+  --ead-peso-titulo: 700;
+  --ead-raio: 10px;
+  --ead-raio-pequeno: 6px;
+  --ead-largura-maxima: 1200px;
+  --ead-e1: 0.25rem;
+  --ead-e2: 0.5rem;
+  --ead-e3: 0.75rem;
+  --ead-e4: 1rem;
+  --ead-e5: 1.5rem;
+  --ead-e6: 2rem;
+  --ead-e7: 3rem;
+  --ead-e8: 5rem;
+}
