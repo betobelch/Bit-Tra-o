@@ -70,7 +70,7 @@
     });
   }
 
-  // vitrine de projetos: abas (sem JavaScript, os quatro projetos aparecem um embaixo do outro)
+  // vitrine de projetos: abas (sem JavaScript, os seis projetos aparecem um embaixo do outro)
   var tabList = document.querySelector('.tabs');
   var cases = Array.prototype.slice.call(document.querySelectorAll('.case'));
   if (tabList && cases.length) {
@@ -114,6 +114,11 @@
         e.preventDefault();
         selectTab(next, true);
       });
+    });
+
+    // o nome da aba vem do título do card e acompanha a troca de idioma
+    document.addEventListener('bt:langchange', function () {
+      tabs.forEach(function (tab, i) { tab.textContent = cases[i].querySelector('h3').textContent; });
     });
 
     tabList.hidden = false;
