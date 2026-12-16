@@ -125,6 +125,49 @@
     selectTab(0, false);
   }
 
+
+  // carrossel de capturas: as setas andam de uma em uma e, no fim, voltam ao início.
+  // No celular dá para arrastar. A legenda da imagem atual vai para a barra de baixo.
+  Array.prototype.forEach.call(document.querySelectorAll('.carousel'), function (car) {
+    var track = car.querySelector('.carousel-track');
+    var slides = track.children;
+    var total = slides.length;
+    var bar = car.querySelector('.carousel-bar');
+    var cap = car.querySelector('.carousel-cap');
+    var count = car.querySelector('.carousel-count');
+    if (!bar || total < 2) return;
+    var shown = -1;
+    function current() {
+      var w = track.clientWidth;
+      return w ? Math.min(total - 1, Math.round(track.scrollLeft / w)) : 0;
+    }
+    function update(force) {
+      var i = current();
+      if (i === shown && !force) return;
+      shown = i;
+      cap.textContent = slides[i].querySelector('.slide-cap').textContent;
+      count.textContent = (i + 1) + ' / ' + total;
+    }
+    function go(i) {
+      i = (i + total) % total;
+      track.scrollTo({ left: i * track.clientWidth });
+    }
+    var timer = 0;
+    track.addEventListener('scroll', function () { clearTimeout(timer); timer = setTimeout(update, 80); }, { passive: true });
+    car.querySelector('.carousel-prev').addEventListener('click', function () { go(current() - 1); });
+    car.querySelector('.carousel-next').addEventListener('click', function () { go(current() + 1); });
+    bar.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      go(current() + (e.key === 'ArrowRight' ? 1 : -1));
+    });
+    // a legenda acompanha a troca de idioma
+    document.addEventListener('bt:langchange', function () { update(true); });
+    car.classList.add('is-ready');
+    bar.hidden = false;
+    update(true);
+  });
+
   // copiar e-mail
   var copyBtn = $('copy-btn');
   var copyStatus = $('copy-status');

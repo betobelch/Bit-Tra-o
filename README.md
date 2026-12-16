@@ -38,7 +38,7 @@ Preços, prazos de pagamento e garantias não aparecem na página, de propósito
   página aparecer para o tema não "piscar".
 - **Fundo animado:** `assets/js/bg.js` (canvas). Move-se sozinho, tem botão de pausa e começa pausado
   para quem pediu "reduzir movimento" no sistema.
-- **Projetos:** vitrine com abas (setas, Home e End trocam de aba). Sem JavaScript, os sete projetos aparecem
+- **Projetos:** vitrine com abas (setas, Home e End trocam de aba). Sem JavaScript, os oito projetos aparecem
   um embaixo do outro. Para adicionar um projeto, copie um bloco `<article class="case" id="case-N">` no `index.html`
   e as chaves `caseN.*` no `i18n.js`; a aba é criada sozinha, com o título (`<h3>`) do card como nome.
 - **Cores:** variáveis no começo de `assets/css/styles.css`. O laranja é `#FF5A1F`. No tema claro, textos
@@ -82,16 +82,26 @@ Enquanto `FORM_ENDPOINT` estiver vazio, o formulário valida os campos e avisa q
 
 ## Imagens dos cases
 
-- `modelo-site-negocios.webp`, `auditor-sites.webp` e `ead-piloto.webp`: capturas (1200×750) dos projetos da pasta
-  `Projetos/`. O modelo de site mostra o exemplo fictício Sol da Vila; o auditor mostra o relatório do próprio
-  Bit & Traço, gerado em 16/12/2026; a plataforma de cursos mostra o protótipo, com nome e dados provisórios.
+Seis cards mostram um **carrossel de capturas** (1200×750, WebP): no celular dá para arrastar, e no computador as
+setas ficam na barra abaixo da imagem, junto com a legenda e o contador. As setas também respondem às teclas ← e →.
+As capturas do mesmo projeto ficam numa pasta em `assets/img/cases/`:
 
-- `yakisoba-lucky.webp`, `feirinha.webp` e `barro-vivo.webp`: capturas do topo de cada landing page (1200×750).
-- `farol.webp`: o painel do Farol desenhado no navegador com uma sessão de exemplo (o app real é para Windows).
-- `barro-vivo.webp` foi refeita com as fontes originais. **Feirinha** ainda está com fontes substitutas (Inter e
-  DejaVu Sans Mono), porque as do Google Fonts não estavam acessíveis na hora da captura. Para ficar fiel, abra a
-  página no navegador, tire uma captura do topo e troque o arquivo (mesmo nome, 1200×750).
-- Os cards são rotulados "marca fictícia" (Sol da Vila, Yakisoba Lucky, Feirinha e Barro Vivo são marcas de exemplo) ou "dados fictícios" (plataforma de cursos). O auditor e o Farol não levam rótulo: são ferramentas reais.
+| Pasta | Projeto | Capturas |
+|---|---|---|
+| `modelo-site/` | Modelo de site | Sol da Vila (topo e cardápio), Roda Livre (topo e serviços), celular |
+| `auditor/` | Auditor de sites | relatório do próprio Bit & Traço (16/12/2026): nota, "Comece por aqui", detalhes, celular |
+| `plataforma/` | Plataforma de cursos | início, página do curso, painel do aluno, aula, celular |
+| `farol/` | Farol | abas Início, Claude, Foco e Notas, desenhadas no navegador com uma sessão de exemplo |
+| `lia/` | Lia | painel no modo simulado (sem IA): mensagens seguidas, memória, encaminhamento, consultor, dado sensível, celular |
+| `barro-vivo/` | Barro Vivo | topo, etapas da queima, planos, celular |
+
+- Cada imagem tem texto alternativo e legenda em português (no HTML) e em inglês (`i18n.js`, chaves `caseN.sM.alt`
+  e `caseN.sM.c`). Para trocar uma captura, mantenha o nome do arquivo e o tamanho 1200×750.
+- A imagem "celular" de cada projeto junta três telas de 390 px de largura lado a lado, sobre um fundo nas cores do projeto.
+- **Yakisoba Lucky** e **Feirinha** continuam com uma imagem só (`yakisoba-lucky.webp`, `feirinha.webp`), porque os
+  arquivos desses projetos não estão nesta pasta. A Feirinha está com fontes substitutas (Inter e DejaVu Sans Mono).
+- Os cards são rotulados "marca fictícia" (Sol da Vila, Lia, Yakisoba Lucky, Feirinha e Barro Vivo) ou "dados fictícios"
+  (plataforma de cursos). O auditor e o Farol não levam rótulo: são ferramentas reais.
 
 ## Demos dos projetos
 
