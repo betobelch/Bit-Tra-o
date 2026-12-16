@@ -149,6 +149,29 @@ button { cursor: pointer; }
 .case-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 @keyframes case-in { from { opacity: 0; } to { opacity: 1; } }
 
+/* carrossel de capturas: arrastar no celular, setas na barra de baixo */
+.carousel { position: relative; flex-direction: column; justify-content: center; align-items: stretch; overflow: hidden; }
+.carousel-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain; scrollbar-width: none; }
+.carousel-track::-webkit-scrollbar { display: none; }
+.slide { position: relative; flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+.slide img { display: block; width: 100%; height: auto; }
+.slide-cap { position: absolute; left: 10px; bottom: 10px; max-width: calc(100% - 20px); padding: 4px 9px; background: rgba(10, 10, 10, .82); color: #fff; font-size: .8125rem; line-height: 1.35; }
+.carousel.is-ready .slide-cap { display: none; }
+.carousel-bar { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-top: 1px solid #262626; background: #0a0a0a; color: #f2f2f2; }
+.carousel-bar[hidden] { display: none; }
+.carousel-status { display: flex; flex: 1; align-items: baseline; gap: 12px; min-width: 0; }
+.carousel-cap { flex: 1; min-width: 0; font-size: .9375rem; line-height: 1.35; }
+.carousel-count { flex: 0 0 auto; color: #a3a3a3; font-size: .8125rem; }
+.carousel-btn { flex: 0 0 auto; width: 42px; height: 42px; display: grid; place-items: center; border: 1.5px solid var(--accent); background: var(--accent); color: var(--on-accent); font-size: 1.125rem; font-weight: 700; line-height: 1; cursor: pointer; transition: background .15s, color .15s; }
+.carousel-btn:hover { background: #0a0a0a; color: var(--accent); }
+.carousel-btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+@media (max-width: 639px) {
+  .carousel-bar { padding: 8px 10px; }
+  .carousel-cap { font-size: .8125rem; }
+  .carousel-btn { width: 40px; height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) { .carousel-track { scroll-behavior: auto; } }
+
 /* sobre */
 .person { position: relative; padding: clamp(24px, 3.4vw, 40px); border: 1.5px solid var(--edge); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 24px 24px; }
 .person h3 { margin-top: 28px; font-size: clamp(1.625rem, 2.6vw, 2.25rem); letter-spacing: -.02em; line-height: 1.1; }
