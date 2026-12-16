@@ -1,0 +1,28 @@
+/* Faixa que aparece no topo de todas as demos (montada por tools/montar-demos.mjs). */
+.bt-demo {
+  position: relative;
+  z-index: 2147483000;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin: 0;
+  padding: 8px 16px;
+  background: #000;
+  color: #fff;
+  font: 500 13px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  letter-spacing: 0;
+  text-align: left;
+}
+.bt-demo a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  color: #ff7a45;
+  font-weight: 700;
+  text-decoration: none;
+}
+.bt-demo a:hover { text-decoration: underline; }
+.bt-demo a:focus-visible { outline: 2px solid #ff7a45; outline-offset: 2px; }
+.bt-demo span { color: #d4d4d4; }

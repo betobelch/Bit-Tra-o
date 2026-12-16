@@ -146,6 +146,7 @@ button { cursor: pointer; }
 .case-kind { margin-top: 10px; color: var(--muted); font-size: .9375rem; }
 .case-body p:not(.case-kind) { margin-top: 18px; max-width: 46ch; }
 .case-body .tags { margin-top: auto; padding-top: 24px; }
+.case-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 @keyframes case-in { from { opacity: 0; } to { opacity: 1; } }
 
 /* sobre */
