@@ -38,9 +38,9 @@ Preços, prazos de pagamento e garantias não aparecem na página, de propósito
   página aparecer para o tema não "piscar".
 - **Fundo animado:** `assets/js/bg.js` (canvas). Move-se sozinho, tem botão de pausa e começa pausado
   para quem pediu "reduzir movimento" no sistema.
-- **Projetos:** vitrine com abas (setas, Home e End trocam de aba). Sem JavaScript, os três projetos aparecem
+- **Projetos:** vitrine com abas (setas, Home e End trocam de aba). Sem JavaScript, os seis projetos aparecem
   um embaixo do outro. Para adicionar um projeto, copie um bloco `<article class="case" id="case-N">` no `index.html`
-  e as chaves `caseN.*` no `i18n.js`; a aba é criada sozinha.
+  e as chaves `caseN.*` no `i18n.js`; a aba é criada sozinha, com o título (`<h3>`) do card como nome.
 - **Cores:** variáveis no começo de `assets/css/styles.css`. O laranja é `#FF5A1F`. No tema claro, textos
   em laranja usam `#C23B00` porque o laranja puro não tem contraste suficiente sobre branco (3,1:1).
 - **Fontes:** TeX Gyre Adventor (texto) e Latin Modern Mono (detalhes), em `assets/fonts/`, com a licença
@@ -82,11 +82,15 @@ Enquanto `FORM_ENDPOINT` estiver vazio, o formulário valida os campos e avisa q
 
 ## Imagens dos cases
 
+- `modelo-site-negocios.webp`, `auditor-sites.webp` e `ead-piloto.webp`: capturas (1200×750) dos projetos da pasta
+  `Projetos/`. O modelo de site mostra o exemplo fictício Sol da Vila; o auditor mostra o relatório do próprio
+  Bit & Traço, gerado em 16/12/2026; a plataforma de cursos mostra o protótipo, com nome e dados provisórios.
+
 - `yakisoba-lucky.webp`, `feirinha.webp` e `barro-vivo.webp`: capturas do topo de cada landing page (1200×750).
 - **Feirinha** e **Barro Vivo** foram capturadas com fontes substitutas (Inter, DejaVu Sans Mono, GFS Baskerville),
   porque as fontes originais do Google Fonts não estavam acessíveis na hora da captura. Para ficar fiel, abra a
   página no navegador, tire uma captura do topo e troque o arquivo (mesmo nome, 1200×750).
-- Os cards são rotulados "marca fictícia": Yakisoba Lucky, Feirinha e Barro Vivo são marcas de exemplo.
+- Os cards são rotulados "marca fictícia" (Sol da Vila, Yakisoba Lucky, Feirinha e Barro Vivo são marcas de exemplo) ou "dados fictícios" (plataforma de cursos). O auditor não leva rótulo: é uma ferramenta real.
 
 ## Quando comprar o domínio
 
