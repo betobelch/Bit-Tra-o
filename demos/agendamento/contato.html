@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contato — Estúdio Exemplo</title>
+  <meta name="description" content="Fale com o estúdio por mensagem ou WhatsApp. Demonstração com dados fictícios.">
+  <meta name="theme-color" content="#0E5A52">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script type="module" src="js/pagina-contato.js"></script>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/demos/demo.css">
+</head>
+<body>
+<div class="bt-demo" role="note"><a href="/#cases">← Bit &amp; Traço</a><span>Demonstração · dados fictícios</span></div>
+  <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
+  <div class="faixa-demo" role="note">Demonstração — as mensagens ficam salvas apenas neste navegador.</div>
+  <div data-cabecalho class="cabecalho-reserva"></div>
+
+  <main id="conteudo" tabindex="-1" class="pagina">
+    <div class="container">
+      <header class="pagina__cabecalho">
+        <h1 class="pagina__titulo" data-texto="contatoTitulo">Fale com a gente</h1>
+        <p class="pagina__subtitulo" data-texto="contatoSubtitulo">Envie uma mensagem ou chame no WhatsApp.</p>
+      </header>
+
+      <div class="contato">
+        <section class="cartao contato__formulario" aria-labelledby="form-titulo">
+          <h2 id="form-titulo" class="etapa__titulo">Enviar mensagem</h2>
+          <form class="formulario" data-formulario-contato novalidate>
+            <div class="campo">
+              <label class="campo__rotulo" for="contato-nome">Nome completo <span aria-hidden="true">*</span></label>
+              <input class="campo__entrada" id="contato-nome" name="nome" type="text" autocomplete="name" required maxlength="80" aria-describedby="contato-nome-erro">
+              <p class="campo__erro" id="contato-nome-erro"></p>
+            </div>
+            <div class="formulario__linha">
+              <div class="campo">
+                <label class="campo__rotulo" for="contato-email">E-mail <span aria-hidden="true">*</span></label>
+                <input class="campo__entrada" id="contato-email" name="email" type="email" autocomplete="email" required maxlength="120" aria-describedby="contato-email-erro">
+                <p class="campo__erro" id="contato-email-erro"></p>
+              </div>
+              <div class="campo">
+                <label class="campo__rotulo" for="contato-telefone">Telefone <span class="campo__opcional">(opcional)</span></label>
+                <input class="campo__entrada" id="contato-telefone" name="telefone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(00) 00000-0000" data-mascara="telefone" maxlength="15" aria-describedby="contato-telefone-erro">
+                <p class="campo__erro" id="contato-telefone-erro"></p>
+              </div>
+            </div>
+            <div class="campo">
+              <label class="campo__rotulo" for="contato-assunto">Assunto</label>
+              <select class="campo__entrada" id="contato-assunto" name="assunto">
+                <option>Dúvida sobre serviços</option>
+                <option>Orçamento para evento</option>
+                <option>Alterar ou cancelar agendamento</option>
+                <option>Outro assunto</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label class="campo__rotulo" for="contato-mensagem">Mensagem <span aria-hidden="true">*</span></label>
+              <textarea class="campo__entrada" id="contato-mensagem" name="mensagem" rows="5" required maxlength="500" aria-describedby="contato-mensagem-contador contato-mensagem-erro"></textarea>
+              <p class="campo__dica" id="contato-mensagem-contador" data-contador>0 de 500 caracteres</p>
+              <p class="campo__erro" id="contato-mensagem-erro"></p>
+            </div>
+            <div class="etapa__acoes">
+              <button type="submit" class="botao botao--primario">Enviar mensagem</button>
+            </div>
+          </form>
+          <div class="aviso-sucesso" data-sucesso role="status" tabindex="-1" hidden></div>
+        </section>
+
+        <aside class="contato__lateral" aria-label="Outros canais">
+          <div class="cartao contato__canal">
+            <h2 class="contato__canal-titulo">Resposta mais rápida</h2>
+            <p>No WhatsApp respondemos em horário comercial, geralmente em poucos minutos.</p>
+            <a class="botao botao--whatsapp botao--largo" data-whatsapp target="_blank" rel="noopener" href="#">Conversar no WhatsApp<span class="visualmente-oculto"> (abre em nova aba)</span></a>
+          </div>
+          <div class="cartao contato__canal">
+            <h2 class="contato__canal-titulo">Outros canais</h2>
+            <ul class="lista-canais" data-canais></ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div data-rodape></div>
+</body>
+</html>

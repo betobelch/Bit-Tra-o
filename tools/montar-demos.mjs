@@ -16,6 +16,7 @@ const fontes = {
   'roda-livre': join(BASE, 'Projetos/modelo-site-negocios/site-bicicletaria'),
   'plataforma-de-cursos': join(BASE, 'Projetos/ead-piloto/prototipo'),
   'barro-vivo': join(BASE, 'barro-vivo-main'),
+  'agendamento': join(BASE, 'Projetos/agendamento-demo'),
 };
 for (const [nome, pasta] of Object.entries(fontes)) {
   if (!existsSync(pasta)) throw new Error(`Não achei a pasta de ${nome}: ${pasta}`);
@@ -30,6 +31,15 @@ mkdirSync(DEMOS, { recursive: true });
 copiar(fontes['sol-da-vila'], join(DEMOS, 'sol-da-vila'));
 copiar(fontes['roda-livre'], join(DEMOS, 'roda-livre'));
 copiar(fontes['plataforma-de-cursos'], join(DEMOS, 'plataforma-de-cursos'));
+
+// Agendamento: só o que o navegador usa (sem capturas, ferramentas, servidor local e documentação).
+{
+  const FORA = new Set(['capturas', 'ferramentas', 'servidor.js', 'abrir-demo.bat', 'PRODUCAO.md']);
+  cpSync(fontes['agendamento'], join(DEMOS, 'agendamento'), {
+    recursive: true,
+    filter: (src) => { const n = src.split(/[\\/]/).pop(); return !IGNORAR.has(n) && !FORA.has(n); },
+  });
+}
 
 // Barro Vivo é um arquivo só: vira index.html, e o script inline vai para um arquivo,
 // para a página funcionar com a política de conteúdo (CSP) sem 'unsafe-inline' em scripts.

@@ -1,0 +1,115 @@
+{
+  "negocio": {
+    "nome": "Estúdio Exemplo",
+    "segmento": "Beleza e bem-estar",
+    "descricaoCurta": "Cabelo, unhas, sobrancelhas e massagem com hora marcada."
+  },
+
+  "contato": {
+    "telefone": "(00) 00000-0000",
+    "whatsapp": "5500000000000",
+    "mensagemWhatsapp": "Olá! Vim pelo site e gostaria de mais informações.",
+    "email": "contato@estudio.example",
+    "endereco": {
+      "logradouro": "Rua das Amostras, 123 — Sala 4",
+      "bairro": "Bairro Fictício",
+      "cidade": "Cidade Exemplo",
+      "uf": "UF",
+      "cep": "00000-000",
+      "referencia": "Próximo à Praça Imaginária"
+    }
+  },
+
+  "tema": {
+    "cores": {
+      "primaria": "#0E5A52",
+      "primariaEscura": "#0A403A",
+      "primariaClara": "#E3F1EE",
+      "textoSobrePrimaria": "#FFFFFF",
+      "destaque": "#A8431F",
+      "fundo": "#FAF7F2",
+      "superficie": "#FFFFFF",
+      "texto": "#1E2528",
+      "textoSuave": "#4C5759",
+      "borda": "#DDD5CA",
+      "bordaCampo": "#767E80",
+      "erro": "#B3261E",
+      "sucesso": "#1E6B3C",
+      "whatsapp": "#136B3F"
+    },
+    "fontes": {
+      "titulos": "'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif",
+      "corpo": "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+    }
+  },
+
+  "textos": {
+    "heroEtiqueta": "Beleza e bem-estar com hora marcada",
+    "heroTitulo": "Seu momento de cuidado, sem fila e sem espera.",
+    "heroSubtitulo": "Escolha o serviço, veja os horários livres e faça seu pedido de agendamento em menos de um minuto — direto pelo celular.",
+    "heroCta": "Agendar horário",
+    "heroCtaSecundario": "Ver serviços",
+    "servicosTitulo": "Serviços e preços",
+    "servicosSubtitulo": "Valores de referência. A duração já inclui o tempo de preparo.",
+    "avaliacoesTitulo": "Quem já passou por aqui",
+    "localizacaoTitulo": "Onde estamos",
+    "contatoTitulo": "Fale com a gente",
+    "contatoSubtitulo": "Dúvidas, orçamentos para eventos ou pedidos especiais? Envie uma mensagem ou chame no WhatsApp.",
+    "agendarTitulo": "Agende seu horário",
+    "agendarSubtitulo": "Escolha o serviço, a data e o horário. Você recebe a confirmação em seguida.",
+    "confirmacaoTitulo": "Pedido de agendamento registrado!",
+    "confirmacaoTexto": "Guardamos o seu horário. Em um sistema real, você receberia a confirmação por e-mail e WhatsApp."
+  },
+
+  "agenda": {
+    "horarioSemanal": {
+      "domingo": null,
+      "segunda": { "abre": "09:00", "fecha": "19:00", "pausas": [{ "inicio": "12:00", "fim": "13:00" }] },
+      "terca":   { "abre": "09:00", "fecha": "19:00", "pausas": [{ "inicio": "12:00", "fim": "13:00" }] },
+      "quarta":  { "abre": "09:00", "fecha": "19:00", "pausas": [{ "inicio": "12:00", "fim": "13:00" }] },
+      "quinta":  { "abre": "09:00", "fecha": "19:00", "pausas": [{ "inicio": "12:00", "fim": "13:00" }] },
+      "sexta":   { "abre": "09:00", "fecha": "19:00", "pausas": [{ "inicio": "12:00", "fim": "13:00" }] },
+      "sabado":  { "abre": "09:00", "fecha": "14:00", "pausas": [] }
+    },
+    "intervaloEntreAtendimentosMinutos": 10,
+    "passoDaGradeMinutos": 30,
+    "antecedenciaMinimaMinutos": 60,
+    "diasDisponiveisAFrente": 60,
+    "datasFechadas": ["2026-12-25", "2027-01-01"],
+    "ocupacoesSimuladas": [
+      { "diaDeFuncionamento": 0, "inicio": "14:00", "duracaoMinutos": 120 },
+      { "diaDeFuncionamento": 1, "inicio": "09:00", "duracaoMinutos": 90 },
+      { "diaDeFuncionamento": 1, "inicio": "15:00", "duracaoMinutos": 60 },
+      { "diaDeFuncionamento": 2, "diaInteiro": true },
+      { "diaDeFuncionamento": 3, "inicio": "10:00", "duracaoMinutos": 60 },
+      { "diaDeFuncionamento": 3, "inicio": "16:30", "duracaoMinutos": 90 },
+      { "diaDeFuncionamento": 4, "inicio": "09:00", "duracaoMinutos": 180 },
+      { "diaDeFuncionamento": 6, "diaInteiro": true },
+      { "diaDeFuncionamento": 7, "inicio": "13:00", "duracaoMinutos": 120 }
+    ]
+  },
+
+  "servicos": [
+    { "id": "corte-feminino",   "nome": "Corte feminino",          "descricao": "Lavagem, corte e finalização simples.",           "duracaoMinutos": 60, "preco": 90 },
+    { "id": "corte-masculino",  "nome": "Corte masculino",         "descricao": "Corte na tesoura ou máquina, com acabamento.",    "duracaoMinutos": 30, "preco": 50 },
+    { "id": "escova",           "nome": "Escova modelada",         "descricao": "Escova com modelagem para o dia a dia ou eventos.", "duracaoMinutos": 45, "preco": 70 },
+    { "id": "manicure-pedicure","nome": "Manicure e pedicure",     "descricao": "Cuidado completo das unhas das mãos e dos pés.",  "duracaoMinutos": 75, "preco": 65 },
+    { "id": "sobrancelhas",     "nome": "Design de sobrancelhas",  "descricao": "Mapeamento do rosto e modelagem com pinça.",      "duracaoMinutos": 30, "preco": 45 },
+    { "id": "massagem",         "nome": "Massagem relaxante",      "descricao": "Sessão com óleos aromáticos para aliviar tensões.", "duracaoMinutos": 60, "preco": 120 }
+  ],
+
+  "avaliacoes": [
+    { "nome": "Marina T.",   "servico": "Corte feminino",     "nota": 5, "texto": "Agendei pelo celular na hora do almoço e fui atendida no horário certinho. Saí com o cabelo do jeito que eu queria." },
+    { "nome": "Rogério A.",  "servico": "Corte masculino",    "nota": 5, "texto": "Prático demais: escolhi o horário, recebi o lembrete e não precisei esperar. Virei cliente fixo." },
+    { "nome": "Lúcia P.",    "servico": "Massagem relaxante", "nota": 4, "texto": "Ambiente tranquilo e atendimento muito atencioso. Só queria que tivesse horário aos domingos!" }
+  ],
+
+  "mapa": {
+    "imagem": "img/mapa-placeholder.svg",
+    "descricao": "Mapa ilustrativo (placeholder) mostrando a localização fictícia do estúdio, próximo a uma praça."
+  },
+
+  "admin": {
+    "senhaDemo": "demo2026"
+  }
+}

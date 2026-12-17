@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estúdio Exemplo — Beleza e bem-estar</title>
+  <meta name="description" content="Demonstração de landing page com agendamento online para pequenos negócios de serviços. Dados fictícios.">
+  <meta name="theme-color" content="#0E5A52">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script type="module" src="js/pagina-inicio.js"></script>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/demos/demo.css">
+</head>
+<body>
+<div class="bt-demo" role="note"><a href="/#cases">← Bit &amp; Traço</a><span>Demonstração · dados fictícios</span></div>
+  <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
+  <div class="faixa-demo" role="note">Demonstração — negócio, pessoas e dados fictícios.</div>
+  <div data-cabecalho class="cabecalho-reserva"></div>
+
+  <main id="conteudo" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-titulo">
+      <div class="container hero__grade">
+        <div class="hero__texto">
+          <p class="etiqueta" data-texto="heroEtiqueta">Beleza e bem-estar com hora marcada</p>
+          <h1 id="hero-titulo" class="hero__titulo" data-texto="heroTitulo">Seu momento de cuidado, sem fila e sem espera.</h1>
+          <p class="hero__subtitulo" data-texto="heroSubtitulo">Escolha o serviço, veja os horários livres e faça seu pedido de agendamento.</p>
+          <div class="hero__acoes">
+            <a class="botao botao--primario botao--grande" href="agendar.html" data-texto="heroCta">Agendar horário</a>
+            <a class="botao botao--secundario botao--grande" href="#servicos" data-texto="heroCtaSecundario">Ver serviços</a>
+          </div>
+          <ul class="hero__destaques">
+            <li>Confirmação na hora</li>
+            <li>Sem cadastro</li>
+            <li>Lembrete no seu calendário</li>
+          </ul>
+        </div>
+
+        <aside class="cartao cartao-proximo" aria-labelledby="proximo-titulo">
+          <p class="cartao-proximo__rotulo" id="proximo-titulo">Próximo horário livre</p>
+          <p class="cartao-proximo__horario" data-proximo-horario>Calculando…</p>
+          <p class="cartao-proximo__servico" data-proximo-servico></p>
+          <a class="botao botao--primario botao--largo" href="agendar.html" data-proximo-link>Reservar este horário</a>
+          <div class="cartao-proximo__separador" aria-hidden="true"></div>
+          <p class="cartao-proximo__rotulo">Funcionamento</p>
+          <dl class="lista-horarios lista-horarios--compacta" data-horarios></dl>
+        </aside>
+      </div>
+    </section>
+
+    <section id="servicos" class="secao" aria-labelledby="servicos-titulo">
+      <div class="container">
+        <div class="secao__cabecalho">
+          <h2 id="servicos-titulo" class="secao__titulo" data-texto="servicosTitulo">Serviços e preços</h2>
+          <p class="secao__subtitulo" data-texto="servicosSubtitulo">Valores de referência.</p>
+        </div>
+        <ul class="grade-servicos" data-servicos></ul>
+      </div>
+    </section>
+
+    <section id="avaliacoes" class="secao secao--alternada" aria-labelledby="avaliacoes-titulo">
+      <div class="container">
+        <div class="secao__cabecalho">
+          <h2 id="avaliacoes-titulo" class="secao__titulo" data-texto="avaliacoesTitulo">Quem já passou por aqui</h2>
+          <p class="secao__subtitulo" data-nota-media></p>
+        </div>
+        <ul class="grade-avaliacoes" data-avaliacoes></ul>
+      </div>
+    </section>
+
+    <section id="localizacao" class="secao" aria-labelledby="localizacao-titulo">
+      <div class="container localizacao">
+        <div class="localizacao__info">
+          <h2 id="localizacao-titulo" class="secao__titulo" data-texto="localizacaoTitulo">Onde estamos</h2>
+          <address class="localizacao__endereco" data-endereco></address>
+          <p class="localizacao__referencia" data-referencia></p>
+          <div class="localizacao__acoes" data-localizacao-acoes></div>
+        </div>
+        <figure class="localizacao__mapa">
+          <img data-mapa src="img/mapa-placeholder.svg" width="640" height="420" loading="lazy" decoding="async" alt="Mapa ilustrativo (placeholder) com a localização fictícia do estúdio.">
+          <figcaption>Mapa ilustrativo. Em produção, seria um mapa real do endereço.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chamada" aria-labelledby="chamada-titulo">
+      <div class="container chamada__interno">
+        <div>
+          <h2 id="chamada-titulo" class="chamada__titulo">Pronto para o seu horário?</h2>
+          <p>Leva menos de um minuto e você já sai com o lembrete no calendário.</p>
+        </div>
+        <a class="botao botao--claro botao--grande" href="agendar.html">Agendar agora</a>
+      </div>
+    </section>
+  </main>
+
+  <div data-rodape></div>
+</body>
+</html>

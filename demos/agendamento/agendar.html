@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agendar horário — Estúdio Exemplo</title>
+  <meta name="description" content="Escolha o serviço, a data e o horário. Demonstração com dados fictícios.">
+  <meta name="theme-color" content="#0E5A52">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script type="module" src="js/pagina-agendar.js"></script>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/demos/demo.css">
+</head>
+<body>
+<div class="bt-demo" role="note"><a href="/#cases">← Bit &amp; Traço</a><span>Demonstração · dados fictícios</span></div>
+  <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
+  <div class="faixa-demo" role="note">Demonstração — os pedidos ficam salvos apenas neste navegador.</div>
+  <div data-cabecalho class="cabecalho-reserva"></div>
+
+  <main id="conteudo" tabindex="-1" class="pagina">
+    <div class="container">
+      <header class="pagina__cabecalho">
+        <h1 class="pagina__titulo" data-texto="agendarTitulo">Agende seu horário</h1>
+        <p class="pagina__subtitulo" data-texto="agendarSubtitulo">Escolha o serviço, a data e o horário.</p>
+      </header>
+
+      <ol class="etapas" aria-label="Etapas do agendamento">
+        <li class="etapas__item" data-indicador="1"><span class="etapas__numero" aria-hidden="true">1</span><span class="etapas__nome">Serviço</span></li>
+        <li class="etapas__item" data-indicador="2"><span class="etapas__numero" aria-hidden="true">2</span><span class="etapas__nome">Data e horário</span></li>
+        <li class="etapas__item" data-indicador="3"><span class="etapas__numero" aria-hidden="true">3</span><span class="etapas__nome">Seus dados</span></li>
+        <li class="etapas__item" data-indicador="4"><span class="etapas__numero" aria-hidden="true">4</span><span class="etapas__nome">Confirmação</span></li>
+      </ol>
+
+      <div class="agendamento">
+        <div class="agendamento__painel cartao">
+
+          <!-- Etapa 1: serviço -->
+          <section data-etapa="1" aria-labelledby="etapa1-titulo">
+            <h2 id="etapa1-titulo" class="etapa__titulo" tabindex="-1">Qual serviço você quer agendar?</h2>
+            <fieldset class="grupo-opcoes" aria-describedby="erro-servico">
+              <legend class="visualmente-oculto">Serviço</legend>
+              <div class="opcoes-servico" data-lista-servicos></div>
+            </fieldset>
+            <p class="erro-etapa" id="erro-servico" role="alert"></p>
+            <div class="etapa__acoes">
+              <button type="button" class="botao botao--primario" data-avancar="2">Continuar</button>
+            </div>
+          </section>
+
+          <!-- Etapa 2: data e horário -->
+          <section data-etapa="2" aria-labelledby="etapa2-titulo" hidden>
+            <h2 id="etapa2-titulo" class="etapa__titulo" tabindex="-1">Escolha a data e o horário</h2>
+            <div class="data-horario">
+              <div class="calendario">
+                <div class="calendario__topo">
+                  <button type="button" class="botao-icone" data-mes-anterior aria-label="Mês anterior"></button>
+                  <p class="calendario__mes" id="calendario-mes" aria-live="polite"></p>
+                  <button type="button" class="botao-icone" data-mes-proximo aria-label="Próximo mês"></button>
+                </div>
+                <table class="calendario__tabela" aria-labelledby="calendario-mes" aria-describedby="calendario-ajuda">
+                  <thead>
+                    <tr>
+                      <th scope="col" abbr="Domingo">D</th>
+                      <th scope="col" abbr="Segunda">S</th>
+                      <th scope="col" abbr="Terça">T</th>
+                      <th scope="col" abbr="Quarta">Q</th>
+                      <th scope="col" abbr="Quinta">Q</th>
+                      <th scope="col" abbr="Sexta">S</th>
+                      <th scope="col" abbr="Sábado">S</th>
+                    </tr>
+                  </thead>
+                  <tbody data-dias></tbody>
+                </table>
+                <p class="calendario__ajuda" id="calendario-ajuda">Só os dias com horários livres podem ser escolhidos. Use as setas do teclado para navegar entre eles.</p>
+                <ul class="calendario__legenda" aria-hidden="true">
+                  <li><span class="legenda legenda--livre"></span>Com horários</li>
+                  <li><span class="legenda legenda--selecionado"></span>Selecionado</li>
+                  <li><span class="legenda legenda--indisponivel"></span>Indisponível</li>
+                </ul>
+              </div>
+
+              <div class="horarios" data-area-horarios>
+                <h3 class="horarios__titulo" id="horarios-titulo">Horários disponíveis</h3>
+                <p class="horarios__ajuda" data-horarios-ajuda>Selecione uma data no calendário para ver os horários.</p>
+                <fieldset class="grupo-opcoes" data-horarios-grupo hidden aria-describedby="erro-horario">
+                  <legend class="visualmente-oculto" data-horarios-legenda>Horário</legend>
+                  <div data-lista-horarios></div>
+                </fieldset>
+              </div>
+            </div>
+            <p class="erro-etapa" id="erro-horario" role="alert"></p>
+            <div class="etapa__acoes">
+              <button type="button" class="botao botao--secundario" data-voltar="1">Voltar</button>
+              <button type="button" class="botao botao--primario" data-avancar="3">Continuar</button>
+            </div>
+          </section>
+
+          <!-- Etapa 3: dados pessoais -->
+          <section data-etapa="3" aria-labelledby="etapa3-titulo" hidden>
+            <h2 id="etapa3-titulo" class="etapa__titulo" tabindex="-1">Seus dados</h2>
+            <p class="etapa__texto">Usamos estes dados só para confirmar o seu horário. Campos com <span aria-hidden="true">*</span><span class="visualmente-oculto">asterisco</span> são obrigatórios.</p>
+            <form class="formulario" data-formulario-dados novalidate>
+              <div class="campo">
+                <label class="campo__rotulo" for="nome">Nome completo <span aria-hidden="true">*</span></label>
+                <input class="campo__entrada" id="nome" name="nome" type="text" autocomplete="name" required aria-describedby="nome-erro" maxlength="80">
+                <p class="campo__erro" id="nome-erro"></p>
+              </div>
+              <div class="formulario__linha">
+                <div class="campo">
+                  <label class="campo__rotulo" for="telefone">Telefone / WhatsApp <span aria-hidden="true">*</span></label>
+                  <input class="campo__entrada" id="telefone" name="telefone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(00) 00000-0000" data-mascara="telefone" required aria-describedby="telefone-dica telefone-erro" maxlength="15">
+                  <p class="campo__dica" id="telefone-dica">Com DDD. Ex.: (00) 00000-0000</p>
+                  <p class="campo__erro" id="telefone-erro"></p>
+                </div>
+                <div class="campo">
+                  <label class="campo__rotulo" for="email">E-mail <span aria-hidden="true">*</span></label>
+                  <input class="campo__entrada" id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-dica email-erro" maxlength="120">
+                  <p class="campo__dica" id="email-dica">Para enviar a confirmação.</p>
+                  <p class="campo__erro" id="email-erro"></p>
+                </div>
+              </div>
+              <div class="campo">
+                <label class="campo__rotulo" for="observacoes">Observações <span class="campo__opcional">(opcional)</span></label>
+                <textarea class="campo__entrada" id="observacoes" name="observacoes" rows="3" maxlength="300" aria-describedby="observacoes-dica"></textarea>
+                <p class="campo__dica" id="observacoes-dica">Alergias, preferências ou algo que devemos saber. Até 300 caracteres.</p>
+              </div>
+              <div class="campo campo--caixa">
+                <input class="campo__caixa" id="aceite" name="aceite" type="checkbox" required aria-describedby="aceite-erro">
+                <label for="aceite">Concordo com o uso dos meus dados para este agendamento. <span aria-hidden="true">*</span></label>
+                <p class="campo__erro" id="aceite-erro"></p>
+              </div>
+              <div class="etapa__acoes">
+                <button type="button" class="botao botao--secundario" data-voltar="2">Voltar</button>
+                <button type="submit" class="botao botao--primario">Confirmar pedido</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Etapa 4: confirmação -->
+          <section data-etapa="4" aria-labelledby="etapa4-titulo" class="confirmacao" hidden>
+            <span class="confirmacao__selo" aria-hidden="true" data-selo></span>
+            <h2 id="etapa4-titulo" class="etapa__titulo" tabindex="-1" data-texto="confirmacaoTitulo">Pedido de agendamento registrado!</h2>
+            <p class="confirmacao__texto" data-texto="confirmacaoTexto">Guardamos o seu horário.</p>
+            <p class="confirmacao__codigo">Código do pedido: <strong data-codigo></strong></p>
+            <dl class="resumo__lista resumo__lista--destaque" data-confirmacao-resumo></dl>
+            <div class="confirmacao__acoes" data-confirmacao-acoes></div>
+          </section>
+        </div>
+
+        <aside class="agendamento__resumo cartao" aria-labelledby="resumo-titulo" data-resumo>
+          <h2 class="resumo__titulo" id="resumo-titulo">Resumo</h2>
+          <dl class="resumo__lista" data-resumo-lista></dl>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div data-rodape></div>
+</body>
+</html>

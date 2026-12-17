@@ -38,7 +38,7 @@ Preços, prazos de pagamento e garantias não aparecem na página, de propósito
   página aparecer para o tema não "piscar".
 - **Fundo animado:** `assets/js/bg.js` (canvas). Move-se sozinho, tem botão de pausa e começa pausado
   para quem pediu "reduzir movimento" no sistema.
-- **Projetos:** vitrine com abas (setas, Home e End trocam de aba). Sem JavaScript, os oito projetos aparecem
+- **Projetos:** vitrine com abas (setas, Home e End trocam de aba). Sem JavaScript, os nove projetos aparecem
   um embaixo do outro. Para adicionar um projeto, copie um bloco `<article class="case" id="case-N">` no `index.html`
   e as chaves `caseN.*` no `i18n.js`; a aba é criada sozinha, com o título (`<h3>`) do card como nome.
 - **Cores:** variáveis no começo de `assets/css/styles.css`. O laranja é `#FF5A1F`. No tema claro, textos
@@ -82,7 +82,7 @@ Enquanto `FORM_ENDPOINT` estiver vazio, o formulário valida os campos e avisa q
 
 ## Imagens dos cases
 
-Seis cards mostram um **carrossel de capturas** (1200×750, WebP): no celular dá para arrastar, e no computador as
+Sete cards mostram um **carrossel de capturas** (1200×750, WebP): no celular dá para arrastar, e no computador as
 setas ficam na barra abaixo da imagem, junto com a legenda e o contador. As setas também respondem às teclas ← e →.
 As capturas do mesmo projeto ficam numa pasta em `assets/img/cases/`:
 
@@ -94,6 +94,7 @@ As capturas do mesmo projeto ficam numa pasta em `assets/img/cases/`:
 | `farol/` | Farol | abas Início, Claude, Foco e Notas, desenhadas no navegador com uma sessão de exemplo |
 | `lia/` | Lia | painel no modo simulado (sem IA): mensagens seguidas, memória, encaminhamento, consultor, dado sensível, celular |
 | `barro-vivo/` | Barro Vivo | topo, etapas da queima, planos, celular |
+| `agendamento/` | Agendamento | início, data e horário, validação dos dados, confirmação, área administrativa, celular |
 
 - Cada imagem tem texto alternativo e legenda em português (no HTML) e em inglês (`i18n.js`, chaves `caseN.sM.alt`
   e `caseN.sM.c`). Para trocar uma captura, mantenha o nome do arquivo e o tamanho 1200×750.
@@ -105,13 +106,14 @@ As capturas do mesmo projeto ficam numa pasta em `assets/img/cases/`:
 
 ## Demos dos projetos
 
-A pasta `demos/` tem versões navegáveis de quatro projetos, abertas pelos botões dos cards:
+A pasta `demos/` tem versões navegáveis de cinco projetos, abertas pelos botões dos cards:
 
 | Endereço | De onde vem |
 |---|---|
 | `/demos/sol-da-vila/` e `/demos/roda-livre/` | `Projetos/modelo-site-negocios/site` e `site-bicicletaria` |
 | `/demos/plataforma-de-cursos/` | `Projetos/ead-piloto/prototipo` |
 | `/demos/barro-vivo/` | `barro-vivo-main/barro-vivo.html` |
+| `/demos/agendamento/` | `Projetos/agendamento-demo` (só as páginas, `config.json`, `css/`, `js/` e `img/`) |
 
 Não edite `demos/` à mão (só `demos/demo.css`). Depois de mudar um projeto, rode `node tools/montar-demos.mjs`
 dentro desta pasta: ele copia tudo de novo, põe a faixa "Demonstração · dados fictícios" com o link de volta,
@@ -120,7 +122,10 @@ marca as páginas como `noindex` e tira o script inline do Barro Vivo.
 - **Fora do Google:** as demos têm marcas, endereços e telefones inventados. `_headers` manda `X-Robots-Tag: noindex`
   em `/demos/*`, e cada página tem `<meta name="robots" content="noindex">`.
 - **Segurança:** cada demo tem a sua política de conteúdo em `_headers`, mais aberta que a do site só no que ela usa:
-  estilos inline (as três), o mapa do Google (modelo de site) e o Google Fonts (Barro Vivo). Scripts inline continuam bloqueados.
+  estilos inline (as três), o mapa do Google (modelo de site) e o Google Fonts (Barro Vivo). O agendamento não precisa de estilos inline;
+  só lê o próprio `config.json` (`connect-src 'self'`). Scripts inline continuam bloqueados.
+- **Agendamento:** os pedidos e mensagens da demo ficam no `localStorage` de quem visita; nada é enviado. A senha da área
+  administrativa (`demo2026`) é só ilustrativa. As capturas do card foram feitas em 17/12/2026, por isso o calendário mostra dezembro.
 - **Só GitHub:** o Farol é um app de Windows e tem só o link do repositório. O auditor ainda não tem link: o repositório
   dele (`betobelch/auditor-sites`) é privado.
 - O endereço `any.bittracos.workers.dev` também aparece em `tools/montar-demos.mjs` (`URL_SITE`): troque quando houver domínio.

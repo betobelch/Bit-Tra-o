@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Administração (demo) — Estúdio Exemplo</title>
+  <meta name="theme-color" content="#0E5A52">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script type="module" src="js/pagina-admin.js"></script>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/demos/demo.css">
+</head>
+<body>
+<div class="bt-demo" role="note"><a href="/#cases">← Bit &amp; Traço</a><span>Demonstração · dados fictícios</span></div>
+  <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
+  <div class="faixa-demo" role="note">Área administrativa de demonstração — a senha é fictícia e não protege dados reais.</div>
+  <div data-cabecalho class="cabecalho-reserva"></div>
+
+  <main id="conteudo" tabindex="-1" class="pagina">
+    <div class="container">
+
+      <!-- Login -->
+      <section class="cartao login" data-login aria-labelledby="login-titulo" hidden>
+        <h1 id="login-titulo" class="pagina__titulo">Área administrativa</h1>
+        <p class="etapa__texto">Entre com a senha de demonstração (está no README do projeto).</p>
+        <form class="formulario" data-formulario-login novalidate>
+          <div class="campo">
+            <label class="campo__rotulo" for="senha">Senha</label>
+            <input class="campo__entrada" id="senha" name="senha" type="password" autocomplete="current-password" required aria-describedby="senha-erro">
+            <p class="campo__erro" id="senha-erro" role="alert"></p>
+          </div>
+          <button type="submit" class="botao botao--primario botao--largo">Entrar</button>
+        </form>
+      </section>
+
+      <!-- Painel -->
+      <section data-painel aria-labelledby="painel-titulo" hidden>
+        <header class="painel__cabecalho">
+          <div>
+            <h1 id="painel-titulo" class="pagina__titulo">Agendamentos</h1>
+            <p class="pagina__subtitulo">Pedidos feitos neste navegador. As ocupações fictícias da demo não aparecem aqui.</p>
+          </div>
+          <div class="painel__acoes">
+            <button type="button" class="botao botao--secundario botao--compacto" data-limpar>Limpar dados da demo</button>
+            <button type="button" class="botao botao--texto botao--compacto" data-sair>Sair</button>
+          </div>
+        </header>
+
+        <ul class="indicadores" data-indicadores></ul>
+
+        <div class="painel__filtros" role="group" aria-label="Filtrar agendamentos">
+          <button type="button" class="filtro" data-filtro="proximos" aria-pressed="true">Próximos</button>
+          <button type="button" class="filtro" data-filtro="todos" aria-pressed="false">Todos</button>
+        </div>
+
+        <div class="tabela-envoltorio" data-tabela-agendamentos></div>
+
+        <h2 class="secao__titulo painel__subtitulo">Mensagens de contato</h2>
+        <div class="tabela-envoltorio" data-tabela-mensagens></div>
+      </section>
+    </div>
+  </main>
+
+  <div data-rodape></div>
+</body>
+</html>
