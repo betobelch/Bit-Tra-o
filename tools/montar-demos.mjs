@@ -22,7 +22,7 @@ for (const [nome, pasta] of Object.entries(fontes)) {
   if (!existsSync(pasta)) throw new Error(`Não achei a pasta de ${nome}: ${pasta}`);
 }
 
-const IGNORAR = new Set(['robots.txt', 'sitemap.xml', 'README.md', '.git', '.gitignore']);
+const IGNORAR = new Set(['robots.txt', 'sitemap.xml', 'README.md', 'README.en.md', 'LICENSE', 'docs', '.git', '.gitignore']);
 const copiar = (de, para) => cpSync(de, para, { recursive: true, filter: (src) => !IGNORAR.has(src.split(/[\\/]/).pop()) });
 
 for (const nome of Object.keys(fontes)) rmSync(join(DEMOS, nome), { recursive: true, force: true });
@@ -34,7 +34,7 @@ copiar(fontes['plataforma-de-cursos'], join(DEMOS, 'plataforma-de-cursos'));
 
 // Agendamento: só o que o navegador usa (sem capturas, ferramentas, servidor local e documentação).
 {
-  const FORA = new Set(['capturas', 'ferramentas', 'servidor.js', 'abrir-demo.bat', 'PRODUCAO.md']);
+  const FORA = new Set(['capturas', 'ferramentas', 'servidor.js', 'abrir-demo.bat', 'PRODUCAO.md', 'PRODUCAO.en.md']);
   cpSync(fontes['agendamento'], join(DEMOS, 'agendamento'), {
     recursive: true,
     filter: (src) => { const n = src.split(/[\\/]/).pop(); return !IGNORAR.has(n) && !FORA.has(n); },

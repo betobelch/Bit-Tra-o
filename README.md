@@ -1,154 +1,105 @@
-# Portfólio do Roberto (Bit & Traço)
+<div align="center">
 
-Site estático de uma página, em português e inglês, com tema claro/escuro e um fundo animado
-("design vira código"): à esquerda, curvas suaves com pontos de ancoragem como no Figma; à direita,
-as mesmas curvas encaixadas em uma grade e transformadas em pixels.
+# Bit & Traço · Portfólio
 
-Não tem build nem dependências. São só HTML, CSS e JavaScript.
+**Site e portfólio de um desenvolvedor web e de software: design e código feitos pela mesma pessoa.**
 
-## Ver no computador
+[![Site no ar](https://img.shields.io/badge/site-no%20ar-FF5A1F?style=flat-square)](https://any.bittracos.workers.dev)
+![HTML](https://img.shields.io/badge/HTML-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS](https://img.shields.io/badge/CSS-1572B6?style=flat-square&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Cloudflare Workers](https://img.shields.io/badge/Cloudflare%20Workers-F38020?style=flat-square&logo=cloudflare&logoColor=white)
+[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue?style=flat-square)](LICENSE)
+
+🇧🇷 Português · [🇺🇸 English](README.en.md)
+
+**[any.bittracos.workers.dev](https://any.bittracos.workers.dev)**
+
+</div>
+
+![Página inicial do Bit & Traço: título "Sites desenhados e programados pela mesma pessoa" sobre o fundo animado que transforma curvas em pixels](docs/captura-inicio.png)
+
+## O problema
+
+Quem contrata um site quer ver trabalho de verdade antes de fechar: projetos navegáveis, não só imagens soltas.
+Ao mesmo tempo, o próprio portfólio precisa provar o que promete. Um site de desenvolvedor lento, inacessível ou
+com falhas de segurança derruba a confiança antes da primeira conversa. E parte dos clientes está fora do Brasil,
+então ele precisa funcionar em dois idiomas.
+
+## A solução
+
+Um site de uma página, sem build e sem dependências, que funciona como cartão de visita e vitrine:
+
+- **Bilíngue (PT/EN):** o português está no HTML e o inglês vem de um dicionário em JavaScript. A escolha fica salva no navegador.
+- **Tema claro/escuro** que segue o sistema e não "pisca" ao carregar.
+- **Fundo animado "design vira código":** curvas com pontos de ancoragem, como no Figma, que se encaixam numa grade e viram pixels. Tem botão de pausa e começa parado para quem pediu "reduzir movimento".
+- **Vitrine com 9 projetos em abas**, com carrossel de capturas (arrastável no celular, setas e teclado no computador).
+- **Demos navegáveis** de cinco projetos dentro do próprio site, em `/demos/`, com faixa "dados fictícios" e fora do Google (`noindex`).
+- **Formulário de contato** pelo Formspree, com campo-isca anti-spam e mensagens montadas com `textContent`.
+- **Segurança:** política de conteúdo (CSP) restrita sem scripts nem estilos inline, `frame-ancestors` por cabeçalho e uma CSP própria para cada demo.
+
+## Tecnologias
+
+| Área | O que foi usado |
+|---|---|
+| Interface | HTML semântico, CSS com variáveis, JavaScript puro (sem frameworks) |
+| Animação | Canvas 2D (`assets/js/bg.js`) |
+| Idiomas | Dicionário próprio (`assets/js/i18n.js`) com atributos `data-i18n` |
+| Formulário | Formspree |
+| Hospedagem | Cloudflare Workers (assets estáticos), cabeçalhos em `_headers` |
+| Testes | Python + Playwright (`tests/e2e.py`) |
+| Fontes | TeX Gyre Adventor e Latin Modern Mono, servidas localmente |
+
+## Resultado
+
+- **No ar** em [any.bittracos.workers.dev](https://any.bittracos.workers.dev), com 9 projetos e 5 demos navegáveis.
+- **Zero dependências de execução:** o site é servido como arquivos estáticos; não há `npm install` nem etapa de build.
+- **Teste de ponta a ponta automatizado** que confere animação, pausa, tema, idiomas, formulário (envio simulado e campo anti-spam), página 404, `_headers`, `robots.txt`, `sitemap.xml`, menu no celular (360 e 390 px), rolagem lateral, contraste e erros no console.
+- **Acessibilidade pensada desde o início:** navegação das abas por teclado (setas, Home, End), conteúdo completo sem JavaScript, respeito a "reduzir movimento" e laranja escurecido (`#C23B00`) no tema claro para atingir contraste suficiente.
+
+## Como rodar
+
+Não há instalação. Abra o `index.html` no navegador ou sirva a pasta:
 
 ```bash
 python3 -m http.server 8230
 # abra http://127.0.0.1:8230
 ```
 
-(Também funciona abrindo o `index.html` direto no navegador.)
-
-## O que ainda é provisório
-
-Tudo abaixo foi proposto como exemplo e precisa da sua aprovação antes de publicar:
-
-| O quê | Onde mudar |
-|---|---|
-| Domínio próprio (planejado: **bitetraco.com.br**) | ainda não foi comprado. Por enquanto o site usa o endereço grátis **any.bittracos.workers.dev**, que está em `index.html` (canonical e tags de compartilhamento), `robots.txt` e `sitemap.xml`. Veja "Quando comprar o domínio" |
-| Textos em português e inglês | `index.html` (atributos `data-i18n`) e `assets/js/i18n.js` (objeto `EN`) |
-
-Já definidos: nome **Bit & Traço**, formulário no Formspree (`FORM_ENDPOINT` em `assets/js/main.js`), e-mail **bittracos@gmail.com** (`index.html`, `id="email-addr"`),
-Instagram **@bit_tracos** (contato e rodapé) e a inicial **R** no lugar de foto (`#sobre`).
-Não há CNPJ nem MEI no rodapé porque ainda não existem.
-
-Preços, prazos de pagamento e garantias não aparecem na página, de propósito.
-
-## Como funciona
-
-- **Idiomas:** o português está no HTML. O inglês vem de `assets/js/i18n.js`. A escolha fica salva no navegador;
-  sem escolha salva, o site abre em português, qualquer que seja o idioma do navegador.
-- **Tema:** botão no topo. Sem escolha salva, segue o tema do sistema. `assets/js/theme-init.js` roda antes da
-  página aparecer para o tema não "piscar".
-- **Fundo animado:** `assets/js/bg.js` (canvas). Move-se sozinho, tem botão de pausa e começa pausado
-  para quem pediu "reduzir movimento" no sistema.
-- **Projetos:** vitrine com abas (setas, Home e End trocam de aba). Sem JavaScript, os nove projetos aparecem
-  um embaixo do outro. Para adicionar um projeto, copie um bloco `<article class="case" id="case-N">` no `index.html`
-  e as chaves `caseN.*` no `i18n.js`; a aba é criada sozinha, com o título (`<h3>`) do card como nome.
-- **Cores:** variáveis no começo de `assets/css/styles.css`. O laranja é `#FF5A1F`. No tema claro, textos
-  em laranja usam `#C23B00` porque o laranja puro não tem contraste suficiente sobre branco (3,1:1).
-- **Fontes:** TeX Gyre Adventor (texto) e Latin Modern Mono (detalhes), em `assets/fonts/`, com a licença
-  em `assets/fonts/LICENSES.txt`.
-- **Segurança:** a página usa uma política de conteúdo (CSP) restrita, sem scripts ou estilos inline, e
-  monta mensagens com `textContent`.
-
-## Formulário (Formspree)
-
-O endereço do formulário (`https://formspree.io/f/moejlkky`) já está em `FORM_ENDPOINT`, em `assets/js/main.js`, e o domínio
-`formspree.io` está liberado em `connect-src` na política de conteúdo (CSP) do `index.html`. Os testes simulam o envio;
-nenhuma mensagem real foi mandada. **Depois de publicar, faça um envio de teste** e confira que a mensagem chegou
-em bittracos@gmail.com (o Formspree pode pedir uma confirmação na primeira vez).
-O plano gratuito tem limite de envios por mês; confira o limite atual no site do Formspree.
-
-**Anti-spam:** o formulário tem um campo-isca (`_gotcha`, fora da tela). Se um robô preencher, o site finge que
-enviou e não manda nada. O Formspree também ignora envios com esse campo preenchido; a documentação dele só
-descreve isso para formulários HTML comuns, por isso o site não depende disso.
-
-## Publicar no Cloudflare
-
-O site está no Cloudflare Workers, no projeto **any**: https://any.bittracos.workers.dev/
-
-1. Se o endereço mudar, troque `any.bittracos.workers.dev` em `index.html`, `robots.txt` e `sitemap.xml` antes de subir.
-2. Suba só o que o site usa: `index.html`, `404.html`, `_headers`, `robots.txt`, `sitemap.xml`, `favicon.ico`,
-   `apple-touch-icon.png` e as pastas `assets/` e `demos/`. As pastas `tests/` e `tools/` e este README não precisam ir ao ar.
-3. Depois de publicar, confira: o site abre, o formulário envia, `/qualquer-coisa` mostra a página 404 e o
-   cabeçalho `content-security-policy` aparece nas respostas.
-
-Detalhes que valem saber:
-- `_headers` repete a política de conteúdo (CSP) da tag `<meta>` do `index.html` e acrescenta `frame-ancestors`
-  (impede o site de abrir dentro de iframes de terceiros), que só funciona como cabeçalho. Se mudar uma, mude a outra.
-- `_headers` tem, comentadas, as linhas que escondem os endereços `*.pages.dev` do Google. Elas ficam desligadas enquanto o site só tem esse endereço.
-- Se ligar o Web Analytics da Cloudflare, o script dele será bloqueado pela política de conteúdo; seria preciso liberar os domínios dele.
-- O comportamento da página `404.html` no Cloudflare Pages não foi conferido na documentação; teste depois de publicar.
-
-Enquanto `FORM_ENDPOINT` estiver vazio, o formulário valida os campos e avisa que o envio ainda não está ativo
-(em vez de fingir que enviou).
-
-## Imagens dos cases
-
-Sete cards mostram um **carrossel de capturas** (1200×750, WebP): no celular dá para arrastar, e no computador as
-setas ficam na barra abaixo da imagem, junto com a legenda e o contador. As setas também respondem às teclas ← e →.
-As capturas do mesmo projeto ficam numa pasta em `assets/img/cases/`:
-
-| Pasta | Projeto | Capturas |
-|---|---|---|
-| `modelo-site/` | Modelo de site | Sol da Vila (topo e cardápio), Roda Livre (topo e serviços), celular |
-| `auditor/` | Auditor de sites | relatório do próprio Bit & Traço (16/12/2026): nota, "Comece por aqui", detalhes, celular |
-| `plataforma/` | Plataforma de cursos | início, página do curso, painel do aluno, aula, celular |
-| `farol/` | Farol | abas Início, Claude, Foco e Notas, desenhadas no navegador com uma sessão de exemplo |
-| `lia/` | Lia | painel no modo simulado (sem IA): mensagens seguidas, memória, encaminhamento, consultor, dado sensível, celular |
-| `barro-vivo/` | Barro Vivo | topo, etapas da queima, planos, celular |
-| `agendamento/` | Agendamento | início, data e horário, validação dos dados, confirmação, área administrativa, celular |
-
-- Cada imagem tem texto alternativo e legenda em português (no HTML) e em inglês (`i18n.js`, chaves `caseN.sM.alt`
-  e `caseN.sM.c`). Para trocar uma captura, mantenha o nome do arquivo e o tamanho 1200×750.
-- A imagem "celular" de cada projeto junta três telas de 390 px de largura lado a lado, sobre um fundo nas cores do projeto.
-- **Yakisoba Lucky** e **Feirinha** continuam com uma imagem só (`yakisoba-lucky.webp`, `feirinha.webp`), porque os
-  arquivos desses projetos não estão nesta pasta. A Feirinha está com fontes substitutas (Inter e DejaVu Sans Mono).
-- Os cards são rotulados "marca fictícia" (Sol da Vila, Lia, Yakisoba Lucky, Feirinha e Barro Vivo) ou "dados fictícios"
-  (plataforma de cursos). O auditor e o Farol não levam rótulo: são ferramentas reais.
-
-## Demos dos projetos
-
-A pasta `demos/` tem versões navegáveis de cinco projetos, abertas pelos botões dos cards:
-
-| Endereço | De onde vem |
-|---|---|
-| `/demos/sol-da-vila/` e `/demos/roda-livre/` | `Projetos/modelo-site-negocios/site` e `site-bicicletaria` |
-| `/demos/plataforma-de-cursos/` | `Projetos/ead-piloto/prototipo` |
-| `/demos/barro-vivo/` | `barro-vivo-main/barro-vivo.html` |
-| `/demos/agendamento/` | `Projetos/agendamento-demo` (só as páginas, `config.json`, `css/`, `js/` e `img/`) |
-
-Não edite `demos/` à mão (só `demos/demo.css`). Depois de mudar um projeto, rode `node tools/montar-demos.mjs`
-dentro desta pasta: ele copia tudo de novo, põe a faixa "Demonstração · dados fictícios" com o link de volta,
-marca as páginas como `noindex` e tira o script inline do Barro Vivo.
-
-- **Fora do Google:** as demos têm marcas, endereços e telefones inventados. `_headers` manda `X-Robots-Tag: noindex`
-  em `/demos/*`, e cada página tem `<meta name="robots" content="noindex">`.
-- **Segurança:** cada demo tem a sua política de conteúdo em `_headers`, mais aberta que a do site só no que ela usa:
-  estilos inline (as três), o mapa do Google (modelo de site) e o Google Fonts (Barro Vivo). O agendamento não precisa de estilos inline;
-  só lê o próprio `config.json` (`connect-src 'self'`). Scripts inline continuam bloqueados.
-- **Agendamento:** os pedidos e mensagens da demo ficam no `localStorage` de quem visita; nada é enviado. A senha da área
-  administrativa (`demo2026`) é só ilustrativa. As capturas do card foram feitas em 17/12/2026, por isso o calendário mostra dezembro.
-- **Só GitHub:** o Farol é um app de Windows e tem só o link do repositório. O auditor ainda não tem link: o repositório
-  dele (`betobelch/auditor-sites`) é privado.
-- O endereço `any.bittracos.workers.dev` também aparece em `tools/montar-demos.mjs` (`URL_SITE`): troque quando houver domínio.
-
-## Quando comprar o domínio
-
-1. Registre o domínio no Registro.br (o .com.br custa cerca de R$ 40/ano, e pessoa física pode registrar com CPF).
-2. No Cloudflare, abra o projeto **any** e adicione o domínio em "Domains & Routes".
-3. Troque `any.bittracos.workers.dev` pelo domínio novo em `index.html`, `robots.txt` e `sitemap.xml`.
-4. Redirecione o endereço antigo para o domínio novo, ou desligue o endereço `workers.dev` no painel.
-5. Atualize o link do Instagram e de qualquer lugar onde o endereço antigo foi divulgado.
-
-## Ícones e compartilhamento
-
-- `assets/img/favicon.svg` (ícone Degraus final), `favicon.ico` (16, 32 e 48 px) e `apple-touch-icon.png` (180×180, fundo preto cheio).
-- `assets/img/og-image.png` (1200×630): imagem que aparece quando o link é compartilhado.
-
-## Testes
-
-`tests/e2e.py` (Python + Playwright) confere: animação mudando entre quadros, pausa, tema, idiomas,
-formulário (inclusive o envio ao Formspree, simulado, e o campo anti-spam), e-mail e links do Instagram, idioma padrão, página 404, ícones e imagem de compartilhamento, `_headers`, `robots.txt` e `sitemap.xml`, menu no celular (360 e 390 px), rolagem lateral, contraste e erros no console.
+Testes de ponta a ponta:
 
 ```bash
 python3 -m http.server 8230 &
-pip install playwright && python3 tests/e2e.py
+pip install playwright && python3 -m playwright install chromium
+python3 tests/e2e.py
 ```
+
+## Estrutura
+
+```
+index.html            página única (português no HTML)
+404.html              página de erro
+_headers              CSP e cabeçalhos de segurança (Cloudflare)
+assets/css/           estilos e variáveis de cor
+assets/js/            tema, idiomas, animação, abas, carrossel e formulário
+assets/img/cases/     capturas de cada projeto (1200×750, WebP)
+demos/                versões navegáveis dos projetos (geradas, não editar à mão)
+tools/montar-demos.mjs  copia os projetos para demos/ e aplica faixa e noindex
+tests/e2e.py          testes de ponta a ponta (Playwright)
+docs/MANUTENCAO.md    manual de manutenção: publicação, formulário, demos e domínio
+```
+
+Detalhes de publicação, formulário, demos e troca de domínio estão em **[docs/MANUTENCAO.md](docs/MANUTENCAO.md)**.
+
+## Licença
+
+Código sob a [licença MIT](LICENSE). As fontes têm licença própria, em `assets/fonts/LICENSES.txt`.
+O nome e a marca Bit & Traço não estão incluídos na licença.
+
+---
+
+<div align="center">
+
+Feito por **Roberto Belchior** · [Bit & Traço](https://any.bittracos.workers.dev) · [Instagram](https://www.instagram.com/bit_tracos/)
+
+</div>
