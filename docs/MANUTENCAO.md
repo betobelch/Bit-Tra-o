@@ -72,6 +72,32 @@ O site está no Cloudflare Workers, no projeto **any**: https://any.bittracos.wo
 3. Depois de publicar, confira: o site abre, o formulário envia, `/qualquer-coisa` mostra a página 404 e o
    cabeçalho `content-security-policy` aparece nas respostas.
 
+### Contador de visitas
+
+O Worker `worker/index.js` entrega os arquivos do site e conta as visitas num banco D1 (`bittraco-visitas`).
+Conta uma visita por pessoa (IP) por dia **sem guardar o IP**: o IP vira um código com um sal aleatório do dia,
+e o sal é apagado no dia seguinte. Robôs, prévias de link (WhatsApp, redes sociais), arquivos (imagens, CSS, JS),
+páginas 404 e as suas próprias visitas não contam.
+
+- **Painel:** https://any.bittracos.workers.dev/painel-visitas. O navegador pede usuário e senha: o usuário pode ser
+  qualquer um, a senha é o secret `SENHA_PAINEL`. Depois de abrir o painel, as visitas daquele navegador deixam de contar
+  (cookie `bt_dono`, vale 1 ano).
+- **Trocar a senha:** `npx wrangler secret put SENHA_PAINEL --name any`.
+- **Primeira instalação** (feita em 21/12/2026): `npx wrangler d1 create bittraco-visitas`, colocar o
+  `database_id` no `wrangler.jsonc` e rodar `npx wrangler d1 execute bittraco-visitas --remote --file worker/schema.sql`.
+
+Para publicar, a pasta temporária leva `public/` (os arquivos do site), a pasta `worker/` e este `wrangler.jsonc`:
+
+```jsonc
+{"name":"any","main":"./worker/index.js","compatibility_date":"2026-10-11","workers_dev":true,
+ "assets":{"directory":"./public","binding":"ASSETS","not_found_handling":"404-page","run_worker_first":true},
+ "d1_databases":[{"binding":"DB","database_name":"bittraco-visitas","database_id":"ae41ab6b-e6c6-4d0b-9f99-6b4c253e49f9"}]}
+```
+
+`run_worker_first` faz o Worker ver todos os pedidos (ele só conta páginas). Os cabeçalhos de `_headers` continuam
+valendo, porque o Worker entrega os arquivos pelo `ASSETS`. Testar no PC: `npx wrangler d1 execute bittraco-visitas --local --file worker/schema.sql`,
+um `.dev.vars` com `SENHA_PAINEL=...` e `npx wrangler dev --local`.
+
 Detalhes que valem saber:
 - `_headers` repete a política de conteúdo (CSP) da tag `<meta>` do `index.html` e acrescenta `frame-ancestors`
   (impede o site de abrir dentro de iframes de terceiros), que só funciona como cabeçalho. Se mudar uma, mude a outra.
