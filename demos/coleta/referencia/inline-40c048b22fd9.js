@@ -1,0 +1,1 @@
+self.__next_f.push([1,"14:\"/demos/coleta/_next/static/chunks/0kt-2e1_3jjhz.js\"\n15:I[72222,[\"$4\",\"$14\"],\"AlternarTema\"]\n7:C\n"])

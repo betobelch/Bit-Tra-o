@@ -134,7 +134,7 @@ As capturas do mesmo projeto ficam numa pasta em `assets/img/cases/`:
 
 ## Demos dos projetos
 
-A pasta `demos/` tem versões navegáveis de cinco projetos, abertas pelos botões dos cards:
+A pasta `demos/` tem versões navegáveis de seis projetos, abertas pelos botões dos cards:
 
 | Endereço | De onde vem |
 |---|---|
@@ -142,6 +142,7 @@ A pasta `demos/` tem versões navegáveis de cinco projetos, abertas pelos botõ
 | `/demos/plataforma-de-cursos/` | `Projetos/ead-piloto/prototipo` |
 | `/demos/barro-vivo/` | `barro-vivo-main/barro-vivo.html` |
 | `/demos/agendamento/` | `Projetos/agendamento-demo` (só as páginas, `config.json`, `css/`, `js/` e `img/`) |
+| `/demos/coleta/` | `Projetos/coleta/apps/web/out`, gerada com `npm run exportar:demo` dentro do projeto (Next.js estático) |
 
 Não edite `demos/` à mão (só `demos/demo.css`). Depois de mudar um projeto, rode `node tools/montar-demos.mjs`
 dentro desta pasta: ele copia tudo de novo, põe a faixa "Demonstração · dados fictícios" com o link de volta,
@@ -154,6 +155,11 @@ marca as páginas como `noindex` e tira o script inline do Barro Vivo.
   só lê o próprio `config.json` (`connect-src 'self'`). Scripts inline continuam bloqueados.
 - **Agendamento:** os pedidos e mensagens da demo ficam no `localStorage` de quem visita; nada é enviado. A senha da área
   administrativa (`demo2026`) é só ilustrativa. As capturas do card foram feitas em 17/12/2026, por isso o calendário mostra dezembro.
+- **Coleta:** é um app Next.js. Antes de `node tools/montar-demos.mjs`, rode `npm run exportar:demo` em `Projetos/coleta`.
+  A ferramenta não injeta a faixa nem o `noindex` no HTML dele (o React recusaria HTML a mais ao hidratar): os dois já vêm
+  da versão estática. Ela transforma os scripts inline do Next em arquivos (a CSP fica com `script-src 'self'`) e cria
+  cópias com nome achatado dos dados de pré-carregamento (`__next.referencia.__PAGE__.txt`), que o Next 16 exporta em pasta.
+  A demo abre em `/demos/coleta/referencia/` (etapa 1: sistema de design). Capturas do card feitas em 21/12/2026.
 - **Só GitHub:** o Farol é um app de Windows e tem só o link do repositório. O auditor ainda não tem link: o repositório
   dele (`betobelch/auditor-sites`) é privado.
 - O endereço `any.bittracos.workers.dev` também aparece em `tools/montar-demos.mjs` (`URL_SITE`): troque quando houver domínio.

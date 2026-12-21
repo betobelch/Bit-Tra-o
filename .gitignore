@@ -1,1 +1,4 @@
 .wrangler/
+
+# Capturas geradas por tests/e2e.py
+tests/out/

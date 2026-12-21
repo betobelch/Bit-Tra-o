@@ -35,6 +35,12 @@
 /demos/agendamento/*
   ! Content-Security-Policy
   Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+# Coleta (Next.js exportado): sem estilos nem scripts inline (montar-demos tira os do Next para arquivos);
+# fontes servidas pela própria demo; connect-src 'self' para os dados de navegação do Next (.txt).
+/demos/coleta/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+
 
 # Enquanto o site usa só o endereço bitetraco.pages.dev, ele pode aparecer no Google.
 # Quando houver domínio próprio, tire o "# " das linhas abaixo para manter os endereços *.pages.dev

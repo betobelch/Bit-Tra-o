@@ -1,0 +1,25 @@
+1:"$Sreact.fragment"
+2:"/demos/coleta/_next/static/chunks/0_tqktpw_48d3.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+8:"/demos/coleta/_next/static/chunks/40y9ndo8yism_.js"
+9:I[22016,["$2","$8"],""]
+a:I[97367,["$2"],"OutletBoundary"]
+b:"$Sreact.suspense"
+e:"ViewportBoundary"
+f:I[97367,["$2"],"$e"]
+10:"MetadataBoundary"
+11:I[97367,["$2"],"$10"]
+12:I[27201,["$2"],"IconMark"]
+:HL["/demos/coleta/_next/static/chunks/1sbsj_bzf3n3x.css","style"]
+:HL["/demos/coleta/_next/static/chunks/2zhlfvqao48i3.css","style"]
+6:X
+7:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"className":"K02fYa_inicio","children":[["$","p",null,{"className":"K02fYa_marca","children":"Coleta"}],["$","h1",null,{"className":"K02fYa_titulo","children":"Os documentos do mês de cada cliente, pedidos, recebidos e organizados."}],["$","p",null,{"className":"K02fYa_texto","children":["Em construção. A etapa 1 traz os tokens de design e a ",["$","$L9",null,{"href":"/referencia","children":"referência de componentes"}],"."]}]]}],[["$","link","0",{"rel":"stylesheet","href":"/demos/coleta/_next/static/chunks/2zhlfvqao48i3.css","precedence":"next"}],["$","script","script-0",{"src":"/demos/coleta/_next/static/chunks/40y9ndo8yism_.js","async":true}]],["$","$La",null,{"children":["$","$b",null,{"name":"Next.MetadataOutlet","children":"$@c"}]}]]}],"p":"$@d","v":null,"s":"$6"}}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/demos/coleta/_next/static/chunks/1sbsj_bzf3n3x.css","precedence":"next"}],["$","script","script-0",{"src":"/demos/coleta/_next/static/chunks/0_tqktpw_48d3.js","async":true}]],["$","html",null,{"lang":"pt-BR","data-tema":"claro","children":["$","body",null,{"children":[["$","div",null,{"className":"htTDZq_faixa","role":"note","children":[["$","a",null,{"href":"/#cases","children":"← Bit & Traço"}],["$","span",null,{"children":"Demonstração · dados fictícios"}]]}],["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]]}]}]]}],"p":"$@5","v":null,"s":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$Lf",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f4f1ea","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#191b1c","media":"(prefers-color-scheme: dark)"}]]}],["$","$L11",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Coleta"}],["$","meta","1",{"name":"description","content":"Documentos mensais dos clientes do escritório de contabilidade, pedidos, recebidos e organizados."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}],["$","link","3",{"rel":"icon","href":"/demos/coleta/icon.svg?icon.1051s28ue2jgq.svg","sizes":"any","type":"image/svg+xml"}],["$","$L12","4",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@13","v":null,"s":"$6"}},"u":"$@14","b":"YgcCCV_VzT54Q0pEOM-7Q"}
+c:null
+6:300
+14:true
+6:C
+5:"$undefined"
+13:"$undefined"
+d:"$undefined"
