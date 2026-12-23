@@ -42,7 +42,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--bg); color: var(--fg); scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 8px); -webkit-text-size-adjust: 100%; }
 body { margin: 0; font: 400 1.0625rem/1.6 var(--font-sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden; }
-h1, h2, h3, p, ul, ol, figure { margin: 0; }
+h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
@@ -127,7 +127,10 @@ button { cursor: pointer; }
 .service p { margin-top: 10px; max-width: 52ch; color: var(--muted); }
 .service .tags { margin-top: 16px; }
 
-/* cases: vitrine com abas */
+/* cases: dois grupos (sistemas próprios e sites), cada um com sua vitrine de abas */
+.case-group + .case-group { margin-top: clamp(64px, 8vw, 104px); }
+.group-title { font-size: clamp(1.5rem, 2.6vw, 2.125rem); line-height: 1.15; letter-spacing: -.02em; }
+.group-lead { margin: 8px 0 24px; color: var(--muted); }
 .tabs { display: flex; overflow-x: auto; scrollbar-width: thin; }
 .tab { flex: 0 0 auto; margin-right: -1.5px; padding: 14px 22px 13px; border: 1.5px solid var(--edge); border-bottom: 0; background: var(--tint); color: var(--muted); font-weight: 700; font-size: .9375rem; line-height: 1.2; white-space: nowrap; transition: color .15s, background .15s; }
 .tab:hover { color: var(--fg); }
@@ -142,7 +145,7 @@ button { cursor: pointer; }
 .case-shot { display: flex; align-items: center; background: #0a0a0a; }
 .case-shot img { width: 100%; }
 .case-body { display: flex; flex-direction: column; padding: clamp(24px, 3vw, 44px); border-left: 1px solid var(--line); }
-.case-body h3 { font-size: clamp(1.625rem, 2.8vw, 2.375rem); line-height: 1.1; letter-spacing: -.025em; }
+.case-body h4 { font-size: clamp(1.625rem, 2.8vw, 2.375rem); line-height: 1.1; letter-spacing: -.025em; }
 .case-kind { margin-top: 10px; color: var(--muted); font-size: .9375rem; }
 .case-body p:not(.case-kind) { margin-top: 18px; max-width: 46ch; }
 .case-body .tags { margin-top: auto; padding-top: 24px; }

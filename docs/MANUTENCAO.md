@@ -40,9 +40,11 @@ Preços, prazos de pagamento e garantias não aparecem na página, de propósito
   página aparecer para o tema não "piscar".
 - **Fundo animado:** `assets/js/bg.js` (canvas). Move-se sozinho, tem botão de pausa e começa pausado
   para quem pediu "reduzir movimento" no sistema.
-- **Projetos:** vitrine com abas (setas, Home e End trocam de aba). Sem JavaScript, os nove projetos aparecem
-  um embaixo do outro. Para adicionar um projeto, copie um bloco `<article class="case" id="case-N">` no `index.html`
-  e as chaves `caseN.*` no `i18n.js`; a aba é criada sozinha, com o título (`<h3>`) do card como nome.
+- **Projetos:** dois grupos, **Sistemas próprios** e **Sites**, cada um com sua vitrine de abas (setas, Home e End trocam de
+  aba dentro do grupo). Sem JavaScript, todos os projetos aparecem
+  um embaixo do outro. Para adicionar um projeto, copie um bloco `<article class="case" id="case-N">` no `index.html`,
+  dentro do grupo certo (`#projetos-sistemas` ou `#projetos-sites`),
+  e as chaves `caseN.*` no `i18n.js`; a aba é criada sozinha, com o título (`<h4>`) do card como nome.
 - **Cores:** variáveis no começo de `assets/css/styles.css`. O laranja é `#FF5A1F`. No tema claro, textos
   em laranja usam `#C23B00` porque o laranja puro não tem contraste suficiente sobre branco (3,1:1).
 - **Fontes:** TeX Gyre Adventor (texto) e Latin Modern Mono (detalhes), em `assets/fonts/`, com a licença

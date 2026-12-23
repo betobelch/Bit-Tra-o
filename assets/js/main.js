@@ -70,16 +70,18 @@
     });
   }
 
-  // vitrine de projetos: abas (sem JavaScript, os seis projetos aparecem um embaixo do outro)
-  var tabList = document.querySelector('.tabs');
-  var cases = Array.prototype.slice.call(document.querySelectorAll('.case'));
-  if (tabList && cases.length) {
-    var tabs = cases.map(function (panel, i) {
-      var name = panel.querySelector('h3').textContent;
+  // vitrine de projetos: um conjunto de abas por grupo, Sistemas próprios e Sites
+  // (sem JavaScript, os projetos aparecem um embaixo do outro)
+  Array.prototype.forEach.call(document.querySelectorAll('.showcase'), function (showcase) {
+    var tabList = showcase.querySelector('.tabs');
+    var cases = Array.prototype.slice.call(showcase.querySelectorAll('.case'));
+    if (!tabList || !cases.length) return;
+    var tabs = cases.map(function (panel) {
+      var name = panel.querySelector('h4').textContent;
       var tab = document.createElement('button');
       tab.type = 'button';
       tab.className = 'tab';
-      tab.id = 'tab-' + (i + 1);
+      tab.id = panel.id.replace('case-', 'tab-');
       tab.setAttribute('role', 'tab');
       tab.setAttribute('aria-controls', panel.id);
       tab.textContent = name;
@@ -118,13 +120,12 @@
 
     // o nome da aba vem do título do card e acompanha a troca de idioma
     document.addEventListener('bt:langchange', function () {
-      tabs.forEach(function (tab, i) { tab.textContent = cases[i].querySelector('h3').textContent; });
+      tabs.forEach(function (tab, i) { tab.textContent = cases[i].querySelector('h4').textContent; });
     });
 
     tabList.hidden = false;
     selectTab(0, false);
-  }
-
+  });
 
   // carrossel de capturas: as setas andam de uma em uma e, no fim, voltam ao início.
   // No celular dá para arrastar. A legenda da imagem atual vai para a barra de baixo.
