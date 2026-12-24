@@ -109,7 +109,7 @@ async def main():
         check('tabs: roving tabindex', await pg.evaluate("[...document.querySelectorAll('[role=tab]')].map(t=>t.tabIndex).join()")=='0,-1,-1,-1,-1,-1,0,-1,-1,-1,-1')
         check('tabs: aria links (controls/labelledby)', await pg.evaluate("[...document.querySelectorAll('[role=tab]')].every(t=>document.getElementById(t.getAttribute('aria-controls')).getAttribute('aria-labelledby')===t.id)"))
         names=await pg.evaluate("[...document.querySelectorAll('[role=tab]')].map(t=>t.textContent).join('|')")
-        check('tabs: names are the 11 projects', names=='Auditor de sites|Plataforma de cursos|Farol|Lia|Coleta|Aprova|Modelo de site|Yakisoba Lucky|Feirinha|Barro Vivo|Agendamento', names)
+        check('tabs: names are the 11 projects', names=='Auditor de sites|Plataforma de cursos|Farol|Lia 2.0|Coleta|Aprova|Modelo de site|Yakisoba Lucky|Feirinha|Barro Vivo|Agendamento', names)
         await pg.click('#tab-3'); await pg.wait_for_timeout(300)
         check('tabs: click switches panel, other group untouched', await pg.is_visible('#case-3') and not await pg.is_visible('#case-2') and await pg.is_visible('#case-1') and await pg.get_attribute('#tab-3','aria-selected')=='true')
         await pg.click('#tab-2'); await pg.wait_for_timeout(300)

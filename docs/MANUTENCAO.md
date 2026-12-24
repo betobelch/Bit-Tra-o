@@ -122,7 +122,7 @@ As capturas do mesmo projeto ficam numa pasta em `assets/img/cases/`:
 | `auditor/` | Auditor de sites | relatório do próprio Bit & Traço (16/12/2026): nota, "Comece por aqui", detalhes, celular |
 | `plataforma/` | Plataforma de cursos | início, página do curso, painel do aluno, aula, celular |
 | `farol/` | Farol | abas Início, Claude, Foco e Notas, desenhadas no navegador com uma sessão de exemplo |
-| `lia/` | Lia | painel no modo simulado (sem IA): mensagens seguidas, memória, encaminhamento, consultor, dado sensível, celular |
+| `lia/` | Lia 2.0 | painel de agendamento no modo simulado (sem IA): agendamento, remarcação, prazo de 24 horas, reclamação, celular |
 | `barro-vivo/` | Barro Vivo | topo, etapas da queima, planos, celular |
 | `agendamento/` | Agendamento | início, data e horário, validação dos dados, confirmação, área administrativa, celular |
 | `aprova/` | Aprova | revisão, cliente e estúdio lado a lado, comparação, painel, comprovante, celular |
