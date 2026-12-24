@@ -3,7 +3,7 @@
 // Uso, dentro da pasta Bit-Tra-o:  node tools/montar-demos.mjs
 // Espera as pastas dos projetos ao lado do site (em Projetos_Claude).
 import { cpSync, rmSync, mkdirSync, readFileSync, writeFileSync, readdirSync, statSync, existsSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { join, dirname, sep } from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
@@ -20,10 +20,14 @@ const fontes = {
   'agendamento': join(BASE, 'Projetos/agendamento-demo'),
   // Coleta é Next.js: a versão estática sai de `npm run exportar:demo` dentro do projeto.
   'coleta': join(BASE, 'Projetos/coleta/apps/web/out'),
+  // Aprova também: só as telas que funcionam sem servidor (revisão, comparação e referência).
+  'aprova': join(BASE, 'Projetos/aprova/.data/demo-estatica'),
 };
+// Apps Next.js exportados: a faixa e o noindex já vêm deles.
+const NEXT = ['coleta', 'aprova'];
 for (const [nome, pasta] of Object.entries(fontes)) {
   if (!existsSync(pasta)) {
-    const dica = nome === 'coleta' ? ' (rode `npm run exportar:demo` em Projetos/coleta)' : '';
+    const dica = NEXT.includes(nome) ? ` (rode \`npm run exportar:demo\` em Projetos/${nome})` : '';
     throw new Error(`Não achei a pasta de ${nome}: ${pasta}${dica}`);
   }
 }
@@ -47,10 +51,10 @@ copiar(fontes['plataforma-de-cursos'], join(DEMOS, 'plataforma-de-cursos'));
   });
 }
 
-// Coleta: sem as páginas de erro do Next (o site tem a sua 404).
-{
+// Apps Next.js: sem as páginas de erro do Next (o site tem a sua 404).
+for (const nome of NEXT) {
   const FORA = new Set(['404', '404.html', '_not-found']);
-  cpSync(fontes['coleta'], join(DEMOS, 'coleta'), {
+  cpSync(fontes[nome], join(DEMOS, nome), {
     recursive: true,
     filter: (src) => !FORA.has(src.split(/[\\/]/).pop()),
   });
@@ -87,9 +91,8 @@ function paginas(pasta) {
 }
 
 let total = 0;
-// Coleta fica de fora: é um app React, que recusaria HTML a mais ao hidratar. A faixa e o noindex
-// já vêm da versão estática dele (COLETA_ESTATICO=1).
-for (const nome of Object.keys(fontes).filter((n) => n !== 'coleta')) {
+// Os apps Next.js ficam de fora: o React recusaria HTML a mais ao hidratar.
+for (const nome of Object.keys(fontes).filter((n) => !NEXT.includes(n))) {
   for (const f of paginas(join(DEMOS, nome))) {
     let html = readFileSync(f, 'utf8');
     if (!/<\/head>/i.test(html) || !/<body[^>]*>/i.test(html)) throw new Error(`Página sem <head> ou <body>: ${f}`);
@@ -99,9 +102,9 @@ for (const nome of Object.keys(fontes).filter((n) => n !== 'coleta')) {
     total++;
   }
 }
-// Coleta: o Next põe os dados da página em scripts inline. Cada um vira um arquivo na mesma posição
+// O Next põe os dados da página em scripts inline. Cada um vira um arquivo na mesma posição
 // (a ordem de execução se mantém), para a CSP continuar com script-src 'self', sem 'unsafe-inline'.
-for (const f of paginas(join(DEMOS, 'coleta'))) {
+for (const f of NEXT.flatMap((nome) => paginas(join(DEMOS, nome)))) {
   let html = readFileSync(f, 'utf8');
   html = html.replace(/<script((?:(?!\bsrc=)[^>])*)>([\s\S]*?)<\/script>/g, (tudo, atributos, codigo) => {
     if (!codigo.trim()) return tudo;
@@ -109,23 +112,23 @@ for (const f of paginas(join(DEMOS, 'coleta'))) {
     writeFileSync(join(dirname(f), nome), codigo);
     return `<script${atributos} src="${nome}"></script>`;
   });
-  if (/<script(?![^>]*\bsrc=)[^>]*>\s*\S/.test(html)) throw new Error(`Coleta: sobrou script inline em ${f}`);
+  if (/<script(?![^>]*\bsrc=)[^>]*>\s*\S/.test(html)) throw new Error(`Next: sobrou script inline em ${f}`);
   writeFileSync(f, html);
 }
 
-// Coleta: o Next 16 exporta alguns dados de pré-carregamento em pastas (__next.referencia/__PAGE__.txt), mas o
+// O Next 16 exporta alguns dados de pré-carregamento em pastas (__next.referencia/__PAGE__.txt), mas o
 // roteador os pede com o nome achatado (__next.referencia.__PAGE__.txt). Cria a cópia com o nome pedido.
-(function achatar(pasta) {
+NEXT.forEach((nome) => (function achatar(pasta) {
   for (const n of readdirSync(pasta)) {
     const p = join(pasta, n);
     if (!statSync(p).isDirectory()) continue;
     if (n.startsWith('__next.')) {
-      for (const arq of readdirSync(p)) {
-        if (statSync(join(p, arq)).isFile()) cpSync(join(p, arq), join(pasta, `${n}.${arq}`));
+      // Páginas aninhadas vêm em subpastas: __next.a/b/__PAGE__.txt vira __next.a.b.__PAGE__.txt.
+      for (const arq of readdirSync(p, { recursive: true })) {
+        if (statSync(join(p, arq)).isFile()) cpSync(join(p, arq), join(pasta, `${n}.${arq.replaceAll(sep, '.')}`));
       }
-    }
-    achatar(p);
+    } else achatar(p);
   }
-})(join(DEMOS, 'coleta'));
+})(join(DEMOS, nome)));
 
 console.log(`Demos prontas em ${DEMOS} (${total} páginas).`);

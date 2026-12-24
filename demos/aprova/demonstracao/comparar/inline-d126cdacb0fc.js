@@ -1,0 +1,1 @@
+self.__next_f.push([1,"d:null\n13:[[\"$\",\"title\",\"0\",{\"children\":\"Comparar versões · Aprova\"}],[\"$\",\"meta\",\"1\",{\"name\":\"description\",\"content\":\"Envie layouts, receba comentários fixados na imagem e registre a aprovação do cliente com comprovante em PDF.\"}],[\"$\",\"meta\",\"2\",{\"name\":\"robots\",\"content\":\"noindex, nofollow\"}]]\n"])

@@ -1,0 +1,1 @@
+self.__next_f.push([1,"25:[[\"$\",\"title\",\"0\",{\"children\":\"Referência de componentes · Aprova\"}],[\"$\",\"meta\",\"1\",{\"name\":\"description\",\"content\":\"Envie layouts, receba comentários fixados na imagem e registre a aprovação do cliente com comprovante em PDF.\"}],[\"$\",\"meta\",\"2\",{\"name\":\"robots\",\"content\":\"noindex\"}]]\n2a:null\n"])

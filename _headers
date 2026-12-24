@@ -41,6 +41,10 @@
   ! Content-Security-Policy
   Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
 
+# Aprova (Next.js exportado): como o Coleta, mais estilos inline (posição dos marcadores e zoom são calculados na tela).
+/demos/aprova/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
 
 # Enquanto o site usa só o endereço bitetraco.pages.dev, ele pode aparecer no Google.
 # Quando houver domínio próprio, tire o "# " das linhas abaixo para manter os endereços *.pages.dev

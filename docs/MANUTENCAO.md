@@ -112,7 +112,7 @@ Enquanto `FORM_ENDPOINT` estiver vazio, o formulário valida os campos e avisa q
 
 ## Imagens dos cases
 
-Sete cards mostram um **carrossel de capturas** (1200×750, WebP): no celular dá para arrastar, e no computador as
+Nove cards mostram um **carrossel de capturas** (1200×750, WebP): no celular dá para arrastar, e no computador as
 setas ficam na barra abaixo da imagem, junto com a legenda e o contador. As setas também respondem às teclas ← e →.
 As capturas do mesmo projeto ficam numa pasta em `assets/img/cases/`:
 
@@ -125,6 +125,7 @@ As capturas do mesmo projeto ficam numa pasta em `assets/img/cases/`:
 | `lia/` | Lia | painel no modo simulado (sem IA): mensagens seguidas, memória, encaminhamento, consultor, dado sensível, celular |
 | `barro-vivo/` | Barro Vivo | topo, etapas da queima, planos, celular |
 | `agendamento/` | Agendamento | início, data e horário, validação dos dados, confirmação, área administrativa, celular |
+| `aprova/` | Aprova | revisão, cliente e estúdio lado a lado, comparação, painel, comprovante, celular |
 
 - Cada imagem tem texto alternativo e legenda em português (no HTML) e em inglês (`i18n.js`, chaves `caseN.sM.alt`
   e `caseN.sM.c`). Para trocar uma captura, mantenha o nome do arquivo e o tamanho 1200×750.
@@ -136,7 +137,7 @@ As capturas do mesmo projeto ficam numa pasta em `assets/img/cases/`:
 
 ## Demos dos projetos
 
-A pasta `demos/` tem versões navegáveis de seis projetos, abertas pelos botões dos cards:
+A pasta `demos/` tem versões navegáveis de sete projetos, abertas pelos botões dos cards:
 
 | Endereço | De onde vem |
 |---|---|
@@ -145,6 +146,7 @@ A pasta `demos/` tem versões navegáveis de seis projetos, abertas pelos botõe
 | `/demos/barro-vivo/` | `barro-vivo-main/barro-vivo.html` |
 | `/demos/agendamento/` | `Projetos/agendamento-demo` (só as páginas, `config.json`, `css/`, `js/` e `img/`) |
 | `/demos/coleta/` | `Projetos/coleta/apps/web/out`, gerada com `npm run exportar:demo` dentro do projeto (Next.js estático) |
+| `/demos/aprova/` | `Projetos/aprova/.data/demo-estatica`, gerada com `npm run exportar:demo` dentro do projeto (Next.js estático) |
 
 Não edite `demos/` à mão (só `demos/demo.css`). Depois de mudar um projeto, rode `node tools/montar-demos.mjs`
 dentro desta pasta: ele copia tudo de novo, põe a faixa "Demonstração · dados fictícios" com o link de volta,
@@ -162,6 +164,9 @@ marca as páginas como `noindex` e tira o script inline do Barro Vivo.
   da versão estática. Ela transforma os scripts inline do Next em arquivos (a CSP fica com `script-src 'self'`) e cria
   cópias com nome achatado dos dados de pré-carregamento (`__next.referencia.__PAGE__.txt`), que o Next 16 exporta em pasta.
   A demo abre em `/demos/coleta/referencia/` (etapa 1: sistema de design). Capturas do card feitas em 21/12/2026.
+- **Aprova:** também é Next.js: rode `npm run exportar:demo` em `Projetos/aprova` antes de montar. A demo tem só a tela de revisão,
+  a comparação e a referência de componentes, com dados no navegador; o sistema completo precisa de banco e fila.
+  Capturas do card feitas em 23/12/2026.
 - **Só GitHub:** o Farol é um app de Windows e tem só o link do repositório. O auditor ainda não tem link: o repositório
   dele (`betobelch/auditor-sites`) é privado.
 - O endereço `any.bittracos.workers.dev` também aparece em `tools/montar-demos.mjs` (`URL_SITE`): troque quando houver domínio.
