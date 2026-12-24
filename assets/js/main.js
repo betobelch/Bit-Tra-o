@@ -7,6 +7,10 @@
   // O domínio formspree.io já está liberado em "connect-src" na tag de CSP do index.html.
   var FORM_ENDPOINT = 'https://formspree.io/f/moejlkky';
 
+  // WhatsApp que recebe os pedidos do botão "Comprar", só números: 55 + DDD + número.
+  // Se ficar vazio, o botão leva ao formulário de contato.
+  var WHATSAPP = '5511912100452';
+
   var BT = window.BT;
   var $ = function (id) { return document.getElementById(id); };
 
@@ -123,9 +127,35 @@
       tabs.forEach(function (tab, i) { tab.textContent = cases[i].querySelector('h4').textContent; });
     });
 
+    // link direto para um projeto, como /#case-8: abre a aba dele
+    var openFromHash = function () {
+      var i = cases.findIndex(function (c) { return '#' + c.id === location.hash; });
+      if (i < 0) return;
+      selectTab(i, false);
+      showcase.scrollIntoView();
+    };
+    window.addEventListener('hashchange', openFromHash);
+
     tabList.hidden = false;
     selectTab(0, false);
+    openFromHash();
   });
+
+  // botão "Comprar": abre o WhatsApp com a mensagem pronta e o link do projeto
+  if (WHATSAPP) {
+    var siteUrl = document.querySelector('link[rel="canonical"]').href;
+    var setBuyLinks = function () {
+      Array.prototype.forEach.call(document.querySelectorAll('[data-buy]'), function (a) {
+        var card = a.closest('.case');
+        var text = BT.t('buy.msg').replace('{projeto}', card.querySelector('h4').textContent) + '\n' + siteUrl + '#' + card.id;
+        a.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text);
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      });
+    };
+    document.addEventListener('bt:langchange', setBuyLinks);
+    setBuyLinks();
+  }
 
   // carrossel de capturas: as setas andam de uma em uma e, no fim, voltam ao início.
   // No celular dá para arrastar. A legenda da imagem atual vai para a barra de baixo.

@@ -133,7 +133,7 @@ async def main():
         check('cases: EN alt + tags translated', 'Site auditor report' in alts[0] and 'Top of the Feirinha' in alts[8] and 'Top of the Barro Vivo' in alts[9] and 'The Lia panel' in alts[3] and await pg.inner_text('#case-6 .tag-own')=='fictional brand' and await pg.inner_text('#case-3 .tag-own')=='sample data', alts)
         tabsEn=await pg.evaluate("[...document.querySelectorAll('[role=tab]')].map(t=>t.textContent).join('|')")
         check('tabs: names follow language', tabsEn.startswith('Site auditor|Course platform|Farol|'), tabsEn)
-        links=await pg.evaluate("[...document.querySelectorAll('.case-links a')].map(a=>a.getAttribute('href')).join(' ')")
+        links=await pg.evaluate("[...document.querySelectorAll('.case-links a:not([data-buy])')].map(a=>a.getAttribute('href')).join(' ')")
         check('cases: demo and GitHub links', links=='demos/plataforma-de-cursos/ https://github.com/betobelch/Farol https://github.com/betobelch/lia-atendimento demos/coleta/referencia/ https://github.com/betobelch/coleta demos/aprova/ https://github.com/betobelch/aprova demos/sol-da-vila/ demos/roda-livre/ demos/barro-vivo/ https://github.com/betobelch/barro-vivo demos/agendamento/ https://github.com/betobelch/agendamento-demo', links)
         check('carousel: 9 carousels, Yakisoba and Feirinha keep one image', await pg.evaluate("document.querySelectorAll('.carousel').length")==9 and await pg.evaluate("!document.querySelector('#case-5 .carousel') && !document.querySelector('#case-6 .carousel')"))
         await pg.click('#tab-1'); await pg.click('#case-1 .carousel-next'); await pg.wait_for_timeout(700)
@@ -293,6 +293,42 @@ async def main():
         rb=(ROOT/'robots.txt').read_text(encoding='utf-8'); sm=(ROOT/'sitemap.xml').read_text(encoding='utf-8')
         check('robots.txt and sitemap.xml point to the same host token', 'Sitemap: https://any.bittracos.workers.dev/sitemap.xml' in rb and '<loc>https://any.bittracos.workers.dev/</loc>' in sm)
 
+        # ---------- botão Comprar (número de teste, nunca abre o WhatsApp de verdade) ----------
+        from urllib.parse import urlsplit, parse_qs
+        js=(pathlib.Path(__file__).parent.parent/'assets/js/main.js').read_text(encoding='utf-8')
+        num=re.search(r"var WHATSAPP = '(.*)';",js).group(1)
+        check('buy: configured number is empty or digits with country code', num=='' or re.fullmatch(r'55\d{10,11}',num) is not None)
+        async def ctx_buy(n):
+            c=await b.new_context(viewport={'width':1280,'height':900}, locale='pt-BR', reduced_motion='reduce')
+            async def _main(route): await route.fulfill(content_type='text/javascript', body=re.sub(r"var WHATSAPP = '.*';", f"var WHATSAPP = '{n}';", js))
+            await c.route('**/assets/js/main.js', _main)
+            await c.route('https://wa.me/**', lambda r: r.fulfill(content_type='text/html', body='ok'))
+            return c
+        cb=await ctx_buy('5500000000000')
+        pb=await cb.new_page(); await pb.goto(URL)
+        ids=await pb.evaluate("[...document.querySelectorAll('.case')].map(c=>c.id)")
+        async def msgs(inicio):
+            for cid in ids:
+                nome=await pb.text_content(f'#{cid} h4'); u=urlsplit(await pb.get_attribute(f'#{cid} [data-buy]','href'))
+                if u.netloc+u.path!='wa.me/5500000000000' or parse_qs(u.query)['text']!=[f'{inicio}{nome}\nhttps://any.bittracos.workers.dev/#{cid}']: return False
+            return True
+        check('buy: one button in every project card', await pb.evaluate("[...document.querySelectorAll('.case')].every(c=>c.querySelectorAll('[data-buy]').length===1)"))
+        check('buy: WhatsApp message has the project name and link', await msgs('Olá! Quero comprar um projeto como este: '))
+        await pb.click('#tab-8')
+        async with cb.expect_page() as nova: await pb.click('#case-8 [data-buy]')
+        check('buy: click opens WhatsApp in a new tab', (await nova.value).url.startswith('https://wa.me/5500000000000?text='))
+        await pb.click('[data-lang="en"]')
+        check('buy: button and message follow the language', await pb.text_content('#case-8 [data-buy]')=='Buy' and await msgs('Hi! I’d like to buy a project like this one: '))
+        ok=True
+        for cid in ids:
+            pl=await cb.new_page(); await pl.goto(URL+'#'+cid); await pl.wait_for_timeout(150)
+            ok=ok and await pl.evaluate("id=>{const c=document.getElementById(id),r=c.getBoundingClientRect();return !c.hidden&&r.top>=0&&r.top<innerHeight/2}",cid)
+            await pl.close()
+        check('buy: project link opens its tab on screen', ok)
+        await cb.close()
+        cb=await ctx_buy(''); pb=await cb.new_page(); await pb.goto(URL); await pb.click('#case-2 [data-buy]')
+        check('buy: without a number it goes to the contact form', await pb.evaluate("location.hash")=='#contato')
+        await cb.close()
         # ---------- mobile ----------
         for w,hh in [(390,844),(360,740)]:
             ctx=await b.new_context(viewport={'width':w,'height':hh}, color_scheme='dark', locale='pt-BR', device_scale_factor=2, is_mobile=True, has_touch=True)

@@ -52,6 +52,13 @@ Preços, prazos de pagamento e garantias não aparecem na página, de propósito
 - **Segurança:** a página usa uma política de conteúdo (CSP) restrita, sem scripts ou estilos inline, e
   monta mensagens com `textContent`.
 
+## Botão "Comprar" dos projetos
+
+Todo card tem `<a data-buy href="#contato" data-i18n="link.buy">Comprar</a>` em `.case-links`. Card novo também leva o botão.
+Ele abre o WhatsApp com a mensagem pronta (`buy.msg` no `i18n.js`), o nome do projeto e o link dele, como `/#case-8`, que abre o
+site já na aba certa. O número fica em `WHATSAPP`, em `assets/js/main.js`, só com dígitos (55 + DDD + número). Sem número, ou sem
+JavaScript, o botão leva ao formulário. Não há preço nem pagamento no site.
+
 ## Formulário (Formspree)
 
 O endereço do formulário (`https://formspree.io/f/moejlkky`) já está em `FORM_ENDPOINT`, em `assets/js/main.js`, e o domínio
