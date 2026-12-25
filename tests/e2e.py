@@ -328,6 +328,12 @@ async def main():
         async def topo(): return parse_qs(urlsplit(await pb.get_attribute('#whats-btn','href')).query)['text'][0]
         check('whats: header message in PT', (await topo()).startswith('Olá! Vim pelo site Bit & Traço'))
         check('contact: WhatsApp button has the same link as the header', await pb.is_visible('#contact-whats') and await pb.get_attribute('#contact-whats','href')==await pb.get_attribute('#whats-btn','href'))
+        sv=await pb.evaluate("[...document.querySelectorAll('.service-ex a')].map(a=>[a.getAttribute('href'),a.textContent,(document.querySelector(a.getAttribute('href')+' h4')||{}).textContent])")
+        check('services: every example link names its project', len(sv)==10 and all(x[1]==x[2] for x in sv), sv)
+        await pb.click('.service-ex a[href="#case-14"]'); await pb.wait_for_timeout(200)
+        first=await pb.is_visible('#case-14'); await pb.click('#tab-12')
+        await pb.click('.service-ex a[href="#case-14"]'); await pb.wait_for_timeout(200)
+        check('services: example link opens its tab, also when clicked twice', first and await pb.is_visible('#case-14'))
         await pb.click('.hero-shot'); await pb.wait_for_timeout(200)
         check('hero: project image opens the Olmira tab', await pb.is_visible('#case-12') and await pb.evaluate("(()=>{const r=document.getElementById('case-12').getBoundingClientRect();return r.top>=0&&r.top<innerHeight/2})()"))
         async with cb.expect_page() as nova: await pb.click('#whats-btn')

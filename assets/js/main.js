@@ -135,6 +135,11 @@
       showcase.scrollIntoView();
     };
     window.addEventListener('hashchange', openFromHash);
+    // clicar de novo no mesmo link não muda o endereço, então o hashchange não dispara
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href^="#case-"]');
+      if (a && a.getAttribute('href') === location.hash) openFromHash();
+    });
 
     tabList.hidden = false;
     selectTab(0, false);

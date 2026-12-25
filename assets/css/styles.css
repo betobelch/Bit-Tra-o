@@ -140,7 +140,12 @@ button { cursor: pointer; }
 .service:last-child { border-bottom: 1px solid var(--line); }
 .service h3 { font-size: clamp(1.375rem, 2.2vw, 1.75rem); line-height: 1.2; letter-spacing: -.015em; }
 .service p { margin-top: 10px; max-width: 52ch; color: var(--muted); }
-.service .tags { margin-top: 16px; }
+.service-ex, .service-ex ul { display: flex; flex-wrap: wrap; gap: 0 18px; }
+.service-ex { margin-top: 12px; }
+.service-ex span { color: var(--muted); }
+.service-ex span, .service-ex a { display: inline-block; padding-block: 6px; }
+.service-ex a { text-underline-offset: 4px; }
+.service-ex a:hover { color: var(--accent-text); }
 
 /* cases: dois grupos (sistemas próprios e sites), cada um com sua vitrine de abas */
 .case-group + .case-group { margin-top: clamp(64px, 8vw, 104px); }
