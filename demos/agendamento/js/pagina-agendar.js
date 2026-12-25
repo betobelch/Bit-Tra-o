@@ -376,6 +376,9 @@ function mostrarConfirmacao() {
   const a = estado.agendamento;
   const dataTexto = formatarDataLonga(dataDeChave(a.data));
   $('[data-codigo]').textContent = a.codigo;
+  $('[data-confirmacao-marcacao]').replaceChildren(
+    h('span', { class: 'marcacao__hora', text: `${a.inicio} às ${a.fim}` }),
+    h('span', { class: 'marcacao__nome', text: a.servicoNome }));
   $('[data-confirmacao-resumo]').replaceChildren(
     linhaResumo('Serviço', a.servicoNome),
     linhaResumo('Data', dataTexto.charAt(0).toUpperCase() + dataTexto.slice(1)),

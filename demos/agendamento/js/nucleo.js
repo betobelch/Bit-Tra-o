@@ -42,7 +42,7 @@ export function icone(nome, classe = 'icone') {
   const span = document.createElement('span');
   span.className = classe;
   span.setAttribute('aria-hidden', 'true');
-  span.innerHTML = `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">${ICONES[nome] || ''}</svg>`;
+  span.innerHTML = `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">${ICONES[nome] || ''}</svg>`;
   return span;
 }
 

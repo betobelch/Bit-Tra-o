@@ -166,7 +166,7 @@ A pasta `demos/` tem versões navegáveis de sete projetos, abertas pelos botõe
 | `/demos/sol-da-vila/` e `/demos/roda-livre/` | `Projetos/modelo-site-negocios/site` e `site-bicicletaria` |
 | `/demos/plataforma-de-cursos/` | `Projetos/ead-piloto/prototipo` |
 | `/demos/barro-vivo/` | `barro-vivo-main/barro-vivo.html` |
-| `/demos/agendamento/` | `Projetos/agendamento-demo` (só as páginas, `config.json`, `css/`, `js/` e `img/`) |
+| `/demos/agendamento/` | `Projetos/agendamento-demo` (só as páginas, `config.json`, `css/`, `js/`, `img/` e `fontes/`) |
 | `/demos/coleta/` | `Projetos/coleta/apps/web/out`, gerada com `npm run exportar:demo` dentro do projeto (Next.js estático) |
 | `/demos/aprova/` | `Projetos/aprova/.data/demo-estatica`, gerada com `npm run exportar:demo` dentro do projeto (Next.js estático) |
 

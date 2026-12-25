@@ -22,28 +22,24 @@
     <section class="hero" aria-labelledby="hero-titulo">
       <div class="container hero__grade">
         <div class="hero__texto">
-          <p class="etiqueta" data-texto="heroEtiqueta">Beleza e bem-estar com hora marcada</p>
-          <h1 id="hero-titulo" class="hero__titulo" data-texto="heroTitulo">Seu momento de cuidado, sem fila e sem espera.</h1>
-          <p class="hero__subtitulo" data-texto="heroSubtitulo">Escolha o serviço, veja os horários livres e faça seu pedido de agendamento.</p>
+          <h1 id="hero-titulo" class="hero__titulo" data-texto="heroTitulo">Escolha seu horário direto na agenda do estúdio</h1>
+          <p class="hero__subtitulo" data-texto="heroSubtitulo">Cabelo, unhas, sobrancelhas e massagem com hora marcada. Sem cadastro, e o lembrete vai para o seu calendário.</p>
           <div class="hero__acoes">
             <a class="botao botao--primario botao--grande" href="agendar.html" data-texto="heroCta">Agendar horário</a>
             <a class="botao botao--secundario botao--grande" href="#servicos" data-texto="heroCtaSecundario">Ver serviços</a>
           </div>
-          <ul class="hero__destaques">
-            <li>Confirmação na hora</li>
-            <li>Sem cadastro</li>
-            <li>Lembrete no seu calendário</li>
-          </ul>
         </div>
 
-        <aside class="cartao cartao-proximo" aria-labelledby="proximo-titulo">
-          <p class="cartao-proximo__rotulo" id="proximo-titulo">Próximo horário livre</p>
-          <p class="cartao-proximo__horario" data-proximo-horario>Calculando…</p>
-          <p class="cartao-proximo__servico" data-proximo-servico></p>
-          <a class="botao botao--primario botao--largo" href="agendar.html" data-proximo-link>Reservar este horário</a>
-          <div class="cartao-proximo__separador" aria-hidden="true"></div>
-          <p class="cartao-proximo__rotulo">Funcionamento</p>
-          <dl class="lista-horarios lista-horarios--compacta" data-horarios></dl>
+        <aside class="folha" aria-labelledby="proximo-titulo">
+          <header class="folha__topo">
+            <p class="folha__dia" id="proximo-titulo" data-folha-dia>Agenda do estúdio</p>
+            <p class="folha__servico" data-proximo-servico></p>
+          </header>
+          <ol class="folha__horas" data-folha-horas></ol>
+          <div class="folha__pe">
+            <p class="folha__rotulo">Funcionamento</p>
+            <dl class="lista-horarios lista-horarios--compacta" data-horarios></dl>
+          </div>
         </aside>
       </div>
     </section>
@@ -54,7 +50,7 @@
           <h2 id="servicos-titulo" class="secao__titulo" data-texto="servicosTitulo">Serviços e preços</h2>
           <p class="secao__subtitulo" data-texto="servicosSubtitulo">Valores de referência.</p>
         </div>
-        <ul class="grade-servicos" data-servicos></ul>
+        <ul class="tabela-precos" data-servicos></ul>
       </div>
     </section>
 

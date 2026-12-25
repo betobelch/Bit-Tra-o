@@ -49,7 +49,7 @@ if (config) {
     sucesso.replaceChildren(
       icone('check'),
       h('div', {},
-        h('p', { class: 'aviso-sucesso__titulo', text: salvo ? `Mensagem enviada, ${primeiroNome}!` : 'Não foi possível salvar a mensagem.' }),
+        h('p', { class: 'aviso-sucesso__titulo', text: salvo ? `Mensagem enviada, ${primeiroNome}` : 'Não foi possível salvar a mensagem.' }),
         h('p', { text: salvo
           ? 'Nesta demonstração ela foi guardada no navegador e aparece na área administrativa. Em produção, chegaria por e-mail.'
           : 'O armazenamento do navegador está bloqueado ou cheio. Tente pelo WhatsApp.' })));

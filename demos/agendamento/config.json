@@ -38,15 +38,14 @@
       "whatsapp": "#136B3F"
     },
     "fontes": {
-      "titulos": "'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif",
-      "corpo": "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+      "titulos": "'Fraunces', Georgia, 'Times New Roman', serif",
+      "corpo": "'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif"
     }
   },
 
   "textos": {
-    "heroEtiqueta": "Beleza e bem-estar com hora marcada",
-    "heroTitulo": "Seu momento de cuidado, sem fila e sem espera.",
-    "heroSubtitulo": "Escolha o serviço, veja os horários livres e faça seu pedido de agendamento em menos de um minuto — direto pelo celular.",
+    "heroTitulo": "Escolha seu horário direto na agenda do estúdio",
+    "heroSubtitulo": "Cabelo, unhas, sobrancelhas e massagem com hora marcada. Sem cadastro, e o lembrete vai para o seu calendário.",
     "heroCta": "Agendar horário",
     "heroCtaSecundario": "Ver serviços",
     "servicosTitulo": "Serviços e preços",
@@ -57,7 +56,7 @@
     "contatoSubtitulo": "Dúvidas, orçamentos para eventos ou pedidos especiais? Envie uma mensagem ou chame no WhatsApp.",
     "agendarTitulo": "Agende seu horário",
     "agendarSubtitulo": "Escolha o serviço, a data e o horário. Você recebe a confirmação em seguida.",
-    "confirmacaoTitulo": "Pedido de agendamento registrado!",
+    "confirmacaoTitulo": "Pedido de agendamento registrado",
     "confirmacaoTexto": "Guardamos o seu horário. Em um sistema real, você receberia a confirmação por e-mail e WhatsApp."
   },
 
