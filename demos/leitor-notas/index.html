@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leitura de notas | Distribuidora Exemplo Ltda.</title>
+<meta name="description" content="Demonstração de leitura automática de notas fiscais e comprovantes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b5a4a'/%3E%3Cpath d='M9 7h14v18l-3.500-2-3.500 2-3.500-2L9 25zM12 12h8M12 16h8' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="estilo.css">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/demos/demo.css">
+</head>
+<body>
+<div class="bt-demo" role="note"><a href="/#cases">← Bit &amp; Traço</a><span>Demonstração · dados fictícios</span></div>
+<header class="topo">
+  <div class="topo-dentro">
+    <a class="marca" href="index.html">Distribuidora Exemplo Ltda.<span>Leitura de notas fiscais</span></a>
+    <nav aria-label="Principal">
+      <a href="index.html" aria-current="page">Documentos</a>
+      <a href="historico.html">Histórico e exportação</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Tela 1: envio -->
+<main class="pagina" id="tela-envio">
+  <h1>Documentos</h1>
+  <p class="apoio">Envie notas e comprovantes. O sistema lê os dados, confere e avisa o que precisa de atenção.</p>
+
+  <div class="envio" id="area-envio">
+    <div>
+      <p class="envio-titulo">Arraste os arquivos para cá</p>
+      <p class="apoio">PDF, JPG ou PNG, até 15 MB cada</p>
+    </div>
+    <div class="acoes">
+      <label class="botao primario" for="escolher">Escolher arquivos</label>
+      <input class="so-leitor" type="file" id="escolher" multiple accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png">
+      <button class="botao" type="button" id="carregar-exemplos">Carregar 6 notas de exemplo</button>
+    </div>
+    <p class="estado-ocr" id="estado-ocr" role="status"></p>
+  </div>
+
+  <section aria-labelledby="titulo-lista">
+    <h2 id="titulo-lista">Arquivos enviados</h2>
+    <p class="vazio" id="lista-vazia">Nenhum arquivo ainda. Envie um documento ou carregue as notas de exemplo.</p>
+    <table class="tabela tabela-cartoes" id="tabela-arquivos" hidden>
+      <thead><tr>
+        <th scope="col">Arquivo</th><th scope="col">Fornecedor</th><th scope="col">Número</th>
+        <th scope="col" class="num">Valor total</th><th scope="col">Situação</th><th scope="col"><span class="so-leitor">Remover</span></th>
+      </tr></thead>
+      <tbody id="lista"></tbody>
+    </table>
+  </section>
+</main>
+
+<!-- Tela 2: revisão -->
+<main class="pagina larga" id="tela-revisao" hidden>
+  <a class="voltar" href="#">Voltar aos documentos</a>
+  <div class="revisao-topo">
+    <h1 id="revisao-titulo" tabindex="-1"></h1>
+    <p class="apoio" id="revisao-origem"></p>
+  </div>
+  <div class="revisao">
+    <section class="documento" aria-label="Documento enviado" id="documento"></section>
+
+    <form class="dados" id="formulario" novalidate autocomplete="off">
+      <div id="avisos" class="avisos" aria-live="polite"></div>
+      <fieldset id="campos">
+        <legend class="so-leitor">Dados extraídos</legend>
+        <div class="grade" id="grade-campos"></div>
+        <h2>Itens</h2>
+        <div id="itens"></div>
+        <div class="itens-pe">
+          <button class="botao pequeno" type="button" id="adicionar-item">Adicionar item</button>
+          <p>Soma dos itens: <strong id="soma-itens"></strong></p>
+        </div>
+      </fieldset>
+      <p class="legenda">Confiança simulada:
+        <span class="confianca alto">alta</span><span class="confianca medio">média</span><span class="confianca baixo">baixa</span></p>
+      <details class="texto-lido" id="texto-lido">
+        <summary>Texto lido do documento</summary>
+        <p class="apoio">Ajuste ou cole o texto aqui para extrair os campos de novo. As correções feitas à mão serão substituídas.</p>
+        <label class="so-leitor" for="texto">Texto lido</label>
+        <textarea id="texto" rows="10" spellcheck="false"></textarea>
+        <button class="botao pequeno" type="button" id="extrair-novamente">Extrair do texto</button>
+      </details>
+      <div class="aprovar" id="barra-aprovar">
+        <p id="motivo-bloqueio"></p>
+        <button class="botao primario" type="submit" id="aprovar">Aprovar nota</button>
+      </div>
+    </form>
+  </div>
+  <datalist id="formas-pagamento"></datalist>
+</main>
+
+<div class="recado" id="recado" role="status" hidden></div>
+<footer class="rodape">Demonstração com dados fictícios. Nenhum documento real é armazenado.</footer>
+
+<script src="extrator.js"></script>
+<script src="armazenamento.js"></script>
+<script src="leitor.js"></script>
+<script src="exemplos/notas.js"></script>
+<script src="exemplos/desenho-nota.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

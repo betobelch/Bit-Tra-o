@@ -33,8 +33,8 @@ Um site de uma página, sem build e sem dependências, que funciona como cartão
 - **Bilíngue (PT/EN):** o português está no HTML e o inglês vem de um dicionário em JavaScript. A escolha fica salva no navegador.
 - **Tema claro/escuro** que segue o sistema e não "pisca" ao carregar.
 - **Fundo animado "design vira código":** curvas com pontos de ancoragem, como no Figma, que se encaixam numa grade e viram pixels. Tem botão de pausa e começa parado para quem pediu "reduzir movimento".
-- **Vitrine com 14 projetos em dois grupos (Sites e Sistemas próprios), em abas**, com carrossel de capturas (arrastável no celular, setas e teclado no computador).
-- **Demos navegáveis** de seis projetos dentro do próprio site, em `/demos/`, com faixa "dados fictícios" e fora do Google (`noindex`).
+- **Vitrine com 15 projetos em dois grupos (Sites e Sistemas próprios), em abas**, com carrossel de capturas (arrastável no celular, setas e teclado no computador).
+- **Demos navegáveis** de sete projetos dentro do próprio site, em `/demos/`, com faixa "dados fictícios" e fora do Google (`noindex`).
 - **Formulário de contato** pelo Formspree, com campo-isca anti-spam e mensagens montadas com `textContent`.
 - **Segurança:** política de conteúdo (CSP) restrita sem scripts nem estilos inline, `frame-ancestors` por cabeçalho e uma CSP própria para cada demo.
 
@@ -52,7 +52,7 @@ Um site de uma página, sem build e sem dependências, que funciona como cartão
 
 ## Resultado
 
-- **No ar** em [any.bittracos.workers.dev](https://any.bittracos.workers.dev), com 14 projetos, 6 demos navegáveis e 4 sites publicados em endereço próprio.
+- **No ar** em [any.bittracos.workers.dev](https://any.bittracos.workers.dev), com 15 projetos, 7 demos navegáveis e 4 sites publicados em endereço próprio.
 - **Zero dependências de execução:** o site é servido como arquivos estáticos; não há `npm install` nem etapa de build.
 - **Teste de ponta a ponta automatizado** que confere animação, pausa, tema, idiomas, formulário (envio simulado e campo anti-spam), página 404, `_headers`, `robots.txt`, `sitemap.xml`, menu no celular (360 e 390 px), rolagem lateral, contraste e erros no console.
 - **Acessibilidade pensada desde o início:** navegação das abas por teclado (setas, Home, End), conteúdo completo sem JavaScript, respeito a "reduzir movimento" e laranja escurecido (`#C23B00`) no tema claro para atingir contraste suficiente.

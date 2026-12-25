@@ -18,6 +18,7 @@ const fontes = {
   'plataforma-de-cursos': join(BASE, 'Projetos/ead-piloto/prototipo'),
   'barro-vivo': join(BASE, 'barro-vivo-main'),
   'agendamento': join(BASE, 'Projetos/agendamento-demo'),
+  'leitor-notas': join(BASE, 'Projetos/leitor-notas'),
   // Coleta é Next.js: a versão estática sai de `npm run exportar:demo` dentro do projeto.
   'coleta': join(BASE, 'Projetos/coleta/apps/web/out'),
   // Aprova também: só as telas que funcionam sem servidor (revisão, comparação e referência).
@@ -50,6 +51,12 @@ copiar(fontes['plataforma-de-cursos'], join(DEMOS, 'plataforma-de-cursos'));
     filter: (src) => { const n = src.split(/[\\/]/).pop(); return !IGNORAR.has(n) && !FORA.has(n); },
   });
 }
+
+// Leitor de notas: sem os testes, o gerador de imagens e os arquivos de teste para arrastar.
+cpSync(fontes['leitor-notas'], join(DEMOS, 'leitor-notas'), {
+  recursive: true,
+  filter: (src) => { const n = src.split(/[\\/]/).pop(); return !IGNORAR.has(n) && !['testes', 'gerador.html'].includes(n) && !/\.(png|pdf)$/.test(n); },
+});
 
 // Apps Next.js: sem as páginas de erro do Next (o site tem a sua 404).
 for (const nome of NEXT) {

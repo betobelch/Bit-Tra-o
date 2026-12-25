@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Histórico e exportação | Distribuidora Exemplo Ltda.</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b5a4a'/%3E%3Cpath d='M9 7h14v18l-3.500-2-3.500 2-3.500-2L9 25zM12 12h8M12 16h8' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="estilo.css">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/demos/demo.css">
+</head>
+<body>
+<div class="bt-demo" role="note"><a href="/#cases">← Bit &amp; Traço</a><span>Demonstração · dados fictícios</span></div>
+<header class="topo">
+  <div class="topo-dentro">
+    <a class="marca" href="index.html">Distribuidora Exemplo Ltda.<span>Leitura de notas fiscais</span></a>
+    <nav aria-label="Principal">
+      <a href="index.html">Documentos</a>
+      <a href="historico.html" aria-current="page">Histórico e exportação</a>
+    </nav>
+  </div>
+</header>
+
+<main class="pagina">
+  <h1>Histórico e exportação</h1>
+
+  <dl class="painel">
+    <div><dt>Notas processadas</dt><dd id="p-total"></dd></div>
+    <div><dt>Com alerta na leitura</dt><dd id="p-alerta"></dd></div>
+    <div><dt>Aprovadas</dt><dd id="p-aprovadas"></dd></div>
+    <div><dt>Tempo médio de leitura</dt><dd id="p-tempo"></dd><dd class="nota" id="p-tempo-nota"></dd></div>
+  </dl>
+
+  <section aria-labelledby="titulo-aprovadas">
+    <h2 id="titulo-aprovadas">Notas aprovadas</h2>
+    <form class="filtros" id="filtros">
+      <div class="campo largo"><label for="f-fornecedor">Fornecedor</label><select id="f-fornecedor"></select></div>
+      <div class="campo"><label for="f-de">Emitidas de</label><input type="date" id="f-de"></div>
+      <div class="campo"><label for="f-ate">Até</label><input type="date" id="f-ate"></div>
+      <button class="botao" type="reset">Limpar filtros</button>
+    </form>
+
+    <p class="vazio" id="sem-notas" hidden></p>
+    <table class="tabela tabela-cartoes" id="tabela-notas" hidden>
+      <thead><tr>
+        <th scope="col">Número</th><th scope="col">Fornecedor</th><th scope="col">Emissão</th>
+        <th scope="col">Pagamento</th><th scope="col" class="num">Itens</th><th scope="col" class="num">Valor total</th><th scope="col">Conferência</th>
+      </tr></thead>
+      <tbody id="notas"></tbody>
+      <tfoot><tr><th scope="row" colspan="5">Total das notas listadas</th><td class="num" id="soma"></td><td></td></tr></tfoot>
+    </table>
+  </section>
+
+  <section class="exportar" aria-labelledby="titulo-exportar">
+    <div>
+      <h2 id="titulo-exportar">Planilha para o financeiro</h2>
+      <fieldset class="opcoes">
+        <legend class="so-leitor">Formato das linhas</legend>
+        <label><input type="radio" name="formato" value="itens" checked> <span>Uma linha por item<small>Repete os dados da nota em cada item</small></span></label>
+        <label><input type="radio" name="formato" value="notas"> <span>Uma linha por nota<small>Itens reunidos em uma coluna</small></span></label>
+      </fieldset>
+    </div>
+    <div class="exportar-acao">
+      <button class="botao primario" type="button" id="exportar"></button>
+      <p class="apoio" id="exportar-nota" role="status"></p>
+    </div>
+  </section>
+
+  <p class="limpeza"><button class="remover" type="button" id="limpar">Limpar dados da demonstração</button></p>
+</main>
+
+<footer class="rodape">Demonstração com dados fictícios. Nenhum documento real é armazenado.</footer>
+<script src="extrator.js"></script>
+<script src="armazenamento.js"></script>
+<script src="exportador.js"></script>
+<script src="historico.js"></script>
+</body>
+</html>
