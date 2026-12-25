@@ -54,8 +54,6 @@
     'svc3.d': 'Online booking, customer service, documents or approvals: a system to take repetitive work out of your day.',
     'svc4.t': 'Visual identity and interfaces',
     'svc4.d': 'Colors, type and screens designed for your brand, gathered in a guide ready to become a website.',
-    'svc5.t': 'Code review and security',
-    'svc5.d': 'For those who already have a website or system: I read the code, find flaws that would make a break-in easier, and deliver tested fixes.',
     'tag.design': 'design',
     'tag.frontend': 'coding',
     'tag.support': 'customer service',
