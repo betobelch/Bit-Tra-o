@@ -33,7 +33,7 @@ A single-page site with no build step and no dependencies that works as both a b
 - **Bilingual (PT/EN):** Portuguese lives in the HTML and English comes from a JavaScript dictionary. The choice is saved in the browser.
 - **Light/dark theme** that follows the system setting and does not flash on load.
 - **"Design becomes code" animated background:** Figma-style curves with anchor points snap to a grid and turn into pixels. It has a pause button and starts paused for users who asked for reduced motion.
-- **Tabbed showcase with 11 projects in two groups (My own systems and Websites)** and screenshot carousels (swipe on mobile, arrows and keyboard on desktop).
+- **Tabbed showcase with 15 projects in two groups (My own systems and Websites)** and screenshot carousels (swipe on mobile, arrows and keyboard on desktop).
 - **Live demos** of six projects inside the site, under `/demos/`, with a "sample data" banner and kept out of search engines (`noindex`).
 - **Contact form** through Formspree, with a honeypot field against spam and messages built with `textContent`.
 - **Security:** strict Content Security Policy with no inline scripts or styles, `frame-ancestors` sent as a header, and a separate CSP for each demo.
@@ -52,7 +52,7 @@ A single-page site with no build step and no dependencies that works as both a b
 
 ## Results
 
-- **Live** at [any.bittracos.workers.dev](https://any.bittracos.workers.dev), with 11 projects and 6 working demos.
+- **Live** at [any.bittracos.workers.dev](https://any.bittracos.workers.dev), with 15 projects, 6 working demos and 4 sites published at their own address.
 - **Zero runtime dependencies:** the site is served as static files; there is no `npm install` and no build step.
 - **Automated end-to-end test** covering the animation, pause, theme, languages, contact form (simulated submission and honeypot), 404 page, `_headers`, `robots.txt`, `sitemap.xml`, mobile menu (360 and 390 px), horizontal scroll, contrast and console errors.
 - **Accessibility built in from the start:** keyboard navigation for the tabs (arrows, Home, End), full content without JavaScript, respect for reduced motion, and a darker orange (`#C23B00`) in the light theme to reach sufficient contrast.

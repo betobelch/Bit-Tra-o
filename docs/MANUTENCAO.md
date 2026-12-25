@@ -121,7 +121,7 @@ Enquanto `FORM_ENDPOINT` estiver vazio, o formulário valida os campos e avisa q
 
 ## Imagens dos cases
 
-Nove cards mostram um **carrossel de capturas** (1200×750, WebP): no celular dá para arrastar, e no computador as
+Treze cards mostram um **carrossel de capturas** (1200×750, WebP): no celular dá para arrastar, e no computador as
 setas ficam na barra abaixo da imagem, junto com a legenda e o contador. As setas também respondem às teclas ← e →.
 As capturas do mesmo projeto ficam numa pasta em `assets/img/cases/`:
 
@@ -135,6 +135,10 @@ As capturas do mesmo projeto ficam numa pasta em `assets/img/cases/`:
 | `barro-vivo/` | Barro Vivo | topo, etapas da queima, planos, celular |
 | `agendamento/` | Agendamento | início, data e horário, validação dos dados, confirmação, área administrativa, celular |
 | `aprova/` | Aprova | revisão, cliente e estúdio lado a lado, comparação, painel, comprovante, celular |
+| `olmira/` | Olmira | início, loja, produto, sacola, linha completa, celular |
+| `prumo-e-cota/` | Prumo e Cota | início, simulador, estimativa, obras, antes e depois, celular |
+| `vento-leste/` | Pousada Vento Leste | início, suítes, pedido de reserva, guia, bastidores do SEO, celular |
+| `varanda/` | Varanda Consultoria | início, serviços, evento, inscrição, bastidores do SEO, celular |
 
 - Cada imagem tem texto alternativo e legenda em português (no HTML) e em inglês (`i18n.js`, chaves `caseN.sM.alt`
   e `caseN.sM.c`). Para trocar uma captura, mantenha o nome do arquivo e o tamanho 1200×750.
@@ -176,6 +180,9 @@ marca as páginas como `noindex` e tira o script inline do Barro Vivo.
 - **Aprova:** também é Next.js: rode `npm run exportar:demo` em `Projetos/aprova` antes de montar. A demo tem só a tela de revisão,
   a comparação e a referência de componentes, com dados no navegador; o sistema completo precisa de banco e fila.
   Capturas do card feitas em 23/12/2026.
+- **Sites em endereço próprio:** Olmira, Prumo e Cota, Pousada Vento Leste e Varanda Consultoria não ficam em `demos/`. Cada um tem o seu
+  Worker (`olmira`, `prumo-e-cota`, `pousada-vento-leste`, `varanda-consultoria`) e o botão do card abre o endereço dele em outra aba.
+  A pousada e a consultoria não têm repositório no GitHub. Capturas dos cards feitas em 24/12/2026.
 - **Só GitHub:** o Farol é um app de Windows e tem só o link do repositório. O auditor ainda não tem link: o repositório
   dele (`betobelch/auditor-sites`) é privado.
 - O endereço `any.bittracos.workers.dev` também aparece em `tools/montar-demos.mjs` (`URL_SITE`): troque quando houver domínio.
