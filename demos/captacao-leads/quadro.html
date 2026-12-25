@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quadro de vendas | Estúdio Exemplo Criativo</title>
+  <meta name="description" content="Demonstração de captação de leads com dados fictícios.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23173f35'/%3E%3Cpath d='M9 8h5v16H9zM18 8h5v9h-5z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="estilo.css">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/demos/demo.css">
+</head>
+<body class="pagina-quadro">
+<div class="bt-demo" role="note"><a href="/#cases">← Bit &amp; Traço</a><span>Demonstração · dados fictícios</span></div>
+  <header class="topo">
+    <a class="marca" href="index.html">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/><path d="M9 8h5v16H9zM18 8h5v9h-5z"/></svg>
+      <span>Estúdio Exemplo Criativo</span>
+    </a>
+    <nav aria-label="Principal">
+      <a href="index.html">Entrada</a>
+      <a href="quadro.html" aria-current="page">Quadro</a>
+      <a href="painel.html">Gestor</a>
+    </nav>
+    <a class="selo-atrasados" id="selo-atrasados" href="quadro.html?ver=atrasados" hidden></a>
+  </header>
+
+  <main class="quadro-pagina">
+    <div class="barra">
+      <h1>Quadro de vendas</h1>
+      <div class="filtro-alerta" id="filtro-alerta" role="group" aria-label="Filtrar por alerta">
+        <button type="button" data-ver="">Todos</button>
+        <button type="button" data-ver="atrasados"></button>
+        <button type="button" data-ver="frios"></button>
+      </div>
+      <label class="campo-linha">Responsável <select id="filtro-vendedor"></select></label>
+    </div>
+    <div class="quadro" id="quadro"></div>
+  </main>
+
+  <dialog class="painel-lead" id="painel" aria-labelledby="p-nome">
+    <div class="p-topo">
+      <div>
+        <h2 id="p-nome" tabindex="-1"></h2>
+        <p id="p-resumo" class="p-resumo"></p>
+      </div>
+      <button type="button" class="botao-icone" id="p-fechar" aria-label="Fechar"></button>
+    </div>
+    <div class="p-corpo">
+      <div id="p-alerta"></div>
+      <div class="dupla">
+        <label>Etapa <select id="p-etapa"></select></label>
+        <label>Responsável <select id="p-vendedor"></select></label>
+      </div>
+
+      <form id="f-mensagem">
+        <h3 id="p-titulo-mensagem"></h3>
+        <label for="p-mensagem" class="so-leitor">Texto da mensagem</label>
+        <textarea id="p-mensagem" rows="8" required></textarea>
+        <div class="acoes">
+          <label class="campo-linha">Enviar por <select id="p-canal"></select></label>
+          <button class="botao principal">Registrar mensagem enviada</button>
+        </div>
+        <p class="apoio menor">Envio simulado: a mensagem fica só no histórico.</p>
+      </form>
+
+      <form id="f-acao">
+        <h3>Próxima ação</h3>
+        <div id="p-acao-atual"></div>
+        <div class="dupla">
+          <label>O que fazer <input id="p-acao" required maxlength="120" autocomplete="off"></label>
+          <label>Data e hora <input id="p-acao-data" type="datetime-local" required></label>
+        </div>
+        <button class="botao">Agendar</button>
+      </form>
+
+      <form id="f-nota">
+        <h3>Notas</h3>
+        <ul class="notas" id="p-notas"></ul>
+        <label for="p-nota" class="so-leitor">Nova nota</label>
+        <textarea id="p-nota" rows="2" required></textarea>
+        <button class="botao">Salvar nota</button>
+      </form>
+
+      <section>
+        <h3>Histórico</h3>
+        <ol class="historico" id="p-historico"></ol>
+      </section>
+    </div>
+  </dialog>
+
+  <footer class="rodape">
+    <p>Demonstração com dados fictícios. Nenhuma conta de rede social é acessada.</p>
+    <button type="button" class="botao-texto" id="reiniciar">Reiniciar demonstração</button>
+  </footer>
+  <div id="aviso" class="aviso" role="status"></div>
+
+  <script src="config.js"></script>
+  <script src="regras.js"></script>
+  <script src="seed.js"></script>
+  <script src="comum.js"></script>
+  <script src="quadro.js"></script>
+</body>
+</html>

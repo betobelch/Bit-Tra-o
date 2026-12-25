@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel do gestor | Estúdio Exemplo Criativo</title>
+  <meta name="description" content="Demonstração de captação de leads com dados fictícios.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23173f35'/%3E%3Cpath d='M9 8h5v16H9zM18 8h5v9h-5z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="estilo.css">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/demos/demo.css">
+</head>
+<body class="pagina-gestor">
+<div class="bt-demo" role="note"><a href="/#cases">← Bit &amp; Traço</a><span>Demonstração · dados fictícios</span></div>
+  <header class="topo">
+    <a class="marca" href="index.html">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/><path d="M9 8h5v16H9zM18 8h5v9h-5z"/></svg>
+      <span>Estúdio Exemplo Criativo</span>
+    </a>
+    <nav aria-label="Principal">
+      <a href="index.html">Entrada</a>
+      <a href="quadro.html">Quadro</a>
+      <a href="painel.html" aria-current="page">Gestor</a>
+    </nav>
+    <a class="selo-atrasados" id="selo-atrasados" href="quadro.html?ver=atrasados" hidden></a>
+  </header>
+
+  <main class="gestor">
+    <div class="barra">
+      <h1>Painel do gestor</h1>
+      <label class="campo-linha">Período
+        <select id="periodo">
+          <option value="0">Hoje</option>
+          <option value="7">Últimos 7 dias</option>
+          <option value="30" selected>Últimos 30 dias</option>
+          <option value="90">Últimos 90 dias</option>
+        </select>
+      </label>
+      <label class="campo-linha">Origem <select id="origem"></select></label>
+    </div>
+    <p class="apoio">Todos os números consideram os leads que chegaram no período escolhido.</p>
+
+    <dl class="indicadores" id="indicadores"></dl>
+
+    <div class="gestor-colunas">
+      <section>
+        <h2>Leads por origem</h2>
+        <div class="grafico" id="area-grafico"><canvas id="grafico" role="img"></canvas></div>
+        <p class="apoio menor" id="sem-grafico" hidden>O gráfico precisa de internet para carregar o Chart.js. Os mesmos números estão na tabela.</p>
+        <table id="tabela-origem"></table>
+      </section>
+      <section>
+        <h2>Vendedores</h2>
+        <table id="tabela-vendedores"></table>
+      </section>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <p>Demonstração com dados fictícios. Nenhuma conta de rede social é acessada.</p>
+    <button type="button" class="botao-texto" id="reiniciar">Reiniciar demonstração</button>
+  </footer>
+  <div id="aviso" class="aviso" role="status"></div>
+
+  <script src="config.js"></script>
+  <script src="regras.js"></script>
+  <script src="seed.js"></script>
+  <script src="comum.js"></script>
+  <!-- Se a internet falhar, a tela continua funcionando só com a tabela. -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" integrity="sha384-jb8JQMbMoBUzgWatfe6COACi2ljcDdZQ2OxczGA3bGNeWe+6DChMTBJemed7ZnvJ" crossorigin="anonymous"></script>
+  <script src="painel.js"></script>
+</body>
+</html>

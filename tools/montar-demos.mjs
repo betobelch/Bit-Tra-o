@@ -18,6 +18,7 @@ const fontes = {
   'plataforma-de-cursos': join(BASE, 'Projetos/ead-piloto/prototipo'),
   'barro-vivo': join(BASE, 'barro-vivo-main'),
   'agendamento': join(BASE, 'Projetos/agendamento-demo'),
+  'captacao-leads': join(BASE, 'Projetos/captacao-leads'),
   'leitor-notas': join(BASE, 'Projetos/leitor-notas'),
   // Coleta é Next.js: a versão estática sai de `npm run exportar:demo` dentro do projeto.
   'coleta': join(BASE, 'Projetos/coleta/apps/web/out'),
@@ -57,6 +58,15 @@ cpSync(fontes['leitor-notas'], join(DEMOS, 'leitor-notas'), {
   recursive: true,
   filter: (src) => { const n = src.split(/[\\/]/).pop(); return !IGNORAR.has(n) && !['testes', 'gerador.html'].includes(n) && !/\.(png|pdf)$/.test(n); },
 });
+
+// Captação de leads: sem os testes e as ferramentas do projeto.
+{
+  const FORA = new Set(['testes', 'ferramentas']);
+  cpSync(fontes['captacao-leads'], join(DEMOS, 'captacao-leads'), {
+    recursive: true,
+    filter: (src) => { const n = src.split(/[\\/]/).pop(); return !IGNORAR.has(n) && !FORA.has(n); },
+  });
+}
 
 // Apps Next.js: sem as páginas de erro do Next (o site tem a sua 404).
 for (const nome of NEXT) {

@@ -46,6 +46,11 @@
   ! Content-Security-Policy
   Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
 
+# Captação de leads: estilos inline (barra de prazo nos cartões), seed.json (connect-src 'self') e só o Chart.js da versão usada.
+/demos/captacao-leads/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/chart.js@4.5.1/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+
 # Leitor de notas: o OCR (Tesseract.js) e o leitor de PDF (PDF.js) vêm do jsDelivr e rodam em WebAssembly, em workers blob:.
 # Os arquivos do visitante não saem do navegador: connect-src só alcança o próprio site e o jsDelivr.
 /demos/leitor-notas/*
