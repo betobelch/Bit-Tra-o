@@ -132,7 +132,7 @@ Enquanto `FORM_ENDPOINT` estiver vazio, o formulário valida os campos e avisa q
 
 ## Imagens dos cases
 
-Todos os 16 cards mostram um **carrossel de capturas** (1200×750, WebP): no celular dá para arrastar, e no computador as
+Todos os 17 cards mostram um **carrossel de capturas** (1200×750, WebP): no celular dá para arrastar, e no computador as
 setas ficam na barra abaixo da imagem, junto com a legenda e o contador. As setas também respondem às teclas ← e →.
 As capturas do mesmo projeto ficam numa pasta em `assets/img/cases/`:
 
@@ -151,6 +151,7 @@ As capturas do mesmo projeto ficam numa pasta em `assets/img/cases/`:
 | `prumo-e-cota/` | Prumo e Cota | início, simulador, estimativa, obras, antes e depois, celular |
 | `vento-leste/` | Pousada Vento Leste | início, suítes, pedido de reserva, guia, bastidores do SEO, celular |
 | `varanda/` | Varanda Consultoria | início, serviços, evento, inscrição, bastidores do SEO, celular |
+| `nuvale/` | Nuvale Odontologia | início, tratamentos, página de tratamento, equipe, agendamento, celular |
 | `yakisoba-lucky/` | Yakisoba Lucky | início, cardápio, prato, carrinho, entrega, celular |
 | `feirinha/` | Feirinha | topo, feiras abertas, agenda, lista de espera, celular |
 
@@ -200,7 +201,7 @@ marca as páginas como `noindex` e tira o script inline do Barro Vivo.
 - **Aprova:** também é Next.js: rode `npm run exportar:demo` em `Projetos/aprova` antes de montar. A demo tem só a tela de revisão,
   a comparação e a referência de componentes, com dados no navegador; o sistema completo precisa de banco e fila.
   Capturas do card feitas em 23/12/2026.
-- **Sites em endereço próprio:** Olmira, Prumo e Cota, Pousada Vento Leste e Varanda Consultoria não ficam em `demos/`. Cada um tem o seu
+- **Sites em endereço próprio:** Olmira, Prumo e Cota, Pousada Vento Leste, Varanda Consultoria e Nuvale não ficam em `demos/`. Cada um tem o seu
   Worker (`olmira`, `prumo-e-cota`, `pousada-vento-leste`, `varanda-consultoria`) e o botão do card abre o endereço dele em outra aba.
   Os quatro têm repositório público no GitHub com o mesmo nome do Worker. Capturas dos cards da pousada e da consultoria refeitas em 25/12/2026.
 - **Sem link:** o auditor, porque o repositório
