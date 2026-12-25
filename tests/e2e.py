@@ -110,6 +110,13 @@ async def main():
         check('tabs: aria links (controls/labelledby)', await pg.evaluate("[...document.querySelectorAll('[role=tab]')].every(t=>document.getElementById(t.getAttribute('aria-controls')).getAttribute('aria-labelledby')===t.id)"))
         names=await pg.evaluate("[...document.querySelectorAll('[role=tab]')].map(t=>t.textContent).join('|')")
         check('tabs: names are the 16 projects', names=='Olmira|Prumo e Cota|Modelo de site|Yakisoba Lucky|Feirinha|Barro Vivo|Agendamento|Pousada Vento Leste|Varanda Consultoria|Lia 2.0|Auditor de sites|Plataforma de cursos|Coleta|Aprova|Leitor de notas|Captação de leads', names)
+        shown="[...document.querySelectorAll('[role=tab]')].filter(t=>t.offsetWidth).map(t=>t.id.slice(4)).join()"
+        check('featured: three tabs per group at first', await pg.evaluate(shown)=='12,13,1,8,11,17', await pg.evaluate(shown))
+        await pg.focus('#tab-8'); await pg.keyboard.press('ArrowRight')
+        check('featured: arrow skips hidden tabs', await pg.evaluate("document.activeElement.id")=='tab-11'); await pg.keyboard.press('Home')
+        await pg.click('#projetos-sistemas .show-all')
+        check('featured: "Ver todos" shows the whole group, hides itself and moves focus', await pg.evaluate(shown)=='12,13,1,8,2,3,10,11,16,17' and not await pg.is_visible('#projetos-sistemas .show-all') and await pg.evaluate("document.activeElement.id")=='tab-2')
+        check('tabs: none cut off when all are shown', await pg.evaluate("[...document.querySelectorAll('.tabs')].every(t=>t.scrollWidth<=t.clientWidth+2)"))
         await pg.click('#tab-3'); await pg.wait_for_timeout(300)
         check('tabs: click switches panel, other group untouched', await pg.is_visible('#case-3') and not await pg.is_visible('#case-8') and await pg.is_visible('#case-12') and await pg.get_attribute('#tab-3','aria-selected')=='true')
         await pg.click('#tab-2'); await pg.wait_for_timeout(300)
@@ -320,9 +327,10 @@ async def main():
                 if u.netloc+u.path!='wa.me/5500000000000' or parse_qs(u.query)['text']!=[f'{inicio}{nome}\nhttps://any.bittracos.workers.dev/#{cid}']: return False
             return True
         check('buy: one button in every project card', await pb.evaluate("[...document.querySelectorAll('.case')].every(c=>c.querySelectorAll('[data-buy]').length===1)"))
-        planos=await pb.evaluate("[...document.querySelectorAll('.plan')].map(p=>[p.querySelector('h3').textContent,p.querySelector('strong').textContent,p.querySelector('.plan-time').textContent,new URL(p.querySelector('a').href).searchParams.get('text')])")
+        planos=await pb.evaluate("[...document.querySelectorAll('.plan')].map(p=>[p.querySelector('h3').textContent,p.querySelector('strong').textContent,p.querySelector('.plan-time').textContent,new URL(p.querySelector('[data-plan]').href).searchParams.get('text')])")
         check('prices: three plans with price, time and WhatsApp message', [p[:3] for p in planos]==[['Site simples','R$ 450','Pronto em 3 a 5 dias úteis'],['Loja virtual','R$ 1.250','Pronta em 7 a 14 dias úteis'],['Sistema','R$ 2.100','Pronto em 15 a 20 dias úteis']] and all(p[3].endswith('quero um orçamento: '+p[0]) for p in planos), planos)
         check('prices: Olmira level price and time in its card and in the store plan', await pb.evaluate("['#case-12 .case-price','.plan:nth-child(2)'].every(s=>document.querySelector(s).textContent.replace(/\s/g,' ').match(/R\$ 4\.500 .*20 a 25 dias úteis/))"))
+        check('prices: R$ 450 example in the plan and in its card', await pb.get_attribute('.plan-ex a','href')=='#case-1' and await pb.evaluate("/R\\$ 450 .*3 a 5 dias úteis/.test(document.querySelector('#case-1 .case-price').textContent.replace(/\\s/g,' '))"))
         check('buy: label says site or system by group', await pb.evaluate("[...document.querySelectorAll('[data-buy]')].every(a=>a.textContent===(a.closest('#projetos-sites')?'Quero um site assim':'Quero um sistema assim'))"))
         check('buy: WhatsApp message has the project name and link', await msgs('Olá! Quero um projeto como este: '))
         async def topo(): return parse_qs(urlsplit(await pb.get_attribute('#whats-btn','href')).query)['text'][0]
@@ -381,6 +389,7 @@ async def main():
             # header overlap check
             hdr=await pg.evaluate("(()=>{const r=document.querySelector('.header-row');return [r.scrollWidth,r.clientWidth]})()")
             check(f'{w}px header fits', hdr[0]<=hdr[1], hdr)
+            check(f'{w}px featured tabs fit without scrolling', await pg.evaluate("[...document.querySelectorAll('.tabs')].every(t=>t.scrollWidth<=t.clientWidth+2)"))
             for sid in ['servicos','cases','sobre','processo','contato']:
                 await pg.evaluate(f"document.getElementById('{sid}').scrollIntoView()"); await pg.wait_for_timeout(450)
                 await pg.screenshot(path=OUT+f'm{w}-{sid}.png')

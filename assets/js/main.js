@@ -96,7 +96,26 @@
       return tab;
     });
 
+    // só os destaques (data-featured) aparecem no começo; o botão "Ver todos" ou um link direto mostra o resto
+    var showAll = showcase.querySelector('.show-all');
+    var expand = function () {
+      tabs.forEach(function (tab) { tab.hidden = false; });
+      tabList.classList.add('is-all');
+      if (showAll) showAll.hidden = true;
+    };
+    if (showAll) {
+      tabs.forEach(function (tab, i) { tab.hidden = !cases[i].hasAttribute('data-featured'); });
+      showAll.hidden = false;
+      showAll.addEventListener('click', function () {
+        var first = tabs.find(function (tab) { return tab.hidden; });
+        expand();
+        tabList.scrollIntoView({ block: 'center' });
+        if (first) first.focus({ preventScroll: true });
+      });
+    }
+
     var selectTab = function (index, focus) {
+      if (tabs[index].hidden) expand();
       tabs.forEach(function (tab, i) {
         var on = i === index;
         tab.setAttribute('aria-selected', String(on));
@@ -111,14 +130,16 @@
     tabs.forEach(function (tab, i) {
       tab.addEventListener('click', function () { selectTab(i, false); });
       tab.addEventListener('keydown', function (e) {
+        var shown = tabs.filter(function (t) { return !t.hidden; });
+        var pos = shown.indexOf(tab);
         var next = null;
-        if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
-        else if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+        if (e.key === 'ArrowRight') next = (pos + 1) % shown.length;
+        else if (e.key === 'ArrowLeft') next = (pos - 1 + shown.length) % shown.length;
         else if (e.key === 'Home') next = 0;
-        else if (e.key === 'End') next = tabs.length - 1;
+        else if (e.key === 'End') next = shown.length - 1;
         if (next === null) return;
         e.preventDefault();
-        selectTab(next, true);
+        selectTab(tabs.indexOf(shown[next]), true);
       });
     });
 

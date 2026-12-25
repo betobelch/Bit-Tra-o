@@ -45,6 +45,8 @@ Preços, prazos e condições aparecem na página: veja "Preços".
   um embaixo do outro. Para adicionar um projeto, copie um bloco `<article class="case" id="case-N">` no `index.html`,
   dentro do grupo certo (`#projetos-sistemas` ou `#projetos-sites`),
   e as chaves `caseN.*` no `i18n.js`; a aba é criada sozinha, com o título (`<h4>`) do card como nome.
+  No começo só aparecem as abas dos cards com `data-featured` (três por grupo); o botão "Ver os N sites/sistemas" mostra
+  as outras. Ao adicionar um projeto, atualize o número no botão (`cases.sites.all` e `cases.sistemas.all`, PT e EN).
 - **Cores:** variáveis no começo de `assets/css/styles.css`. O laranja é `#FF5A1F`. No tema claro, textos
   em laranja usam `#C23B00` porque o laranja puro não tem contraste suficiente sobre branco (3,1:1).
 - **Fontes:** TeX Gyre Adventor (texto) e Latin Modern Mono (detalhes), em `assets/fonts/`, com a licença

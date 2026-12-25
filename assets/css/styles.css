@@ -155,6 +155,10 @@ button { cursor: pointer; }
 .tab { flex: 0 0 auto; margin-right: -1.5px; padding: 14px 22px 13px; border: 1.5px solid var(--edge); border-bottom: 0; background: var(--tint); color: var(--muted); font-weight: 700; font-size: .9375rem; line-height: 1.2; white-space: nowrap; transition: color .15s, background .15s; }
 .tab:hover { color: var(--fg); }
 .tab[aria-selected="true"] { position: relative; z-index: 1; background: var(--bg); color: var(--fg); box-shadow: inset 0 3px 0 var(--accent); }
+/* "Ver todos": as abas passam a quebrar linha, sem rolagem lateral */
+.tabs.is-all { flex-wrap: wrap; gap: 8px; overflow: visible; margin-bottom: 12px; }
+.tabs.is-all .tab { margin-right: 0; border-bottom: 1.5px solid var(--edge); }
+.show-all { margin-top: 16px; }
 .case { border: 1.5px solid var(--edge); background: var(--bg); animation: case-in .28s ease-out; }
 .case[hidden] { display: none; }
 .case:focus-visible { outline-offset: 4px; }
@@ -170,6 +174,8 @@ button { cursor: pointer; }
 .case-body p:not(.case-kind) { margin-top: 18px; max-width: 46ch; }
 .case-body .tags { margin-top: auto; padding-top: 24px; }
 .case-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.code-link { align-self: center; padding: 8px 4px; color: var(--muted); font-size: .875rem; text-decoration: underline; text-underline-offset: 3px; }
+.code-link:hover { color: var(--accent-text); }
 @keyframes case-in { from { opacity: 0; } to { opacity: 1; } }
 
 /* carrossel de capturas: arrastar no celular, setas na barra de baixo */
@@ -232,6 +238,9 @@ button { cursor: pointer; }
 .plan-price strong { display: block; font-size: clamp(2.25rem, 4vw, 3.25rem); line-height: 1.1; letter-spacing: -.03em; white-space: nowrap; }
 .plan-time { margin-top: 12px; font-weight: 700; }
 .plan-time + p { margin-block: 12px 28px; color: var(--muted); }
+.plan .plan-ex { margin: -12px 0 28px; }
+.plan-ex a { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.plan-ex a:hover { color: var(--accent-text); }
 .plan .btn { margin-top: auto; }
 .included { margin-top: 40px; }
 .included h3 { font-size: 1.25rem; line-height: 1.3; }
@@ -283,6 +292,7 @@ button { cursor: pointer; }
 @media (max-width: 639px) {
   .brand-name { font-size: 1.0625rem; }
   .actions .btn { flex: 1 1 100%; }
+  .tab { padding-inline: 11px; font-size: .875rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
