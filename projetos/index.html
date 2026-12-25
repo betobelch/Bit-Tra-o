@@ -1,0 +1,967 @@
+<!doctype html>
+<!-- Página gerada por tools/montar-paginas.mjs: edite os arquivos de paginas/ -->
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formspree.io; form-action 'self'; base-uri 'none'">
+  <title data-i18n="meta.projetos.title">Projetos — Bit &amp; Traço</title>
+  <meta name="description" content="Veja 17 sites, lojas virtuais e sistemas criados por Roberto Belchior. A maioria tem uma versão que você abre e testa no navegador." data-i18n-attr="content:meta.projetos.desc">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://any.bittracos.workers.dev/projetos/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bit &amp; Traço">
+  <meta property="og:title" content="Projetos — Bit &amp; Traço">
+  <meta property="og:description" content="Veja 17 sites, lojas virtuais e sistemas criados por Roberto Belchior. A maioria tem uma versão que você abre e testa no navegador.">
+  <meta property="og:url" content="https://any.bittracos.workers.dev/projetos/">
+  <meta property="og:image" content="https://any.bittracos.workers.dev/assets/img/og-olmira.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bit &amp; Traço: o site do seu negócio, do desenho ao ar. Ao lado, a loja virtual Olmira.">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="/assets/js/theme-init.js"></script>
+  <script src="/assets/js/rotas.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="preload" href="/assets/fonts/adventor-bold.woff" as="font" type="font/woff" crossorigin>
+</head>
+<body>
+  <a class="skip" href="#conteudo" data-i18n="skip">Pular para o conteúdo</a>
+  <canvas id="bg" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="/" aria-label="Bit &amp; Traço, início" data-i18n-attr="aria-label:nav.home">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false">
+          <path d="M3 25C10 25 11 14 17 14" fill="none" stroke="currentColor" stroke-width="3"/>
+          <path class="mark-steps" d="M17 14H21V10H25V6H29" fill="none" stroke-width="3"/>
+        </svg>
+        <span class="brand-name">Bit &amp; Traço</span>
+      </a>
+
+      <div class="panel" id="panel">
+        <nav id="nav" class="nav" aria-label="Principal" data-i18n-attr="aria-label:nav.aria">
+          <a href="/" data-i18n="nav.start">Início</a>
+          <a href="/projetos/" aria-current="page" data-i18n="nav.cases">Projetos</a>
+          <a href="/precos/" data-i18n="nav.prices">Preços</a>
+          <a href="/sobre/" data-i18n="nav.about">Sobre mim</a>
+          <a href="/contato/" data-i18n="nav.contact">Contato</a>
+        </nav>
+        <div class="panel-tools">
+          <div class="seg" role="group" aria-label="Idioma" data-i18n-attr="aria-label:lang.aria">
+            <button type="button" data-lang="pt" aria-pressed="true" lang="pt">PT</button>
+            <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+          </div>
+          <button type="button" class="icon-btn" id="anim-btn" aria-pressed="false" aria-label="Pausar animação de fundo">
+            <svg class="ico-pause" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+              <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/>
+            </svg>
+            <svg class="ico-play" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+              <path d="M7 4.5v15l12-7.5z" fill="currentColor"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <a class="whats-btn" id="whats-btn" href="/contato/" aria-label="Falar no WhatsApp" data-i18n-attr="aria-label:whats.aria">
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" focusable="false">
+          <path d="M3.5 20.5l1.3-4.4a8.6 8.6 0 1 1 3.2 3.1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M8.6 7.6c.5-.5 1.1-.4 1.4.2l.7 1.5c.2.4.1.7-.2 1l-.5.6c.6 1.3 1.6 2.3 2.9 2.9l.6-.5c.3-.3.6-.4 1-.2l1.5.7c.6.3.7.9.2 1.4-.8 1-1.900 1.300-3.100.900-2.600-.9-4.500-2.800-5.400-5.400-.4-1.200-.1-2.300.9-3.100z" fill="currentColor"/>
+        </svg>
+        <span class="whats-label">WhatsApp</span>
+      </a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Mudar para o tema claro">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/>
+        </svg>
+      </button>
+      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="panel" data-i18n="menu.label">Menu</button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section id="cases" class="section" aria-labelledby="cases-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h1 id="cases-title" class="section-title" data-i18n="cases.title">Projetos</h1>
+          <p class="section-lead" data-i18n="cases.lead">Abra, clique e use: a maioria tem uma versão que funciona no navegador.</p>
+        </div>
+
+        <div class="case-group" id="projetos-sites">
+          <h2 class="group-title" id="grupo-sites" data-i18n="cases.sites">Sites</h2>
+          <p class="group-lead" data-i18n="cases.sites.lead">Escolha nas abas. Comecei pelos três que mais mostram o que dá para fazer.</p>
+        <div class="showcase">
+          <div class="tabs" role="tablist" aria-labelledby="grupo-sites" hidden></div>
+        <article class="case" id="case-12" data-featured>
+          <div class="case-bar mono" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>olmira</span></div>
+          <div class="case-main">
+          <figure class="case-shot carousel" aria-label="Capturas da Olmira" data-i18n-attr="aria-label:case12.shots">
+            <div class="carousel-track">
+              <div class="slide">
+                <img src="/assets/img/cases/olmira/1-inicio.webp" width="1200" height="750" decoding="async"
+                     alt="Página inicial da Olmira: o nome da marca em letras enormes atrás de um pote de creme de vidro e cobre, com a tampa aberta flutuando, e o botão Conhecer a linha." data-i18n-attr="alt:case12.s1.alt">
+                <span class="slide-cap" data-i18n="case12.s1.c">Página inicial com o pote aberto</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/olmira/2-loja.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Página Loja: filtros por categoria e tipo de pele, ordenação e os primeiros produtos da linha em fotos claras." data-i18n-attr="alt:case12.s2.alt">
+                <span class="slide-cap" data-i18n="case12.s2.c">Vitrine com filtros</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/olmira/3-produto.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Página do sérum Aurora: frasco conta-gotas cor de pêssego, preço de R$ 329,00, quantidade, botão Adicionar à sacola e abas de descrição, modo de uso e ingredientes." data-i18n-attr="alt:case12.s3.alt">
+                <span class="slide-cap" data-i18n="case12.s3.c">Página de produto</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/olmira/4-sacola.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Sacola aberta na lateral da tela com dois produtos, campos de CEP e cupom, e subtotal de R$ 718,00." data-i18n-attr="alt:case12.s4.alt">
+                <span class="slide-cap" data-i18n="case12.s4.c">Sacola lateral com frete e cupom</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/olmira/5-sobre.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Os seis produtos da Olmira juntos: frascos de vidro pêssego e âmbar, embalagens cor de creme e tampas de cobre." data-i18n-attr="alt:case12.s5.alt">
+                <span class="slide-cap" data-i18n="case12.s5.c">A linha completa, modelada em 3D</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/olmira/6-celular.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Três telas de celular: a página inicial, a página do creme Véspera e a sacola." data-i18n-attr="alt:case12.s6.alt">
+                <span class="slide-cap" data-i18n="case12.s6.c">No celular</span>
+              </div>
+            </div>
+            <div class="carousel-bar" hidden>
+              <span class="carousel-status" aria-live="polite"><span class="carousel-cap"></span><span class="carousel-count mono">1 / 6</span></span>
+              <button type="button" class="carousel-btn carousel-prev" aria-label="Imagem anterior" data-i18n-attr="aria-label:carousel.prev"><span aria-hidden="true">←</span></button>
+              <button type="button" class="carousel-btn carousel-next" aria-label="Próxima imagem" data-i18n-attr="aria-label:carousel.next"><span aria-hidden="true">→</span></button>
+            </div>
+          </figure>
+          <div class="case-body">
+            <h3>Olmira</h3>
+            <p class="case-kind mono" data-i18n="case12.kind">Loja virtual de cosméticos</p>
+            <p data-i18n="case12.d">O cliente encontra o produto com filtros e busca, calcula frete e cupom na sacola e chega ao pagamento, aqui simulado. Na abertura, a tampa do pote gira com a rolagem. Os seis produtos foram modelados em 3D para o projeto. Preços e avaliações são exemplos.</p>
+            <p class="case-price" data-i18n="case12.price">Uma loja neste nível custa a partir de R$&nbsp;4.500 e fica pronta em 20 a 25 dias úteis.</p>
+            <div class="case-links"><a class="btn btn-small btn-primary" href="/contato/" data-buy data-i18n="link.buy">Quero um site assim</a><a class="btn btn-small" href="https://olmira.bittracos.workers.dev/" target="_blank" rel="noopener noreferrer" data-i18n="link.site">Ver o site ↗</a><a class="code-link" href="https://github.com/betobelch/olmira" target="_blank" rel="noopener noreferrer" data-i18n="link.github">Código no GitHub ↗</a></div>
+            <ul class="tags mono"><li class="tag-own" data-i18n="tag.fictional">marca fictícia</li></ul>
+          </div>
+          </div>
+        </article>
+        <article class="case" id="case-13" data-featured>
+          <div class="case-bar mono" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>prumo-e-cota</span></div>
+          <div class="case-main">
+          <figure class="case-shot carousel" aria-label="Capturas do Prumo e Cota" data-i18n-attr="aria-label:case13.shots">
+            <div class="carousel-track">
+              <div class="slide">
+                <img src="/assets/img/cases/prumo-e-cota/1-inicio.webp" width="1200" height="750" decoding="async"
+                     alt="Página inicial do Prumo e Cota: o título “Sua reforma com escopo, prazo e preço no papel antes de começar”, os botões Simular orçamento e Chamar no WhatsApp, e a foto de uma cozinha com linhas de medida." data-i18n-attr="alt:case13.s1.alt">
+                <span class="slide-cap" data-i18n="case13.s1.c">Página inicial</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/prumo-e-cota/2-simulador.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Simulador de orçamento na primeira de cinco perguntas, “Que reforma você quer fazer?”, com sete opções." data-i18n-attr="alt:case13.s2.alt">
+                <span class="slide-cap" data-i18n="case13.s2.c">Simulador, pergunta 1 de 5</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/prumo-e-cota/3-estimativa.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Resultado do simulador: de R$ 17.100 a R$ 24.300, prazo de 4 a 5 semanas, e botões para enviar pelo formulário ou pelo WhatsApp." data-i18n-attr="alt:case13.s3.alt">
+                <span class="slide-cap" data-i18n="case13.s3.c">Estimativa com preço e prazo</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/prumo-e-cota/4-obras.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Página Obras com filtros por serviço e bairro e cartões com foto, área e prazo." data-i18n-attr="alt:case13.s4.alt">
+                <span class="slide-cap" data-i18n="case13.s4.c">Obras com filtro</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/prumo-e-cota/5-antes-e-depois.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Página de uma obra de banheiro com a comparação deslizante: metade do desenho mostra o banheiro antes, com mofo e azulejo rachado, e metade depois da obra." data-i18n-attr="alt:case13.s5.alt">
+                <span class="slide-cap" data-i18n="case13.s5.c">Comparação de antes e depois</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/prumo-e-cota/6-celular.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Três telas de celular: a página inicial, a estimativa do simulador e uma obra." data-i18n-attr="alt:case13.s6.alt">
+                <span class="slide-cap" data-i18n="case13.s6.c">No celular</span>
+              </div>
+            </div>
+            <div class="carousel-bar" hidden>
+              <span class="carousel-status" aria-live="polite"><span class="carousel-cap"></span><span class="carousel-count mono">1 / 6</span></span>
+              <button type="button" class="carousel-btn carousel-prev" aria-label="Imagem anterior" data-i18n-attr="aria-label:carousel.prev"><span aria-hidden="true">←</span></button>
+              <button type="button" class="carousel-btn carousel-next" aria-label="Próxima imagem" data-i18n-attr="aria-label:carousel.next"><span aria-hidden="true">→</span></button>
+            </div>
+          </figure>
+          <div class="case-body">
+            <h3>Prumo e Cota</h3>
+            <p class="case-kind mono" data-i18n="case13.kind">Site com simulador para empresa de reformas</p>
+            <p data-i18n="case13.d">O visitante responde cinco perguntas e recebe uma faixa de preço e prazo para a reforma, que pode enviar pelo formulário ou pelo WhatsApp. Tem também oito obras com filtro e comparação de antes e depois. Obras e preços são exemplos.</p>
+            <div class="case-links"><a class="btn btn-small btn-primary" href="/contato/" data-buy data-i18n="link.buy">Quero um site assim</a><a class="btn btn-small" href="https://prumo-e-cota.bittracos.workers.dev/" target="_blank" rel="noopener noreferrer" data-i18n="link.site">Ver o site ↗</a><a class="code-link" href="https://github.com/betobelch/prumo-e-cota" target="_blank" rel="noopener noreferrer" data-i18n="link.github">Código no GitHub ↗</a></div>
+            <ul class="tags mono"><li class="tag-own" data-i18n="tag.fictional">marca fictícia</li></ul>
+          </div>
+          </div>
+        </article>
+        <article class="case" id="case-18" data-featured>
+          <div class="case-bar mono" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>nuvale</span></div>
+          <div class="case-main">
+          <figure class="case-shot carousel" aria-label="Capturas da Nuvale Odontologia" data-i18n-attr="aria-label:case18.shots">
+            <div class="carousel-track">
+              <div class="slide">
+                <img src="/assets/img/cases/nuvale/1-inicio.webp" width="1200" height="750" decoding="async"
+                     alt="Página inicial da Nuvale: o título “Sorriso saudável, confiança todos os dias”, os botões Agendar avaliação e Ver tratamentos, e um dente em 3D dentro de uma bolha de vidro, ao lado de um ramo verde." data-i18n-attr="alt:case18.s1.alt">
+                <span class="slide-cap" data-i18n="case18.s1.c">Página inicial</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/nuvale/2-tratamentos.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Lista de seis tratamentos numerados, com Clínica geral aberta, foto e resumo, ao lado do cartão Avaliação e plano de tratamento." data-i18n-attr="alt:case18.s2.alt">
+                <span class="slide-cap" data-i18n="case18.s2.c">Lista de tratamentos</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/nuvale/3-tratamento.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Página de Implantes, com foto, resumo, o que é e para quem é indicado." data-i18n-attr="alt:case18.s3.alt">
+                <span class="slide-cap" data-i18n="case18.s3.c">Página de um tratamento</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/nuvale/4-equipe.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Seção Nossa equipe, com fotos de quatro dentistas, especialidade e número de registro." data-i18n-attr="alt:case18.s4.alt">
+                <span class="slide-cap" data-i18n="case18.s4.c">Equipe com registro</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/nuvale/5-agendamento.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Segundo passo do agendamento, com o dia preferido e o período da tarde escolhido." data-i18n-attr="alt:case18.s5.alt">
+                <span class="slide-cap" data-i18n="case18.s5.c">Agendamento em três passos</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/nuvale/6-celular.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Três telas de celular: a página inicial, a página de Implantes e o agendamento." data-i18n-attr="alt:case18.s6.alt">
+                <span class="slide-cap" data-i18n="case18.s6.c">No celular</span>
+              </div>
+            </div>
+            <div class="carousel-bar" hidden>
+              <span class="carousel-status" aria-live="polite"><span class="carousel-cap"></span><span class="carousel-count mono">1 / 6</span></span>
+              <button type="button" class="carousel-btn carousel-prev" aria-label="Imagem anterior" data-i18n-attr="aria-label:carousel.prev"><span aria-hidden="true">←</span></button>
+              <button type="button" class="carousel-btn carousel-next" aria-label="Próxima imagem" data-i18n-attr="aria-label:carousel.next"><span aria-hidden="true">→</span></button>
+            </div>
+          </figure>
+          <div class="case-body">
+            <h3>Nuvale</h3>
+            <p class="case-kind mono" data-i18n="case18.kind">Site de clínica odontológica com agendamento</p>
+            <p data-i18n="case18.d">Explica cada tratamento em linguagem simples, apresenta a equipe e leva o paciente ao pedido de consulta em três passos. Os textos foram escritos com atenção às regras de publicidade da odontologia. A clínica é fictícia.</p>
+            <div class="case-links"><a class="btn btn-small btn-primary" href="/contato/" data-buy data-i18n="link.buy">Quero um site assim</a><a class="btn btn-small" href="https://nuvale.bittracos.workers.dev/" target="_blank" rel="noopener noreferrer" data-i18n="link.site">Ver o site ↗</a><a class="code-link" href="https://github.com/betobelch/nuvale" target="_blank" rel="noopener noreferrer" data-i18n="link.github">Código no GitHub ↗</a></div>
+            <ul class="tags mono"><li class="tag-own" data-i18n="tag.fictional">marca fictícia</li><li data-i18n="tag.google">busca no Google</li></ul>
+          </div>
+          </div>
+        </article>
+        <article class="case" id="case-1">
+          <div class="case-bar mono" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>modelo-site-negocios</span></div>
+          <div class="case-main">
+          <figure class="case-shot carousel" aria-label="Capturas do modelo de site" data-i18n-attr="aria-label:case1.shots">
+            <div class="carousel-track">
+              <div class="slide">
+                <img src="/assets/img/cases/modelo-site/1-sol-da-vila.webp" width="1200" height="750" decoding="async"
+                     alt="Topo do site da padaria fictícia Sol da Vila: o nome em letras pintadas sobre fundo amarelo, botões para chamar no WhatsApp e ver o cardápio, e uma vitrine ilustrada com toldo listrado, pães e bolos." data-i18n-attr="alt:case1.s1.alt">
+                <span class="slide-cap" data-i18n="case1.s1.c">Sol da Vila, padaria</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/modelo-site/2-cardapio.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Cardápio da Sol da Vila: três destaques em cartões amarelos (pão da vila a R$ 24,00, pão de queijo a R$ 6,50 e café completo a R$ 26,90), cada um com o botão Pôr no pedido, e abaixo as listas de pães, salgados e café da manhã." data-i18n-attr="alt:case1.s2.alt">
+                <span class="slide-cap" data-i18n="case1.s2.c">Cardápio com pedido pelo WhatsApp</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/modelo-site/3-roda-livre.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Topo do site da oficina de bicicletas fictícia Roda Livre, feito com o mesmo modelo: o nome em letras grandes sobre fundo azul, botões para chamar no WhatsApp e ver serviços e preços, e uma vitrine ilustrada com bicicletas." data-i18n-attr="alt:case1.s3.alt">
+                <span class="slide-cap" data-i18n="case1.s3.c">Roda Livre: outro negócio, mesmo modelo</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/modelo-site/4-servicos.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Seção O que a oficina faz: revisão geral a R$ 160, regulagem de câmbio a R$ 60 e conserto de pneu a R$ 25, em cartões verdes com o botão Agendar, e a lista dos outros serviços." data-i18n-attr="alt:case1.s4.alt">
+                <span class="slide-cap" data-i18n="case1.s4.c">Serviços com preço e agendamento</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/modelo-site/5-celular.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Três telas de celular lado a lado: o topo da Sol da Vila, o cardápio da padaria e o topo da Roda Livre." data-i18n-attr="alt:case1.s5.alt">
+                <span class="slide-cap" data-i18n="case1.s5.c">No celular</span>
+              </div>
+            </div>
+            <div class="carousel-bar" hidden>
+              <span class="carousel-status" aria-live="polite"><span class="carousel-cap"></span><span class="carousel-count mono">1 / 5</span></span>
+              <button type="button" class="carousel-btn carousel-prev" aria-label="Imagem anterior" data-i18n-attr="aria-label:carousel.prev"><span aria-hidden="true">←</span></button>
+              <button type="button" class="carousel-btn carousel-next" aria-label="Próxima imagem" data-i18n-attr="aria-label:carousel.next"><span aria-hidden="true">→</span></button>
+            </div>
+          </figure>
+          <div class="case-body">
+            <h3 data-i18n="case1.t">Modelo de site</h3>
+            <p class="case-kind mono" data-i18n="case1.kind">Sites para comércio de bairro</p>
+            <p data-i18n="case1.d">O cliente vê o cardápio ou os serviços, o horário e o mapa, e já manda o pedido pelo WhatsApp. É uma página só, que se adapta a negócios diferentes: veja a padaria Sol da Vila e a oficina de bicicletas Roda Livre.</p>
+            <p class="case-price" data-i18n="case1.price">Um site neste nível custa a partir de R$&nbsp;450 e fica pronto em 3 a 5 dias úteis.</p>
+            <div class="case-links"><a class="btn btn-small btn-primary" href="/contato/" data-buy data-i18n="link.buy">Quero um site assim</a><a class="btn btn-small" href="/demos/sol-da-vila/">Demo: Sol da Vila</a><a class="btn btn-small" href="/demos/roda-livre/">Demo: Roda Livre</a></div>
+            <ul class="tags mono"><li class="tag-own" data-i18n="tag.fictional">marca fictícia</li></ul>
+          </div>
+          </div>
+        </article>
+        <article class="case" id="case-5">
+          <div class="case-bar mono" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>yakisoba-lucky</span></div>
+          <div class="case-main">
+          <figure class="case-shot carousel" aria-label="Capturas do Yakisoba Lucky" data-i18n-attr="aria-label:case5.shots">
+            <div class="carousel-track">
+              <div class="slide">
+                <img src="/assets/img/cases/yakisoba-lucky/1-inicio.webp" width="1200" height="750" decoding="async"
+                     alt="Página inicial do Yakisoba Lucky: o título “Yakisoba que encontra a Liberdade.”, os botões Ver cardápio e Pedir agora e, à direita, uma frigideira ilustrada cheia de yakisoba com ovo." data-i18n-attr="alt:case5.s1.alt">
+                <span class="slide-cap" data-i18n="case5.s1.c">Página inicial</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/yakisoba-lucky/2-cardapio.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Cardápio do Yakisoba Lucky: campo de busca, categorias e os pratos mais pedidos com imagem, preço e botão de adicionar." data-i18n-attr="alt:case5.s2.alt">
+                <span class="slide-cap" data-i18n="case5.s2.c">Cardápio com busca e categorias</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/yakisoba-lucky/3-prato.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Janela do prato Yakisoba Especial Lucky: opções de proteína, extras com preço, quantidade e o botão Adicionar ao pedido por R$ 49,00." data-i18n-attr="alt:case5.s3.alt">
+                <span class="slide-cap" data-i18n="case5.s3.c">Escolha da proteína e dos extras</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/yakisoba-lucky/4-carrinho.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Carrinho aberto na lateral com dois itens, campo de observação, taxa de entrega e total de R$ 79,90." data-i18n-attr="alt:case5.s4.alt">
+                <span class="slide-cap" data-i18n="case5.s4.c">Carrinho com taxa de entrega</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/yakisoba-lucky/5-entrega.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Etapa Entrega do pedido: dados do cliente, escolha entre entrega e retirada e o resumo do pedido ao lado." data-i18n-attr="alt:case5.s5.alt">
+                <span class="slide-cap" data-i18n="case5.s5.c">Entrega ou retirada</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/yakisoba-lucky/6-celular.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Três telas de celular lado a lado: início, cardápio e carrinho do Yakisoba Lucky." data-i18n-attr="alt:case5.s6.alt">
+                <span class="slide-cap" data-i18n="case5.s6.c">No celular</span>
+              </div>
+            </div>
+            <div class="carousel-bar" hidden>
+              <span class="carousel-status" aria-live="polite"><span class="carousel-cap"></span><span class="carousel-count mono">1 / 6</span></span>
+              <button type="button" class="carousel-btn carousel-prev" aria-label="Imagem anterior" data-i18n-attr="aria-label:carousel.prev"><span aria-hidden="true">←</span></button>
+              <button type="button" class="carousel-btn carousel-next" aria-label="Próxima imagem" data-i18n-attr="aria-label:carousel.next"><span aria-hidden="true">→</span></button>
+            </div>
+          </figure>
+          <div class="case-body">
+            <h3>Yakisoba Lucky</h3>
+            <p class="case-kind mono" data-i18n="case5.kind">Protótipo de site para restaurante</p>
+            <p data-i18n="case5.d">O pedido do começo ao fim: cardápio com busca, escolha da proteína e dos extras, carrinho, entrega ou retirada, pagamento simulado e confirmação.</p>
+            <p class="case-price" data-i18n="case5.price">Uma loja neste nível custa a partir de R$&nbsp;1.250 e fica pronta em 7 a 14 dias úteis.</p>
+            <div class="case-links"><a class="btn btn-small btn-primary" href="/contato/" data-buy data-i18n="link.buy">Quero um site assim</a></div>
+            <ul class="tags mono"><li class="tag-own" data-i18n="tag.fictional">marca fictícia</li></ul>
+          </div>
+          </div>
+        </article>
+        <article class="case" id="case-6">
+          <div class="case-bar mono" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>feirinha</span></div>
+          <div class="case-main">
+          <figure class="case-shot carousel" aria-label="Capturas da Feirinha" data-i18n-attr="aria-label:case6.shots">
+            <div class="carousel-track">
+              <div class="slide">
+                <img src="/assets/img/cases/feirinha/1-inicio.webp" width="1200" height="750" decoding="async"
+                     alt="Topo da landing page da Feirinha: o título “Saiba onde tem feira hoje e quando começa a xepa”, dois botões e os primeiros blocos." data-i18n-attr="alt:case6.s1.alt">
+                <span class="slide-cap" data-i18n="case6.s1.c">Topo da página</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/feirinha/2-abertas.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Blocos com três feiras abertas, a distância e o horário de cada uma, o aviso de xepa às 12h30 e um mapa ilustrado." data-i18n-attr="alt:case6.s2.alt">
+                <span class="slide-cap" data-i18n="case6.s2.c">Feiras abertas agora</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/feirinha/3-agenda.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Agenda da semana com o sábado escolhido e três feiras, com endereço, horário e início da xepa." data-i18n-attr="alt:case6.s3.alt">
+                <span class="slide-cap" data-i18n="case6.s3.c">Agenda da semana</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/feirinha/4-lista.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Chamada final em fundo vinho, com um campo de e-mail e o botão Entrar na lista." data-i18n-attr="alt:case6.s4.alt">
+                <span class="slide-cap" data-i18n="case6.s4.c">Lista de espera por e-mail</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/feirinha/5-celular.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Três telas de celular lado a lado: topo, feiras abertas e agenda da Feirinha." data-i18n-attr="alt:case6.s5.alt">
+                <span class="slide-cap" data-i18n="case6.s5.c">No celular</span>
+              </div>
+            </div>
+            <div class="carousel-bar" hidden>
+              <span class="carousel-status" aria-live="polite"><span class="carousel-cap"></span><span class="carousel-count mono">1 / 5</span></span>
+              <button type="button" class="carousel-btn carousel-prev" aria-label="Imagem anterior" data-i18n-attr="aria-label:carousel.prev"><span aria-hidden="true">←</span></button>
+              <button type="button" class="carousel-btn carousel-next" aria-label="Próxima imagem" data-i18n-attr="aria-label:carousel.next"><span aria-hidden="true">→</span></button>
+            </div>
+          </figure>
+          <div class="case-body">
+            <h3>Feirinha</h3>
+            <p class="case-kind mono" data-i18n="case6.kind">Landing page de app de feiras livres</p>
+            <p data-i18n="case6.d">Página de um app para achar feiras livres: o que está aberto agora, a agenda da semana e uma lista de espera por e-mail. Feiras e horários são exemplos.</p>
+            <div class="case-links"><a class="btn btn-small btn-primary" href="/contato/" data-buy data-i18n="link.buy">Quero um site assim</a></div>
+            <ul class="tags mono"><li class="tag-own" data-i18n="tag.fictional">marca fictícia</li></ul>
+          </div>
+          </div>
+        </article>
+        <article class="case" id="case-7">
+          <div class="case-bar mono" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>barro-vivo</span></div>
+          <div class="case-main">
+          <figure class="case-shot carousel" aria-label="Capturas do Barro Vivo" data-i18n-attr="aria-label:case7.shots">
+            <div class="carousel-track">
+              <div class="slide">
+                <img src="/assets/img/cases/barro-vivo/1-topo.webp" width="1200" height="750" decoding="async"
+                     alt="Topo da landing page do Barro Vivo: o título “Uma xícara feita por você. Queimada a 1.240 °C.”, o botão de reservar aula e a ilustração de um vaso, uma tigela e uma caneca." data-i18n-attr="alt:case7.s1.alt">
+                <span class="slide-cap" data-i18n="case7.s1.c">Topo da página</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/barro-vivo/2-processo.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Seção Duas queimas, cinco etapas, em fundo azul: as etapas modelar, secar, queima de biscoito e esmaltar, e um gráfico da curva de queima do esmalte, que sobe até 1.240 °C." data-i18n-attr="alt:case7.s2.alt">
+                <span class="slide-cap" data-i18n="case7.s2.c">As etapas e a curva de queima</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/barro-vivo/3-planos.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Seção de planos: aula experimental a R$ 160, mensal a R$ 460 em destaque e ateliê aberto a R$ 640, cada um com o que inclui e um botão." data-i18n-attr="alt:case7.s3.alt">
+                <span class="slide-cap" data-i18n="case7.s3.c">Planos e preços</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/barro-vivo/4-celular.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Três telas de celular: o topo da página, as etapas da queima e os planos." data-i18n-attr="alt:case7.s4.alt">
+                <span class="slide-cap" data-i18n="case7.s4.c">No celular</span>
+              </div>
+            </div>
+            <div class="carousel-bar" hidden>
+              <span class="carousel-status" aria-live="polite"><span class="carousel-cap"></span><span class="carousel-count mono">1 / 4</span></span>
+              <button type="button" class="carousel-btn carousel-prev" aria-label="Imagem anterior" data-i18n-attr="aria-label:carousel.prev"><span aria-hidden="true">←</span></button>
+              <button type="button" class="carousel-btn carousel-next" aria-label="Próxima imagem" data-i18n-attr="aria-label:carousel.next"><span aria-hidden="true">→</span></button>
+            </div>
+          </figure>
+          <div class="case-body">
+            <h3>Barro Vivo</h3>
+            <p class="case-kind mono" data-i18n="case7.kind">Landing page de ateliê de cerâmica</p>
+            <p data-i18n="case7.d">Página de um ateliê de cerâmica com aulas, etapas da queima, três planos e perguntas frequentes. Preços e turmas são exemplos.</p>
+            <div class="case-links"><a class="btn btn-small btn-primary" href="/contato/" data-buy data-i18n="link.buy">Quero um site assim</a><a class="btn btn-small" href="/demos/barro-vivo/" data-i18n="link.demo">Ver demo</a><a class="code-link" href="https://github.com/betobelch/barro-vivo" target="_blank" rel="noopener noreferrer" data-i18n="link.github">Código no GitHub ↗</a></div>
+            <ul class="tags mono"><li class="tag-own" data-i18n="tag.fictional">marca fictícia</li></ul>
+          </div>
+          </div>
+        </article>
+        <article class="case" id="case-9">
+          <div class="case-bar mono" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>agendamento-demo</span></div>
+          <div class="case-main">
+          <figure class="case-shot carousel" aria-label="Capturas do agendamento" data-i18n-attr="aria-label:case9.shots">
+            <div class="carousel-track">
+              <div class="slide">
+                <img src="/assets/img/cases/agendamento/1-inicio.webp" width="1200" height="750" decoding="async"
+                     alt="Página inicial do Estúdio Exemplo, um estúdio de beleza fictício: o título “Escolha seu horário direto na agenda do estúdio”, os botões Agendar horário e Ver serviços, e uma página da agenda do dia com o próximo horário livre em destaque." data-i18n-attr="alt:case9.s1.alt">
+                <span class="slide-cap" data-i18n="case9.s1.c">Página inicial com o próximo horário livre</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/agendamento/2-data-e-horario.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Etapa Data e horário do agendamento: um calendário de dezembro em que só os dias com horários livres podem ser escolhidos, os horários disponíveis do dia separados em manhã, tarde e noite, e um resumo com serviço, data, horário e valor." data-i18n-attr="alt:case9.s2.alt">
+                <span class="slide-cap" data-i18n="case9.s2.c">Calendário só com os dias que têm horário livre</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/agendamento/3-validacao.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Etapa Seus dados: o nome aparece como válido, e o telefone e o e-mail incompletos mostram mensagens de erro em vermelho explicando o formato certo." data-i18n-attr="alt:case9.s3.alt">
+                <span class="slide-cap" data-i18n="case9.s3.c">Validação dos campos enquanto a pessoa digita</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/agendamento/4-confirmacao.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Tela de confirmação: “Pedido de agendamento registrado”, o código do pedido, o resumo com serviço, data, horário, valor, nome e endereço, e os botões Adicionar ao calendário (.ics) e Enviar pelo WhatsApp." data-i18n-attr="alt:case9.s4.alt">
+                <span class="slide-cap" data-i18n="case9.s4.c">Confirmação com arquivo para o calendário</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/agendamento/5-admin.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Área administrativa de demonstração: indicadores de pedidos no total, próximos atendimentos, atendimentos de hoje e receita prevista, e uma tabela com o agendamento feito, com o botão Cancelar." data-i18n-attr="alt:case9.s5.alt">
+                <span class="slide-cap" data-i18n="case9.s5.c">Área administrativa com os pedidos</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/agendamento/6-celular.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Três telas de celular: a página inicial, o calendário com os horários e a confirmação do pedido." data-i18n-attr="alt:case9.s6.alt">
+                <span class="slide-cap" data-i18n="case9.s6.c">No celular</span>
+              </div>
+            </div>
+            <div class="carousel-bar" hidden>
+              <span class="carousel-status" aria-live="polite"><span class="carousel-cap"></span><span class="carousel-count mono">1 / 6</span></span>
+              <button type="button" class="carousel-btn carousel-prev" aria-label="Imagem anterior" data-i18n-attr="aria-label:carousel.prev"><span aria-hidden="true">←</span></button>
+              <button type="button" class="carousel-btn carousel-next" aria-label="Próxima imagem" data-i18n-attr="aria-label:carousel.next"><span aria-hidden="true">→</span></button>
+            </div>
+          </figure>
+          <div class="case-body">
+            <h3 data-i18n="case9.t">Agendamento</h3>
+            <p class="case-kind mono" data-i18n="case9.kind">Landing page com agenda para negócios de serviços</p>
+            <p data-i18n="case9.d">Para salões, estúdios e clínicas: o cliente escolhe o serviço, vê só os horários livres e recebe a confirmação com um arquivo para o calendário. O negócio acompanha os pedidos numa área administrativa de demonstração. Os dados são fictícios.</p>
+            <p class="case-price" data-i18n="case9.price">Um sistema neste nível custa a partir de R$&nbsp;2.100 e fica pronto em 15 a 20 dias úteis.</p>
+            <div class="case-links"><a class="btn btn-small btn-primary" href="/contato/" data-buy data-i18n="link.buy">Quero um site assim</a><a class="btn btn-small" href="/demos/agendamento/" data-i18n="link.demo">Ver demo</a><a class="code-link" href="https://github.com/betobelch/agendamento-demo" target="_blank" rel="noopener noreferrer" data-i18n="link.github">Código no GitHub ↗</a></div>
+            <ul class="tags mono"><li class="tag-own" data-i18n="tag.fictional">marca fictícia</li></ul>
+          </div>
+          </div>
+        </article>
+        <article class="case" id="case-14">
+          <div class="case-bar mono" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>vento-leste</span></div>
+          <div class="case-main">
+          <figure class="case-shot carousel" aria-label="Capturas da Pousada Vento Leste" data-i18n-attr="aria-label:case14.shots">
+            <div class="carousel-track">
+              <div class="slide">
+                <img src="/assets/img/cases/vento-leste/1-inicio.webp" width="1200" height="750" decoding="async"
+                     alt="Página inicial da Pousada Vento Leste: o título “Pousada em Itacaré, a 300 m da Praia da Ribeira”, a consulta de datas e a ilustração da praia ao pôr do sol, com coqueiros, rede e uma casa." data-i18n-attr="alt:case14.s1.alt">
+                <span class="slide-cap" data-i18n="case14.s1.c">Página inicial</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/vento-leste/2-suites.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Página Suítes: a Suíte Mar com capacidade, comodidades, diária a partir de R$ 620 e o botão Reservar esta suíte." data-i18n-attr="alt:case14.s2.alt">
+                <span class="slide-cap" data-i18n="case14.s2.c">Suítes com preço por noite</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/vento-leste/3-reserva.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Pedido de reserva preenchido com quatro noites na Suíte Mar e, ao lado, o resumo com a estimativa de R$ 2.480." data-i18n-attr="alt:case14.s3.alt">
+                <span class="slide-cap" data-i18n="case14.s3.c">Pedido de reserva com estimativa</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/vento-leste/4-guia.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Guia de Itacaré com três artigos: quando ir, como chegar e trilhas e praias fáceis." data-i18n-attr="alt:case14.s4.alt">
+                <span class="slide-cap" data-i18n="case14.s4.c">Guia de viagem</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/vento-leste/5-bastidores.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Painel Bastidores do site aberto sobre a página de suítes, com a lista do que foi feito para os buscadores." data-i18n-attr="alt:case14.s5.alt">
+                <span class="slide-cap" data-i18n="case14.s5.c">Painel com os bastidores do SEO</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/vento-leste/6-celular.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Três telas de celular: a página inicial, a Suíte Mar e o pedido de reserva." data-i18n-attr="alt:case14.s6.alt">
+                <span class="slide-cap" data-i18n="case14.s6.c">No celular</span>
+              </div>
+            </div>
+            <div class="carousel-bar" hidden>
+              <span class="carousel-status" aria-live="polite"><span class="carousel-cap"></span><span class="carousel-count mono">1 / 6</span></span>
+              <button type="button" class="carousel-btn carousel-prev" aria-label="Imagem anterior" data-i18n-attr="aria-label:carousel.prev"><span aria-hidden="true">←</span></button>
+              <button type="button" class="carousel-btn carousel-next" aria-label="Próxima imagem" data-i18n-attr="aria-label:carousel.next"><span aria-hidden="true">→</span></button>
+            </div>
+          </figure>
+          <div class="case-body">
+            <h3>Pousada Vento Leste</h3>
+            <p class="case-kind mono" data-i18n="case14.kind">Site de pousada com pedido de reserva</p>
+            <p data-i18n="case14.d">Suítes com preço, pedido de reserva com estimativa na hora e guia de viagem, num site preparado para o Google e os assistentes de IA. Um painel mostra o que os buscadores leem em cada página. A pousada é fictícia.</p>
+            <div class="case-links"><a class="btn btn-small btn-primary" href="/contato/" data-buy data-i18n="link.buy">Quero um site assim</a><a class="btn btn-small" href="https://pousada-vento-leste.bittracos.workers.dev/" target="_blank" rel="noopener noreferrer" data-i18n="link.site">Ver o site ↗</a><a class="code-link" href="https://github.com/betobelch/pousada-vento-leste" target="_blank" rel="noopener noreferrer" data-i18n="link.github">Código no GitHub ↗</a></div>
+            <ul class="tags mono"><li class="tag-own" data-i18n="tag.fictional">marca fictícia</li><li data-i18n="tag.google">busca no Google</li></ul>
+          </div>
+          </div>
+        </article>
+        <article class="case" id="case-15">
+          <div class="case-bar mono" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>varanda</span></div>
+          <div class="case-main">
+          <figure class="case-shot carousel" aria-label="Capturas da Varanda Consultoria" data-i18n-attr="aria-label:case15.shots">
+            <div class="carousel-track">
+              <div class="slide">
+                <img src="/assets/img/cases/varanda/1-inicio.webp" width="1200" height="750" decoding="async"
+                     alt="Página inicial da Varanda: o título “Mais reservas diretas para hotéis e pousadas independentes”, os botões Agendar diagnóstico e Encontro de 18 de março, e um exemplo do relatório de diagnóstico, com a origem das reservas." data-i18n-attr="alt:case15.s1.alt">
+                <span class="slide-cap" data-i18n="case15.s1.c">Página inicial</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/varanda/2-servicos.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Página Serviços: Gestão de receita e Distribuição online, cada um com descrição e lista do que é entregue." data-i18n-attr="alt:case15.s2.alt">
+                <span class="slide-cap" data-i18n="case15.s2.c">Serviços explicados</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/varanda/3-evento.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Página do Encontro Varanda 2027 em fundo verde-escuro, com data, horário, local, transmissão online e o botão Quero me inscrever." data-i18n-attr="alt:case15.s3.alt">
+                <span class="slide-cap" data-i18n="case15.s3.c">Página do evento</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/varanda/4-inscricao.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Formulário de inscrição preenchido com dados de exemplo e as opções de participar presencialmente ou online." data-i18n-attr="alt:case15.s4.alt">
+                <span class="slide-cap" data-i18n="case15.s4.c">Inscrição no evento</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/varanda/5-bastidores.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Painel Bastidores do site aberto sobre a página do evento, com a lista do que foi feito para os buscadores." data-i18n-attr="alt:case15.s5.alt">
+                <span class="slide-cap" data-i18n="case15.s5.c">Painel com os bastidores do SEO</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/varanda/6-celular.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Três telas de celular: a página inicial, a página do evento e a inscrição." data-i18n-attr="alt:case15.s6.alt">
+                <span class="slide-cap" data-i18n="case15.s6.c">No celular</span>
+              </div>
+            </div>
+            <div class="carousel-bar" hidden>
+              <span class="carousel-status" aria-live="polite"><span class="carousel-cap"></span><span class="carousel-count mono">1 / 6</span></span>
+              <button type="button" class="carousel-btn carousel-prev" aria-label="Imagem anterior" data-i18n-attr="aria-label:carousel.prev"><span aria-hidden="true">←</span></button>
+              <button type="button" class="carousel-btn carousel-next" aria-label="Próxima imagem" data-i18n-attr="aria-label:carousel.next"><span aria-hidden="true">→</span></button>
+            </div>
+          </figure>
+          <div class="case-body">
+            <h3>Varanda Consultoria</h3>
+            <p class="case-kind mono" data-i18n="case15.kind">Site de consultoria com página de evento</p>
+            <p data-i18n="case15.d">Apresenta os serviços de uma consultoria hoteleira e recebe inscrições para um evento, registrando de qual divulgação cada pessoa veio. Preparado para o Google e os assistentes de IA. A empresa é fictícia.</p>
+            <div class="case-links"><a class="btn btn-small btn-primary" href="/contato/" data-buy data-i18n="link.buy">Quero um site assim</a><a class="btn btn-small" href="https://varanda-consultoria.bittracos.workers.dev/" target="_blank" rel="noopener noreferrer" data-i18n="link.site">Ver o site ↗</a><a class="code-link" href="https://github.com/betobelch/varanda-consultoria" target="_blank" rel="noopener noreferrer" data-i18n="link.github">Código no GitHub ↗</a></div>
+            <ul class="tags mono"><li class="tag-own" data-i18n="tag.fictional">marca fictícia</li><li data-i18n="tag.google">busca no Google</li></ul>
+          </div>
+          </div>
+        </article>
+          <button type="button" class="btn btn-small show-all" data-i18n="cases.sites.all" hidden>Ver os 10 sites</button>
+        </div>
+        </div>
+        <div class="case-group" id="projetos-sistemas">
+          <h2 class="group-title" id="grupo-sistemas" data-i18n="cases.sistemas">Sistemas próprios</h2>
+          <p class="group-lead" data-i18n="cases.sistemas.lead">Ferramentas para tirar trabalho repetido do dia a dia. Escolha nas abas.</p>
+        <div class="showcase">
+          <div class="tabs" role="tablist" aria-labelledby="grupo-sistemas" hidden></div>
+        <article class="case" id="case-8" data-featured>
+          <div class="case-bar mono" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>lia-atendimento</span></div>
+          <div class="case-main">
+          <figure class="case-shot carousel" aria-label="Capturas da Lia 2.0" data-i18n-attr="aria-label:case8.shots">
+            <div class="carousel-track">
+              <div class="slide">
+                <img src="/assets/img/cases/lia/1-agendamento.webp" width="1200" height="750" decoding="async"
+                     alt="Painel da Lia: à esquerda, cinco clientes fictícios de um estúdio de beleza; no centro, a conversa de WhatsApp da Camila, em que a Lia consulta a agenda e confirma uma limpeza de pele; à direita, a agenda com o novo horário." data-i18n-attr="alt:case8.s1.alt">
+                <span class="slide-cap" data-i18n="case8.s1.c">Marca o horário pela conversa</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/lia/2-remarcacao.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Conversa do Diego: a Lia encontra o corte marcado para quarta-feira, muda para terça às 15h e mostra o resumo; a agenda ao lado já traz a nova data." data-i18n-attr="alt:case8.s2.alt">
+                <span class="slide-cap" data-i18n="case8.s2.c">Encontra e remarca o horário</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/lia/3-prazo-de-cancelamento.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Conversa do Tiago, que pede para cancelar um horário do mesmo dia: a Lia chama a equipe, e o painel mostra o motivo, cancelamento com menos de 24 horas de antecedência." data-i18n-attr="alt:case8.s3.alt">
+                <span class="slide-cap" data-i18n="case8.s3.c">Respeita o prazo de 24 horas</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/lia/4-reclamacao.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Conversa da Renata, que reclama do esmalte: a Lia avisa que vai chamar alguém da equipe, para de responder e o status muda para Aguardando atendente." data-i18n-attr="alt:case8.s4.alt">
+                <span class="slide-cap" data-i18n="case8.s4.c">Passa reclamações para a equipe</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/lia/6-avaliacao.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Conversa do Diego depois do corte: a Lia manda o link para avaliar no Google, ele responde que já avaliou e ela agradece." data-i18n-attr="alt:case8.s6.alt">
+                <span class="slide-cap" data-i18n="case8.s6.c">Pede a avaliação no Google</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/lia/5-celular.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Três telas de celular do painel: o agendamento da Camila, o cancelamento do Tiago encaminhado para a equipe e os detalhes do atendimento do Diego." data-i18n-attr="alt:case8.s5.alt">
+                <span class="slide-cap" data-i18n="case8.s5.c">No celular</span>
+              </div>
+            </div>
+            <div class="carousel-bar" hidden>
+              <span class="carousel-status" aria-live="polite"><span class="carousel-cap"></span><span class="carousel-count mono">1 / 6</span></span>
+              <button type="button" class="carousel-btn carousel-prev" aria-label="Imagem anterior" data-i18n-attr="aria-label:carousel.prev"><span aria-hidden="true">←</span></button>
+              <button type="button" class="carousel-btn carousel-next" aria-label="Próxima imagem" data-i18n-attr="aria-label:carousel.next"><span aria-hidden="true">→</span></button>
+            </div>
+          </figure>
+          <div class="case-body">
+            <h3>Lia 2.0</h3>
+            <p class="case-kind mono" data-i18n="case8.kind">Assistente virtual de atendimento com IA</p>
+            <p data-i18n="case8.d">O cliente marca, remarca ou cancela o horário pela conversa, sem esperar alguém responder. A Lia consulta a agenda, pede avaliação no Google depois do atendimento e chama a equipe quando precisa. O estúdio de beleza é fictício, a conversa simula o WhatsApp e as capturas mostram o modo de demonstração, sem IA.</p>
+            <div class="case-links"><a class="btn btn-small btn-primary" href="/contato/" data-buy data-i18n="link.buySys">Quero um sistema assim</a><a class="code-link" href="https://github.com/betobelch/lia-atendimento" target="_blank" rel="noopener noreferrer" data-i18n="link.github">Código no GitHub ↗</a></div>
+            <ul class="tags mono"><li class="tag-own" data-i18n="tag.fictional">marca fictícia</li><li data-i18n="tag.ai">IA</li><li data-i18n="tag.support">atendimento</li><li data-i18n="tag.booking">agendamento</li></ul>
+          </div>
+          </div>
+        </article>
+        <article class="case" id="case-2">
+          <div class="case-bar mono" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>auditor-sites</span></div>
+          <div class="case-main">
+          <figure class="case-shot carousel" aria-label="Capturas do auditor de sites" data-i18n-attr="aria-label:case2.shots">
+            <div class="carousel-track">
+              <div class="slide">
+                <img src="/assets/img/cases/auditor/1-relatorio.webp" width="1200" height="750" decoding="async"
+                     alt="Topo de um relatório do Auditor de sites para any.bittracos.workers.dev: nota geral 77 (Bom) num medidor, que sobe para 95 com cinco correções, e as notas por área: Google e meta tags 93, SEO local e contato 24, acessibilidade 100 e velocidade 90." data-i18n-attr="alt:case2.s1.alt">
+                <span class="slide-cap" data-i18n="case2.s1.c">Nota geral e nota por área</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/auditor/2-comece-por-aqui.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Seção Comece por aqui: as correções em ordem, com quantos pontos cada uma soma, como ficha do negócio para buscadores (+5,3), endereço visível (+5,3), telefone clicável (+3,9), contato por WhatsApp (+2,0) e conexão segura (+1,7)." data-i18n-attr="alt:case2.s2.alt">
+                <span class="slide-cap" data-i18n="case2.s2.c">Comece por aqui: o que mais sobe a nota</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/auditor/3-detalhes.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Seção SEO local e contato, nota 24 de 100: cada item reprovado explica o problema e mostra como resolver, com um exemplo de código de dados estruturados pronto para copiar." data-i18n-attr="alt:case2.s3.alt">
+                <span class="slide-cap" data-i18n="case2.s3.c">Cada problema com o jeito de resolver</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/auditor/4-celular.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Três telas de celular do relatório: a nota geral 77, a lista Comece por aqui e a seção de acessibilidade com nota 100." data-i18n-attr="alt:case2.s4.alt">
+                <span class="slide-cap" data-i18n="case2.s4.c">No celular</span>
+              </div>
+            </div>
+            <div class="carousel-bar" hidden>
+              <span class="carousel-status" aria-live="polite"><span class="carousel-cap"></span><span class="carousel-count mono">1 / 4</span></span>
+              <button type="button" class="carousel-btn carousel-prev" aria-label="Imagem anterior" data-i18n-attr="aria-label:carousel.prev"><span aria-hidden="true">←</span></button>
+              <button type="button" class="carousel-btn carousel-next" aria-label="Próxima imagem" data-i18n-attr="aria-label:carousel.next"><span aria-hidden="true">→</span></button>
+            </div>
+          </figure>
+          <div class="case-body">
+            <h3 data-i18n="case2.t">Auditor de sites</h3>
+            <p class="case-kind mono" data-i18n="case2.kind">Ferramenta de diagnóstico para pequenos negócios</p>
+            <p data-i18n="case2.d">Analisa uma página e dá nota para presença no Google, acessibilidade e velocidade. Explica em linguagem simples como resolver cada problema e gera um relatório pronto para enviar. Na imagem, o relatório deste próprio site.</p>
+            <div class="case-links"><a class="btn btn-small btn-primary" href="/contato/" data-buy data-i18n="link.buySys">Quero um sistema assim</a></div>
+            <ul class="tags mono"><li data-i18n="tag.tool">ferramenta</li><li data-i18n="tag.google">busca no Google</li></ul>
+          </div>
+          </div>
+        </article>
+        <article class="case" id="case-3">
+          <div class="case-bar mono" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>ead-piloto</span></div>
+          <div class="case-main">
+          <figure class="case-shot carousel" aria-label="Capturas da plataforma de cursos" data-i18n-attr="aria-label:case3.shots">
+            <div class="carousel-track">
+              <div class="slide">
+                <img src="/assets/img/cases/plataforma/1-inicio.webp" width="1200" height="750" decoding="async"
+                     alt="Página inicial do piloto da plataforma de cursos: o título “Cursos curtos para quem toca o próprio negócio.” sobre fundo verde-petróleo, os botões Ver cursos e Já sou aluno, e um cartão com as aulas de um curso de planilhas." data-i18n-attr="alt:case3.s1.alt">
+                <span class="slide-cap" data-i18n="case3.s1.c">Página inicial</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/plataforma/2-curso.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Página do curso Planilhas do zero ao painel: a descrição, o que você vai aprender e um cartão com o botão Matricular-se, carga horária de 2h 39min, 4 módulos e 12 aulas, nível intermediário e certificado." data-i18n-attr="alt:case3.s2.alt">
+                <span class="slide-cap" data-i18n="case3.s2.c">Página do curso</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/plataforma/3-painel.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Painel da aluna Marina: um cartão com a próxima aula, Ponto de equilíbrio, e o botão Continuar aula, o progresso geral de 60% e os cursos em andamento." data-i18n-attr="alt:case3.s3.alt">
+                <span class="slide-cap" data-i18n="case3.s3.c">Painel do aluno</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/plataforma/4-aula.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Página de aula: à esquerda os módulos e as aulas, com as concluídas marcadas; à direita o player com o vídeo de demonstração da aula Ponto de equilíbrio." data-i18n-attr="alt:case3.s4.alt">
+                <span class="slide-cap" data-i18n="case3.s4.c">Aula com vídeo e módulos</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/plataforma/5-celular.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Três telas de celular: a página inicial, o painel da aluna e uma aula com o vídeo." data-i18n-attr="alt:case3.s5.alt">
+                <span class="slide-cap" data-i18n="case3.s5.c">No celular</span>
+              </div>
+            </div>
+            <div class="carousel-bar" hidden>
+              <span class="carousel-status" aria-live="polite"><span class="carousel-cap"></span><span class="carousel-count mono">1 / 5</span></span>
+              <button type="button" class="carousel-btn carousel-prev" aria-label="Imagem anterior" data-i18n-attr="aria-label:carousel.prev"><span aria-hidden="true">←</span></button>
+              <button type="button" class="carousel-btn carousel-next" aria-label="Próxima imagem" data-i18n-attr="aria-label:carousel.next"><span aria-hidden="true">→</span></button>
+            </div>
+          </figure>
+          <div class="case-body">
+            <h3 data-i18n="case3.t">Plataforma de cursos</h3>
+            <p class="case-kind mono" data-i18n="case3.kind">Plataforma de aulas online</p>
+            <p data-i18n="case3.d">Modelo navegável de uma plataforma de cursos online, com matrícula, aulas e painel do aluno que acompanha o progresso. Também virou um tema para WordPress. Nome, cursos e alunos são provisórios ou fictícios.</p>
+            <div class="case-links"><a class="btn btn-small btn-primary" href="/contato/" data-buy data-i18n="link.buySys">Quero um sistema assim</a><a class="btn btn-small" href="/demos/plataforma-de-cursos/" data-i18n="link.demo">Ver demo</a></div>
+            <ul class="tags mono"><li class="tag-own" data-i18n="tag.sample">dados fictícios</li></ul>
+          </div>
+          </div>
+        </article>
+        <article class="case" id="case-10">
+          <div class="case-bar mono" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>coleta</span></div>
+          <div class="case-main">
+          <figure class="case-shot carousel" aria-label="Capturas do Coleta" data-i18n-attr="aria-label:case10.shots">
+            <div class="carousel-track">
+              <div class="slide">
+                <img src="/assets/img/cases/coleta/1-referencia.webp" width="1200" height="750" decoding="async"
+                     alt="Topo da referência de componentes do Coleta, sobre fundo cor de papel: o título em letra serifada, o menu das seções à esquerda e as amostras de cor com nome e uso (papel, superfícies, tinta, verde de ação e as cores de carimbo de cada situação)." data-i18n-attr="alt:case10.s1.alt">
+                <span class="slide-cap" data-i18n="case10.s1.c">Sistema de design “escritório de papel”</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/coleta/2-mapa.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Mapa de pendências: seis clientes fictícios, um por linha, cada um com quadradinhos coloridos para os documentos do mês (vermelho atrasado, ocre aguardando conferência, verde conferido, tracejado a receber), a contagem de resolvidos e um carimbo como ATRASADO ou EM DIA." data-i18n-attr="alt:case10.s2.alt">
+                <span class="slide-cap" data-i18n="case10.s2.c">Mapa de pendências: quem trava o mês aparece primeiro</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/coleta/3-abas-e-tabela.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Abas de pasta com as competências de novembro, outubro e setembro de 2026, a folha da aba aberta com três documentos e seus carimbos de situação, e abaixo a tabela livro-razão com nomes de arquivo, datas e valores em fonte mono." data-i18n-attr="alt:case10.s3.alt">
+                <span class="slide-cap" data-i18n="case10.s3.c">Abas de pasta e tabela livro-razão</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/coleta/4-modo-escuro.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="O mesmo mapa de pendências no modo escuro, sobre fundo grafite, com as cores dos estados clareadas para manter o contraste." data-i18n-attr="alt:case10.s4.alt">
+                <span class="slide-cap" data-i18n="case10.s4.c">Modo escuro, com contraste conferido por teste</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/coleta/5-celular.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Três telas de celular da área do cliente: a frase “Faltam 3 de 4 documentos de novembro.” com a lista de documentos, um documento devolvido com o motivo e o botão Enviar arquivo corrigido, e a área de envio de arquivos no modo escuro." data-i18n-attr="alt:case10.s5.alt">
+                <span class="slide-cap" data-i18n="case10.s5.c">Área do cliente no celular</span>
+              </div>
+            </div>
+            <div class="carousel-bar" hidden>
+              <span class="carousel-status" aria-live="polite"><span class="carousel-cap"></span><span class="carousel-count mono">1 / 5</span></span>
+              <button type="button" class="carousel-btn carousel-prev" aria-label="Imagem anterior" data-i18n-attr="aria-label:carousel.prev"><span aria-hidden="true">←</span></button>
+              <button type="button" class="carousel-btn carousel-next" aria-label="Próxima imagem" data-i18n-attr="aria-label:carousel.next"><span aria-hidden="true">→</span></button>
+            </div>
+          </figure>
+          <div class="case-body">
+            <h3 data-i18n="case10.t">Coleta</h3>
+            <p class="case-kind mono" data-i18n="case10.kind">Sistema para escritórios de contabilidade · em construção</p>
+            <p data-i18n="case10.d">Ajuda o escritório de contabilidade a pedir, receber e organizar os documentos de cada cliente, sem cobrar um por um no WhatsApp. Está em construção: a primeira de nove etapas, o visual do sistema, está pronta. Escritórios e clientes são fictícios.</p>
+            <div class="case-links"><a class="btn btn-small btn-primary" href="/contato/" data-buy data-i18n="link.buySys">Quero um sistema assim</a><a class="btn btn-small" href="/demos/coleta/referencia/" data-i18n="link.demo">Ver demo</a><a class="code-link" href="https://github.com/betobelch/coleta" target="_blank" rel="noopener noreferrer" data-i18n="link.github">Código no GitHub ↗</a></div>
+            <ul class="tags mono"><li class="tag-own" data-i18n="tag.sample">dados fictícios</li></ul>
+          </div>
+          </div>
+        </article>
+        <article class="case" id="case-11" data-featured>
+          <div class="case-bar mono" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>aprova</span></div>
+          <div class="case-main">
+          <figure class="case-shot carousel" aria-label="Capturas do Aprova" data-i18n-attr="aria-label:case11.shots">
+            <div class="carousel-track">
+              <div class="slide">
+                <img src="/assets/img/cases/aprova/1-revisao.webp" width="1200" height="750" decoding="async"
+                     alt="Tela de revisão do Aprova: o layout de uma padaria fictícia sobre fundo cinza, com marcas de corte nos cantos e marcadores numerados em vermelho; uma linha fina liga o marcador 1 ao comentário aberto na lista ao lado, acima dos botões Pedir ajustes e Aprovar esta versão." data-i18n-attr="alt:case11.s1.alt">
+                <span class="slide-cap" data-i18n="case11.s1.c">Comentários fixados no ponto da imagem</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/aprova/2-dois-lados.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Demonstração com dois lados: à esquerda, a área do cliente com o layout e os comentários; à direita, o painel do estúdio, onde o comentário que o cliente acabou de escrever já aparece." data-i18n-attr="alt:case11.s2.alt">
+                <span class="slide-cap" data-i18n="case11.s2.c">Cliente e estúdio ao mesmo tempo, em tempo real</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/aprova/3-comparar.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Duas versões da home da padaria sobrepostas, divididas por uma linha vertical: à esquerda a v1, com título menor e texto claro; à direita a v2, com título maior e texto escuro." data-i18n-attr="alt:case11.s3.alt">
+                <span class="slide-cap" data-i18n="case11.s3.c">Comparação entre versões com controle deslizante</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/aprova/4-painel.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Painel do estúdio com quatro colunas (aguardando cliente, ajustes pedidos, em andamento e aprovada), cada peça com miniatura, versão e número de comentários abertos, e abaixo os comentários abertos por responsável." data-i18n-attr="alt:case11.s4.alt">
+                <span class="slide-cap" data-i18n="case11.s4.c">Painel do estúdio: peças por situação</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/aprova/5-comprovante.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Comprovante de aprovação desenhado como folha de prova de gráfica, com marcas de corte e de registro, a miniatura do layout, o selo verde Versão 3 aprovada com data e hora, e os dados de quem aprovou." data-i18n-attr="alt:case11.s5.alt">
+                <span class="slide-cap" data-i18n="case11.s5.c">Comprovante de aprovação em PDF</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/aprova/6-celular.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Três telas de celular: a área do cliente com o layout e os botões de aprovar e pedir ajustes, a mesma peça vista pela equipe, e o painel do estúdio com as peças por situação." data-i18n-attr="alt:case11.s6.alt">
+                <span class="slide-cap" data-i18n="case11.s6.c">No celular: cliente, equipe e painel</span>
+              </div>
+            </div>
+            <div class="carousel-bar" hidden>
+              <span class="carousel-status" aria-live="polite"><span class="carousel-cap"></span><span class="carousel-count mono">1 / 6</span></span>
+              <button type="button" class="carousel-btn carousel-prev" aria-label="Imagem anterior" data-i18n-attr="aria-label:carousel.prev"><span aria-hidden="true">←</span></button>
+              <button type="button" class="carousel-btn carousel-next" aria-label="Próxima imagem" data-i18n-attr="aria-label:carousel.next"><span aria-hidden="true">→</span></button>
+            </div>
+          </figure>
+          <div class="case-body">
+            <h3 data-i18n="case11.t">Aprova</h3>
+            <p class="case-kind mono" data-i18n="case11.kind">Sistema de revisão e aprovação de layouts</p>
+            <p data-i18n="case11.d">O designer envia o layout por link, e o cliente comenta no ponto exato da imagem, sem criar conta. Ao aprovar, a versão trava e um comprovante em PDF registra quem aprovou e quando. Na demo, você é o cliente: comente, peça ajustes ou aprove. Os dados são fictícios.</p>
+            <div class="case-links"><a class="btn btn-small btn-primary" href="/contato/" data-buy data-i18n="link.buySys">Quero um sistema assim</a><a class="btn btn-small" href="/demos/aprova/" data-i18n="link.demo">Ver demo</a><a class="code-link" href="https://github.com/betobelch/aprova" target="_blank" rel="noopener noreferrer" data-i18n="link.github">Código no GitHub ↗</a></div>
+            <ul class="tags mono"><li class="tag-own" data-i18n="tag.sample">dados fictícios</li></ul>
+          </div>
+          </div>
+        </article>
+        <article class="case" id="case-16">
+          <div class="case-bar mono" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>leitor-notas</span></div>
+          <div class="case-main">
+          <figure class="case-shot carousel" aria-label="Capturas do Leitor de notas" data-i18n-attr="aria-label:case16.shots">
+            <div class="carousel-track">
+              <div class="slide">
+                <img src="/assets/img/cases/leitor-notas/1-documentos.webp" width="1200" height="750" decoding="async"
+                     alt="Lista de documentos lidos do Leitor de notas: seis notas fictícias com fornecedor, número e valor, duas sem problemas e quatro com alerta de soma, CNPJ, duplicidade ou data." data-i18n-attr="alt:case16.s1.alt">
+                <span class="slide-cap" data-i18n="case16.s1.c">Cada nota lida e conferida</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/leitor-notas/2-revisao.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Tela de revisão: à esquerda, a imagem da nota de um fornecedor fictício; à direita, o aviso de que os itens somam R$ 40,00 a menos que o total e os campos preenchidos, cada um com o nível de confiança." data-i18n-attr="alt:case16.s2.alt">
+                <span class="slide-cap" data-i18n="case16.s2.c">O erro na soma aparece antes de aprovar</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/leitor-notas/3-duplicada.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Nota duplicada: um aviso vermelho mostra o registro anterior, com fornecedor, CNPJ, valor e arquivo, e o botão Aprovar nota fica bloqueado." data-i18n-attr="alt:case16.s3.alt">
+                <span class="slide-cap" data-i18n="case16.s3.c">Nota repetida não passa</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/leitor-notas/4-historico.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Histórico com o painel de notas processadas, com alerta e aprovadas, os filtros por fornecedor e período, a lista de notas aprovadas e a opção de exportar em CSV." data-i18n-attr="alt:case16.s4.alt">
+                <span class="slide-cap" data-i18n="case16.s4.c">Histórico e planilha para o financeiro</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/leitor-notas/5-celular.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Três telas de celular: a lista de documentos, a revisão de uma nota com alerta na soma e o histórico com as notas aprovadas." data-i18n-attr="alt:case16.s5.alt">
+                <span class="slide-cap" data-i18n="case16.s5.c">No celular</span>
+              </div>
+            </div>
+            <div class="carousel-bar" hidden>
+              <span class="carousel-status" aria-live="polite"><span class="carousel-cap"></span><span class="carousel-count mono">1 / 5</span></span>
+              <button type="button" class="carousel-btn carousel-prev" aria-label="Imagem anterior" data-i18n-attr="aria-label:carousel.prev"><span aria-hidden="true">←</span></button>
+              <button type="button" class="carousel-btn carousel-next" aria-label="Próxima imagem" data-i18n-attr="aria-label:carousel.next"><span aria-hidden="true">→</span></button>
+            </div>
+          </figure>
+          <div class="case-body">
+            <h3 data-i18n="case16.t">Leitor de notas</h3>
+            <p class="case-kind mono" data-i18n="case16.kind">Leitura e conferência de notas fiscais</p>
+            <p data-i18n="case16.d">Lê a nota em PDF ou imagem, preenche os campos e avisa quando o CNPJ é inválido, a soma não bate ou a nota é repetida. Você corrige, aprova e exporta a planilha para o financeiro. Na demo, a leitura acontece no seu navegador e as notas de exemplo são fictícias.</p>
+            <div class="case-links"><a class="btn btn-small btn-primary" href="/contato/" data-buy data-i18n="link.buySys">Quero um sistema assim</a><a class="btn btn-small" href="/demos/leitor-notas/" data-i18n="link.demo">Ver demo</a></div>
+            <ul class="tags mono"><li class="tag-own" data-i18n="tag.sample">dados fictícios</li><li data-i18n="tag.docs">documentos</li></ul>
+          </div>
+          </div>
+        </article>
+
+        <article class="case" id="case-17" data-featured>
+          <div class="case-bar mono" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>captacao-leads</span></div>
+          <div class="case-main">
+          <figure class="case-shot carousel" aria-label="Capturas da captação de leads" data-i18n-attr="aria-label:case17.shots">
+            <div class="carousel-track">
+              <div class="slide">
+                <img src="/assets/img/cases/captacao-leads/1-quadro.webp" width="1200" height="750" decoding="async"
+                     alt="Quadro de vendas de um estúdio fictício com cinco colunas (Novo, Em contato, Proposta enviada, Ganho e Perdido). No topo da coluna Novo, quatro cartões com faixa vermelha mostram há quanto tempo o retorno está atrasado; cada cartão traz nome, origem, interesse, valor e responsável." data-i18n-attr="alt:case17.s1.alt">
+                <span class="slide-cap" data-i18n="case17.s1.c">Quadro de vendas com os atrasados no topo</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/captacao-leads/2-entrada.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Tela de entrada com botões para simular Instagram, Facebook, WhatsApp e formulário do site. À direita, as mensagens que acabaram de chegar: uma delas foi reconhecida como contato repetido e reunida ao lead que já existia. Embaixo, o rodízio de vendedores e o resumo do quadro." data-i18n-attr="alt:case17.s2.alt">
+                <span class="slide-cap" data-i18n="case17.s2.c">Contato repetido reconhecido na entrada</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/captacao-leads/3-primeira-resposta.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Painel lateral de um lead atrasado: o aviso em vermelho com o prazo vencido, os campos de etapa e responsável, uma primeira resposta sobre ensaio fotográfico pronta para editar e o botão Registrar mensagem enviada." data-i18n-attr="alt:case17.s3.alt">
+                <span class="slide-cap" data-i18n="case17.s3.c">Primeira resposta pronta para editar</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/captacao-leads/4-arrastar.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Um cartão sendo arrastado da coluna Em contato para a coluna Proposta enviada, que aparece destacada em verde." data-i18n-attr="alt:case17.s4.alt">
+                <span class="slide-cap" data-i18n="case17.s4.c">Arrastar um lead para outra etapa</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/captacao-leads/5-gestor.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Painel do gestor: leads recebidos, resposta em 24 horas, valor do funil aberto, leads ganhos e origem que mais gera leads. Abaixo, um gráfico de barras de leads por origem e a tabela de vendedores com leads ativos e atrasados." data-i18n-attr="alt:case17.s5.alt">
+                <span class="slide-cap" data-i18n="case17.s5.c">Painel do gestor com origem e prazos</span>
+              </div>
+              <div class="slide">
+                <img src="/assets/img/cases/captacao-leads/6-celular.webp" width="1200" height="750" decoding="async" loading="lazy"
+                     alt="Três telas de celular: a entrada de leads, o quadro de vendas com os atrasados em vermelho e o painel do gestor." data-i18n-attr="alt:case17.s6.alt">
+                <span class="slide-cap" data-i18n="case17.s6.c">No celular</span>
+              </div>
+            </div>
+            <div class="carousel-bar" hidden>
+              <span class="carousel-status" aria-live="polite"><span class="carousel-cap"></span><span class="carousel-count mono">1 / 6</span></span>
+              <button type="button" class="carousel-btn carousel-prev" aria-label="Imagem anterior" data-i18n-attr="aria-label:carousel.prev"><span aria-hidden="true">←</span></button>
+              <button type="button" class="carousel-btn carousel-next" aria-label="Próxima imagem" data-i18n-attr="aria-label:carousel.next"><span aria-hidden="true">→</span></button>
+            </div>
+          </figure>
+          <div class="case-body">
+            <h3 data-i18n="case17.t">Captação de leads</h3>
+            <p class="case-kind mono" data-i18n="case17.kind">Quadro de vendas para pedidos das redes sociais</p>
+            <p data-i18n="case17.d">Nenhum pedido de orçamento fica esquecido: o que chega do Instagram, Facebook, WhatsApp e site entra num quadro só, já com responsável e prazo de 24 horas. O que atrasa fica em vermelho no topo, e o cliente que escreve por dois canais aparece uma vez só. Na demo, as mensagens são simuladas, e os dados são fictícios.</p>
+            <div class="case-links"><a class="btn btn-small btn-primary" href="/contato/" data-buy data-i18n="link.buySys">Quero um sistema assim</a><a class="btn btn-small" href="/demos/captacao-leads/" data-i18n="link.demo">Ver demo</a></div>
+            <ul class="tags mono"><li class="tag-own" data-i18n="tag.sample">dados fictícios</li></ul>
+          </div>
+          </div>
+        </article>
+          <button type="button" class="btn btn-small show-all" data-i18n="cases.sistemas.all" hidden>Ver os 7 sistemas</button>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta" aria-labelledby="cta-title">
+      <div class="wrap">
+        <h2 id="cta-title" class="section-title" data-i18n="contact.title">Vamos conversar sobre o seu projeto</h2>
+        <div class="actions">
+          <a class="btn btn-primary" href="/contato/" data-i18n="hero.cta2">Falar comigo</a>
+          <a class="btn" href="/precos/" data-i18n="cta.prices">Ver preços e prazos</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row mono">
+      <p>© <span id="year">2026</span> Bit &amp; Traço</p>
+      <p data-i18n="footer.credit">Roberto Belchior, desenvolvedor web e software</p>
+      <p><a href="https://www.instagram.com/bit_tracos/" target="_blank" rel="noopener noreferrer">Instagram @bit_tracos</a></p>
+    </div>
+  </footer>
+
+  <script src="/assets/js/i18n.js" defer></script>
+  <script src="/assets/js/theme.js" defer></script>
+  <script src="/assets/js/bg.js" defer></script>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

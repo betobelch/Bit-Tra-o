@@ -2,11 +2,30 @@
 
 > Notas operacionais (em português) para quem mantém o site: conteúdo provisório, formulário, publicação, demos e testes. A apresentação do projeto está no [README](../README.md).
 
-Site estático de uma página, em português e inglês, com tema claro/escuro e um fundo animado
+Site estático de cinco páginas (Início, Projetos, Preços, Sobre mim e Contato), em português e inglês, com tema claro/escuro e um fundo animado
 ("design vira código"): à esquerda, curvas suaves com pontos de ancoragem como no Figma; à direita,
 as mesmas curvas encaixadas em uma grade e transformadas em pixels.
 
-Não tem build nem dependências. São só HTML, CSS e JavaScript.
+Não tem dependências. São só HTML, CSS e JavaScript.
+
+## Editar as páginas
+
+Edite sempre os arquivos de `paginas/`, nunca os `index.html`, que são gerados:
+
+| Arquivo | O que tem |
+|---|---|
+| `paginas/_base.html` | cabeçalho, menu, rodapé e `<head>`, iguais em todas as páginas |
+| `paginas/_chamada.html` | "Vamos conversar sobre o seu projeto", no fim das páginas (menos Contato) |
+| `paginas/inicio.html` | abertura, serviços e três projetos |
+| `paginas/projetos.html` | vitrine com todos os projetos (`/projetos/`) |
+| `paginas/precos.html` | planos, condições e perguntas frequentes (`/precos/`) |
+| `paginas/sobre.html` | sobre mim e como trabalho (`/sobre/`) |
+| `paginas/contato.html` | formulário, e-mail e WhatsApp (`/contato/`) |
+
+Depois rode `node tools/montar-paginas.mjs`. O título e a descrição de cada página (Google e WhatsApp) ficam nesse arquivo, em `PAGINAS`,
+e em `meta.*` no `i18n.js` (inglês). O teste avisa se alguém esqueceu de montar.
+
+Links do tempo da página única, como `/#case-12` e `/#contato`, vão para a página nova por `assets/js/rotas.js`.
 
 ## Ver no computador
 
@@ -15,7 +34,7 @@ python3 -m http.server 8230
 # abra http://127.0.0.1:8230
 ```
 
-(Também funciona abrindo o `index.html` direto no navegador.)
+(Abrir o `index.html` direto no navegador não funciona: os endereços começam em `/`.)
 
 ## O que ainda é provisório
 
@@ -23,14 +42,14 @@ Tudo abaixo foi proposto como exemplo e precisa da sua aprovação antes de publ
 
 | O quê | Onde mudar |
 |---|---|
-| Domínio próprio (planejado: **bitetraco.com.br**) | ainda não foi comprado. Por enquanto o site usa o endereço grátis **any.bittracos.workers.dev**, que está em `index.html` (canonical e tags de compartilhamento), `robots.txt` e `sitemap.xml`. Veja "Quando comprar o domínio" |
-| Textos em português e inglês | `index.html` (atributos `data-i18n`) e `assets/js/i18n.js` (objeto `EN`) |
+| Domínio próprio (planejado: **bitetraco.com.br**) | ainda não foi comprado. Por enquanto o site usa o endereço grátis **any.bittracos.workers.dev**, que está em `tools/montar-paginas.mjs` (`URL_SITE`), `robots.txt` e `sitemap.xml`. Veja "Quando comprar o domínio" |
+| Textos em português e inglês | `paginas/` (atributos `data-i18n`) e `assets/js/i18n.js` (objeto `EN`) |
 
-Já definidos: nome **Bit & Traço**, formulário no Formspree (`FORM_ENDPOINT` em `assets/js/main.js`), e-mail **bittracos@gmail.com** (`index.html`, `id="email-addr"`),
-Instagram **@bit_tracos** (contato e rodapé) e a foto `assets/img/roberto.webp` (`#sobre`).
+Já definidos: nome **Bit & Traço**, formulário no Formspree (`FORM_ENDPOINT` em `assets/js/main.js`), e-mail **bittracos@gmail.com** (`paginas/contato.html`, `id="email-addr"`),
+Instagram **@bit_tracos** (contato e rodapé) e a foto `assets/img/roberto.webp` (`paginas/sobre.html`).
 Não há CNPJ nem MEI no rodapé porque ainda não existem.
 
-Preços, prazos e condições aparecem na página: veja "Preços".
+Preços, prazos e condições aparecem em `/precos/`: veja "Preços".
 
 ## Como funciona
 
@@ -42,11 +61,11 @@ Preços, prazos e condições aparecem na página: veja "Preços".
   para quem pediu "reduzir movimento" no sistema.
 - **Projetos:** dois grupos, **Sistemas próprios** e **Sites**, cada um com sua vitrine de abas (setas, Home e End trocam de
   aba dentro do grupo). Sem JavaScript, todos os projetos aparecem
-  um embaixo do outro. Para adicionar um projeto, copie um bloco `<article class="case" id="case-N">` no `index.html`,
+  um embaixo do outro. Para adicionar um projeto, copie um bloco `<article class="case" id="case-N">` em `paginas/projetos.html`,
   dentro do grupo certo (`#projetos-sistemas` ou `#projetos-sites`),
-  e as chaves `caseN.*` no `i18n.js`; a aba é criada sozinha, com o título (`<h4>`) do card como nome.
+  e as chaves `caseN.*` no `i18n.js`; a aba é criada sozinha, com o título (`<h3>`) do card como nome.
   No começo só aparecem as abas dos cards com `data-featured` (três por grupo); o botão "Ver os N sites/sistemas" mostra
-  as outras. Ao adicionar um projeto, atualize o número no botão (`cases.sites.all` e `cases.sistemas.all`, PT e EN).
+  as outras. Ao adicionar um projeto, atualize o número no botão (`cases.sites.all` e `cases.sistemas.all`, PT e EN) e o total em `home.all`, `about.d2` e na descrição de `/projetos/`.
 - **Cores:** variáveis no começo de `assets/css/styles.css`. O laranja é `#FF5A1F`. No tema claro, textos
   em laranja usam `#C23B00` porque o laranja puro não tem contraste suficiente sobre branco (3,1:1).
 - **Fontes:** TeX Gyre Adventor (texto) e Latin Modern Mono (detalhes), em `assets/fonts/`, com a licença
@@ -56,26 +75,26 @@ Preços, prazos e condições aparecem na página: veja "Preços".
 
 ## Botão "Quero um site assim" dos projetos
 
-Todo card tem `<a data-buy href="#contato" data-i18n="link.buy">Quero um site assim</a>` em `.case-links` (nos sistemas, `link.buySys` e "Quero um sistema assim"). Card novo também leva o botão.
-Ele abre o WhatsApp com a mensagem pronta (`buy.msg` no `i18n.js`), o nome do projeto e o link dele, como `/#case-8`, que abre o
+Todo card tem `<a data-buy href="/contato/" data-i18n="link.buy">Quero um site assim</a>` em `.case-links` (nos sistemas, `link.buySys` e "Quero um sistema assim"). Card novo também leva o botão.
+Ele abre o WhatsApp com a mensagem pronta (`buy.msg` no `i18n.js`), o nome do projeto e o link dele, como `/projetos/#case-8`, que abre o
 site já na aba certa. O número fica em `WHATSAPP`, em `assets/js/main.js`, só com dígitos (55 + DDD + número). Sem número, ou sem
 JavaScript, o botão leva ao formulário. O site não recebe pagamento.
 
-O projeto mostrado no topo da página é o link `.hero-shot` do `index.html` (hoje a Olmira, `#case-12`).
+O projeto mostrado na abertura é o link `.hero-shot` de `paginas/inicio.html` (hoje a Olmira, `#case-12`). Os três cards abaixo dos serviços são os `.peek` do mesmo arquivo.
 
-O botão de WhatsApp do topo (`#whats-btn`) e o da seção de contato (`#contact-whats`) usam o mesmo número, com a mensagem `whats.msg` do `i18n.js`.
+O botão de WhatsApp do topo (`#whats-btn`) e o da página de contato (`#contact-whats`) usam o mesmo número, com a mensagem `whats.msg` do `i18n.js`.
 
 ## Preços
 
-Os valores e prazos ficam na seção `#precos` do `index.html` e se repetem em `plan1` a `plan3` e `faq1.a` no `i18n.js` (inglês), na resposta
-"Quanto custa um site?" e na descrição da página (`meta.desc` e `og:description`). Ao mudar um preço, troque em todos e no teste `prices:`.
+Os valores e prazos ficam em `paginas/precos.html` e se repetem em `plan1` a `plan3` e `faq1.a` no `i18n.js` (inglês), na resposta
+"Quanto custa um site?" e nas descrições das páginas (`PAGINAS` em `tools/montar-paginas.mjs`, `meta.desc` e `meta.precos.desc`). Ao mudar um preço, troque em todos e no teste `prices:`.
 O preço e o prazo de uma loja no nível da Olmira (R$ 4.500, 20 a 25 dias úteis) ficam em `case12.price` e `plan2.d`; o das páginas extras, em `plan1.d` e `faq1.a`.
 Os prazos são em dias úteis. As condições (rodadas de alteração, hospedagem, pagamento e suporte) ficam em `inc3` a `inc6` e em `faq7` a `faq11`.
 
 ## Formulário (Formspree)
 
 O endereço do formulário (`https://formspree.io/f/moejlkky`) já está em `FORM_ENDPOINT`, em `assets/js/main.js`, e o domínio
-`formspree.io` está liberado em `connect-src` na política de conteúdo (CSP) do `index.html`. Os testes simulam o envio;
+`formspree.io` está liberado em `connect-src` na política de conteúdo (CSP) de `paginas/_base.html`. Os testes simulam o envio;
 nenhuma mensagem real foi mandada. **Depois de publicar, faça um envio de teste** e confira que a mensagem chegou
 em bittracos@gmail.com (o Formspree pode pedir uma confirmação na primeira vez).
 O plano gratuito tem limite de envios por mês; confira o limite atual no site do Formspree.
@@ -88,9 +107,9 @@ descreve isso para formulários HTML comuns, por isso o site não depende disso.
 
 O site está no Cloudflare Workers, no projeto **any**: https://any.bittracos.workers.dev/
 
-1. Se o endereço mudar, troque `any.bittracos.workers.dev` em `index.html`, `robots.txt` e `sitemap.xml` antes de subir.
-2. Suba só o que o site usa: `index.html`, `404.html`, `_headers`, `robots.txt`, `sitemap.xml`, `favicon.ico`,
-   `apple-touch-icon.png` e as pastas `assets/` e `demos/`. As pastas `tests/` e `tools/` e os arquivos `README*`, `LICENSE` e `docs/` não precisam ir ao ar.
+1. Se o endereço mudar, troque `any.bittracos.workers.dev` em `tools/montar-paginas.mjs`, `robots.txt` e `sitemap.xml` e monte as páginas antes de subir.
+2. Suba só o que o site usa: `index.html`, as pastas `projetos/`, `precos/`, `sobre/` e `contato/`, `404.html`, `_headers`, `robots.txt`, `sitemap.xml`, `favicon.ico`,
+   `apple-touch-icon.png` e as pastas `assets/` e `demos/`. As pastas `paginas/`, `tests/` e `tools/` e os arquivos `README*`, `LICENSE` e `docs/` não precisam ir ao ar.
 3. Depois de publicar, confira: o site abre, o formulário envia, `/qualquer-coisa` mostra a página 404 e o
    cabeçalho `content-security-policy` aparece nas respostas.
 
@@ -121,7 +140,7 @@ valendo, porque o Worker entrega os arquivos pelo `ASSETS`. Testar no PC: `npx w
 um `.dev.vars` com `SENHA_PAINEL=...` e `npx wrangler dev --local`.
 
 Detalhes que valem saber:
-- `_headers` repete a política de conteúdo (CSP) da tag `<meta>` do `index.html` e acrescenta `frame-ancestors`
+- `_headers` repete a política de conteúdo (CSP) da tag `<meta>` de `paginas/_base.html` e acrescenta `frame-ancestors`
   (impede o site de abrir dentro de iframes de terceiros), que só funciona como cabeçalho. Se mudar uma, mude a outra.
 - `_headers` tem, comentadas, as linhas que escondem os endereços `*.pages.dev` do Google. Elas ficam desligadas enquanto o site só tem esse endereço.
 - Se ligar o Web Analytics da Cloudflare, o script dele será bloqueado pela política de conteúdo; seria preciso liberar os domínios dele.
@@ -212,7 +231,7 @@ marca as páginas como `noindex` e tira o script inline do Barro Vivo.
 
 1. Registre o domínio no Registro.br (o .com.br custa cerca de R$ 40/ano, e pessoa física pode registrar com CPF).
 2. No Cloudflare, abra o projeto **any** e adicione o domínio em "Domains & Routes".
-3. Troque `any.bittracos.workers.dev` pelo domínio novo em `index.html`, `robots.txt` e `sitemap.xml`.
+3. Troque `any.bittracos.workers.dev` pelo domínio novo em `tools/montar-paginas.mjs`, `robots.txt` e `sitemap.xml` e monte as páginas.
 4. Redirecione o endereço antigo para o domínio novo, ou desligue o endereço `workers.dev` no painel.
 5. Atualize o link do Instagram e de qualquer lugar onde o endereço antigo foi divulgado.
 
@@ -223,7 +242,7 @@ marca as páginas como `noindex` e tira o script inline do Barro Vivo.
 
 ## Testes
 
-`tests/e2e.py` (Python + Playwright) confere: animação mudando entre quadros, pausa, tema, idiomas,
+`tests/e2e.py` (Python + Playwright) confere: as cinco páginas (título, menu, links internos e links antigos), animação mudando entre quadros, pausa, tema, idiomas,
 formulário (inclusive o envio ao Formspree, simulado, e o campo anti-spam), e-mail e links do Instagram, idioma padrão, página 404, ícones e imagem de compartilhamento, `_headers`, `robots.txt` e `sitemap.xml`, menu no celular (360 e 390 px), rolagem lateral, contraste e erros no console.
 
 ```bash

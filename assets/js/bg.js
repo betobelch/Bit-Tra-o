@@ -218,11 +218,12 @@
     }
   }
 
-  // opacidade do fundo: forte no início da página, mais discreto ao rolar
+  // opacidade do fundo: forte na abertura do site, mais discreto ao rolar e nas páginas internas, onde há texto por cima
+  var hasHero = !!document.querySelector('.hero');
   var scrollQueued = false;
   function applyScroll() {
     scrollQueued = false;
-    var k = clamp01(window.scrollY / (H * 0.85));
+    var k = hasHero ? clamp01(window.scrollY / (H * 0.85)) : 1;
     canvas.style.opacity = String(1 - 0.82 * k);
   }
   function queueScroll() {
@@ -245,7 +246,9 @@
   var saved = null;
   try { saved = localStorage.getItem('bt-anim'); } catch (e) { /* ignora */ }
   var startPaused = saved ? saved === 'paused' : reduceMq.matches;
-  if (startPaused) { introDone = true; t = 2; }
+  // quem já está navegando no site não vê a abertura de novo a cada página
+  var internal = document.referrer.indexOf(location.origin + '/') === 0;
+  if (startPaused || internal) { introDone = true; t = 2; }
 
   readColors();
   resize();

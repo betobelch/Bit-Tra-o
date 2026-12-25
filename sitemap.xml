@@ -3,4 +3,16 @@
   <url>
     <loc>https://any.bittracos.workers.dev/</loc>
   </url>
+  <url>
+    <loc>https://any.bittracos.workers.dev/projetos/</loc>
+  </url>
+  <url>
+    <loc>https://any.bittracos.workers.dev/precos/</loc>
+  </url>
+  <url>
+    <loc>https://any.bittracos.workers.dev/sobre/</loc>
+  </url>
+  <url>
+    <loc>https://any.bittracos.workers.dev/contato/</loc>
+  </url>
 </urlset>

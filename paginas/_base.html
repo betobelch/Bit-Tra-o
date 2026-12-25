@@ -1,0 +1,106 @@
+<!doctype html>
+<!-- Página gerada por tools/montar-paginas.mjs: edite os arquivos de paginas/ -->
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formspree.io; form-action 'self'; base-uri 'none'">
+  <title data-i18n="{{chave}}.title">{{titulo}}</title>
+  <meta name="description" content="{{descricao}}" data-i18n-attr="content:{{chave}}.desc">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="{{url}}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bit &amp; Traço">
+  <meta property="og:title" content="{{titulo}}">
+  <meta property="og:description" content="{{descricao}}">
+  <meta property="og:url" content="{{url}}">
+  <meta property="og:image" content="{{site}}/assets/img/og-olmira.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bit &amp; Traço: o site do seu negócio, do desenho ao ar. Ao lado, a loja virtual Olmira.">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="/assets/js/theme-init.js"></script>
+  <script src="/assets/js/rotas.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="preload" href="/assets/fonts/adventor-bold.woff" as="font" type="font/woff" crossorigin>
+</head>
+<body>
+  <a class="skip" href="#conteudo" data-i18n="skip">Pular para o conteúdo</a>
+  <canvas id="bg" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="/" aria-label="Bit &amp; Traço, início" data-i18n-attr="aria-label:nav.home">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false">
+          <path d="M3 25C10 25 11 14 17 14" fill="none" stroke="currentColor" stroke-width="3"/>
+          <path class="mark-steps" d="M17 14H21V10H25V6H29" fill="none" stroke-width="3"/>
+        </svg>
+        <span class="brand-name">Bit &amp; Traço</span>
+      </a>
+
+      <div class="panel" id="panel">
+        <nav id="nav" class="nav" aria-label="Principal" data-i18n-attr="aria-label:nav.aria">
+          <a href="/" data-i18n="nav.start">Início</a>
+          <a href="/projetos/" data-i18n="nav.cases">Projetos</a>
+          <a href="/precos/" data-i18n="nav.prices">Preços</a>
+          <a href="/sobre/" data-i18n="nav.about">Sobre mim</a>
+          <a href="/contato/" data-i18n="nav.contact">Contato</a>
+        </nav>
+        <div class="panel-tools">
+          <div class="seg" role="group" aria-label="Idioma" data-i18n-attr="aria-label:lang.aria">
+            <button type="button" data-lang="pt" aria-pressed="true" lang="pt">PT</button>
+            <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+          </div>
+          <button type="button" class="icon-btn" id="anim-btn" aria-pressed="false" aria-label="Pausar animação de fundo">
+            <svg class="ico-pause" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+              <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/>
+            </svg>
+            <svg class="ico-play" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+              <path d="M7 4.5v15l12-7.5z" fill="currentColor"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <a class="whats-btn" id="whats-btn" href="/contato/" aria-label="Falar no WhatsApp" data-i18n-attr="aria-label:whats.aria">
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" focusable="false">
+          <path d="M3.5 20.5l1.3-4.4a8.6 8.6 0 1 1 3.2 3.1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M8.6 7.6c.5-.5 1.1-.4 1.4.2l.7 1.5c.2.4.1.7-.2 1l-.5.6c.6 1.3 1.6 2.3 2.9 2.9l.6-.5c.3-.3.6-.4 1-.2l1.5.7c.6.3.7.9.2 1.4-.8 1-1.900 1.300-3.100.900-2.600-.9-4.500-2.800-5.400-5.400-.4-1.200-.1-2.300.9-3.100z" fill="currentColor"/>
+        </svg>
+        <span class="whats-label">WhatsApp</span>
+      </a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Mudar para o tema claro">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/>
+        </svg>
+      </button>
+      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="panel" data-i18n="menu.label">Menu</button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+{{conteudo}}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row mono">
+      <p>© <span id="year">2026</span> Bit &amp; Traço</p>
+      <p data-i18n="footer.credit">Roberto Belchior, desenvolvedor web e software</p>
+      <p><a href="https://www.instagram.com/bit_tracos/" target="_blank" rel="noopener noreferrer">Instagram @bit_tracos</a></p>
+    </div>
+  </footer>
+
+  <script src="/assets/js/i18n.js" defer></script>
+  <script src="/assets/js/theme.js" defer></script>
+  <script src="/assets/js/bg.js" defer></script>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

@@ -28,7 +28,7 @@ to work in two languages.
 
 ## The solution
 
-A single-page site with no build step and no dependencies that works as both a business card and a showcase:
+A five-page site (Home, Projects, Prices, About me and Contact) with no dependencies that works as both a business card and a showcase:
 
 - **Bilingual (PT/EN):** Portuguese lives in the HTML and English comes from a JavaScript dictionary. The choice is saved in the browser.
 - **Light/dark theme** that follows the system setting and does not flash on load.
@@ -53,13 +53,13 @@ A single-page site with no build step and no dependencies that works as both a b
 ## Results
 
 - **Live** at [any.bittracos.workers.dev](https://any.bittracos.workers.dev), with 17 projects, 8 working demos and 5 sites published at their own address.
-- **Zero runtime dependencies:** the site is served as static files; there is no `npm install` and no build step.
+- **Zero runtime dependencies:** the site is served as static files; there is no `npm install`. A short Node script adds the shared header and footer to each page.
 - **Automated end-to-end test** covering the animation, pause, theme, languages, contact form (simulated submission and honeypot), 404 page, `_headers`, `robots.txt`, `sitemap.xml`, mobile menu (360 and 390 px), horizontal scroll, contrast and console errors.
 - **Accessibility built in from the start:** keyboard navigation for the tabs (arrows, Home, End), full content without JavaScript, respect for reduced motion, and a darker orange (`#C23B00`) in the light theme to reach sufficient contrast.
 
 ## Running locally
 
-Nothing to install. Open `index.html` in a browser or serve the folder:
+Nothing to install. Serve the folder:
 
 ```bash
 python3 -m http.server 8230
@@ -77,13 +77,15 @@ python3 tests/e2e.py
 ## Project structure
 
 ```
-index.html            single page (Portuguese in the HTML)
+paginas/              page sources: shared header and footer (_base.html) and each page's content
+index.html, projetos/, precos/, sobre/, contato/  generated pages (do not edit by hand)
 404.html              error page
 _headers              CSP and security headers (Cloudflare)
 assets/css/           styles and color variables
 assets/js/            theme, languages, animation, tabs, carousel and form
 assets/img/cases/     screenshots of each project (1200×750, WebP)
 demos/                live versions of the projects (generated, do not edit by hand)
+tools/montar-paginas.mjs  builds the pages from paginas/
 tools/montar-demos.mjs  copies the projects into demos/ and adds the banner and noindex
 tests/e2e.py          end-to-end tests (Playwright)
 docs/MANUTENCAO.md    maintenance guide (Portuguese): deploy, form, demos and domain

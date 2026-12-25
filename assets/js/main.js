@@ -1,10 +1,10 @@
-// Menu, destaque da seção atual, copiar e-mail e formulário de contato.
+// Menu, vitrine de projetos, links do WhatsApp, copiar e-mail e formulário de contato. Cada página usa só a sua parte.
 (function () {
   'use strict';
 
   // Endereço do formulário no Formspree, no formato 'https://formspree.io/f/xxxxxxxx'.
   // Se ficar vazio, o formulário valida os campos e avisa que o envio não está ativo.
-  // O domínio formspree.io já está liberado em "connect-src" na tag de CSP do index.html.
+  // O domínio formspree.io já está liberado em "connect-src" na tag de CSP de paginas/_base.html.
   var FORM_ENDPOINT = 'https://formspree.io/f/moejlkky';
 
   // WhatsApp que recebe as mensagens do botão do topo e dos "Quero um site assim", só números: 55 + DDD + número.
@@ -54,26 +54,6 @@
     window.addEventListener('resize', function () { if (window.innerWidth >= 960) setMenu(false); });
   }
 
-  // destaca no menu a seção que está na tela
-  var links = {};
-  Array.prototype.forEach.call(document.querySelectorAll('.nav a[href^="#"]'), function (a) {
-    links[a.getAttribute('href').slice(1)] = a;
-  });
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        Object.keys(links).forEach(function (id) { links[id].removeAttribute('aria-current'); });
-        var a = links[en.target.id];
-        if (a) a.setAttribute('aria-current', 'true');
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    Object.keys(links).forEach(function (id) {
-      var sec = $(id);
-      if (sec) io.observe(sec);
-    });
-  }
-
   // vitrine de projetos: um conjunto de abas por grupo, Sistemas próprios e Sites
   // (sem JavaScript, os projetos aparecem um embaixo do outro)
   Array.prototype.forEach.call(document.querySelectorAll('.showcase'), function (showcase) {
@@ -81,7 +61,7 @@
     var cases = Array.prototype.slice.call(showcase.querySelectorAll('.case'));
     if (!tabList || !cases.length) return;
     var tabs = cases.map(function (panel) {
-      var name = panel.querySelector('h4').textContent;
+      var name = panel.querySelector('h3').textContent;
       var tab = document.createElement('button');
       tab.type = 'button';
       tab.className = 'tab';
@@ -145,10 +125,10 @@
 
     // o nome da aba vem do título do card e acompanha a troca de idioma
     document.addEventListener('bt:langchange', function () {
-      tabs.forEach(function (tab, i) { tab.textContent = cases[i].querySelector('h4').textContent; });
+      tabs.forEach(function (tab, i) { tab.textContent = cases[i].querySelector('h3').textContent; });
     });
 
-    // link direto para um projeto, como /#case-8: abre a aba dele
+    // link direto para um projeto, como /projetos/#case-8: abre a aba dele
     var openFromHash = function () {
       var i = cases.findIndex(function (c) { return '#' + c.id === location.hash; });
       if (i < 0) return;
@@ -165,6 +145,14 @@
     tabList.hidden = false;
     selectTab(0, false);
     openFromHash();
+    // ao abrir a página pelo link de um projeto, o navegador rola até o card e o contorna;
+    // depois disso, volta às abas do grupo e tira o contorno
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        openFromHash();
+        if (cases.indexOf(document.activeElement) >= 0) document.activeElement.blur();
+      }, 0);
+    });
   });
 
   // WhatsApp com mensagem pronta: o botão do topo e os "Quero um site assim", que levam também o link do projeto
@@ -179,11 +167,11 @@
       if ($('whats-btn')) linkWhats($('whats-btn'), BT.t('whats.msg'));
       if ($('contact-whats')) { linkWhats($('contact-whats'), BT.t('whats.msg')); $('contact-whats').hidden = false; }
       Array.prototype.forEach.call(document.querySelectorAll('[data-plan]'), function (a) {
-        linkWhats(a, BT.t('plan.msg').replace('{plano}', a.closest('.plan').querySelector('h3').textContent));
+        linkWhats(a, BT.t('plan.msg').replace('{plano}', a.closest('.plan').querySelector('h2').textContent));
       });
       Array.prototype.forEach.call(document.querySelectorAll('[data-buy]'), function (a) {
         var card = a.closest('.case');
-        linkWhats(a, BT.t('buy.msg').replace('{projeto}', card.querySelector('h4').textContent) + '\n' + siteUrl + '#' + card.id);
+        linkWhats(a, BT.t('buy.msg').replace('{projeto}', card.querySelector('h3').textContent) + '\n' + siteUrl + '#' + card.id);
       });
     };
     document.addEventListener('bt:langchange', setWhatsLinks);

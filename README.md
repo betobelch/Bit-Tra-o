@@ -28,7 +28,7 @@ então ele precisa funcionar em dois idiomas.
 
 ## A solução
 
-Um site de uma página, sem build e sem dependências, que funciona como cartão de visita e vitrine:
+Um site de cinco páginas (Início, Projetos, Preços, Sobre mim e Contato), sem dependências, que funciona como cartão de visita e vitrine:
 
 - **Bilíngue (PT/EN):** o português está no HTML e o inglês vem de um dicionário em JavaScript. A escolha fica salva no navegador.
 - **Tema claro/escuro** que segue o sistema e não "pisca" ao carregar.
@@ -53,13 +53,13 @@ Um site de uma página, sem build e sem dependências, que funciona como cartão
 ## Resultado
 
 - **No ar** em [any.bittracos.workers.dev](https://any.bittracos.workers.dev), com 17 projetos, 8 demos navegáveis e 5 sites publicados em endereço próprio.
-- **Zero dependências de execução:** o site é servido como arquivos estáticos; não há `npm install` nem etapa de build.
+- **Zero dependências de execução:** o site é servido como arquivos estáticos; não há `npm install`. Um script curto em Node junta o cabeçalho e o rodapé às páginas.
 - **Teste de ponta a ponta automatizado** que confere animação, pausa, tema, idiomas, formulário (envio simulado e campo anti-spam), página 404, `_headers`, `robots.txt`, `sitemap.xml`, menu no celular (360 e 390 px), rolagem lateral, contraste e erros no console.
 - **Acessibilidade pensada desde o início:** navegação das abas por teclado (setas, Home, End), conteúdo completo sem JavaScript, respeito a "reduzir movimento" e laranja escurecido (`#C23B00`) no tema claro para atingir contraste suficiente.
 
 ## Como rodar
 
-Não há instalação. Abra o `index.html` no navegador ou sirva a pasta:
+Não há instalação. Sirva a pasta:
 
 ```bash
 python3 -m http.server 8230
@@ -77,13 +77,15 @@ python3 tests/e2e.py
 ## Estrutura
 
 ```
-index.html            página única (português no HTML)
+paginas/              fonte das páginas: cabeçalho e rodapé (_base.html) e o conteúdo de cada uma
+index.html, projetos/, precos/, sobre/, contato/  páginas geradas (não editar à mão)
 404.html              página de erro
 _headers              CSP e cabeçalhos de segurança (Cloudflare)
 assets/css/           estilos e variáveis de cor
 assets/js/            tema, idiomas, animação, abas, carrossel e formulário
 assets/img/cases/     capturas de cada projeto (1200×750, WebP)
 demos/                versões navegáveis dos projetos (geradas, não editar à mão)
+tools/montar-paginas.mjs  gera as páginas a partir de paginas/
 tools/montar-demos.mjs  copia os projetos para demos/ e aplica faixa e noindex
 tests/e2e.py          testes de ponta a ponta (Playwright)
 docs/MANUTENCAO.md    manual de manutenção: publicação, formulário, demos e domínio

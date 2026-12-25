@@ -4,6 +4,8 @@ import os, pathlib
 OUT=str(pathlib.Path(__file__).parent/'out')+'/'
 os.makedirs(OUT, exist_ok=True)
 URL=os.environ.get('SITE_URL','http://127.0.0.1:8230/index.html')
+BASE=URL.rsplit('/',1)[0]+'/'
+PROJ,PREC,SOBRE,CONT=[BASE+p+'/' for p in ('projetos','precos','sobre','contato')]
 fails=[]
 def check(name, cond, extra=''):
     print(('PASS ' if cond else 'FAIL ')+name+(' '+str(extra) if extra!='' else ''))
@@ -40,7 +42,7 @@ async def main():
         logs=[]
         pg.on('console', lambda m: logs.append((m.type,m.text)))
         pg.on('pageerror', lambda e: logs.append(('pageerror',str(e))))
-        pg.on('requestfailed', lambda r: logs.append(('requestfailed',r.url)))
+        pg.on('requestfailed', lambda r: logs.append(('requestfailed',r.url,r.failure)) if 'ERR_ABORTED' not in (r.failure or '') else None)   # trocar de página cancela imagens a caminho
         pg.on('response', lambda r: logs.append(('http',r.status,r.url)) if r.status>=400 else None)
         await pg.goto(URL)
         await pg.evaluate("document.documentElement.style.scrollBehavior='auto'")
@@ -71,7 +73,8 @@ async def main():
         # contrast numerically (light)
         async def pair(sel, prop='color'):
             return parse(await pg.evaluate(f"getComputedStyle(document.querySelector('{sel}')).{prop}"))
-        for name,sel in [('lead','.lead'),('muted tag','.tags li'),('nav link','.nav a'),('section lead','.section-lead'),('service p','.service p'),('tag-own','.tag-own'),('email label','.email-label'),('footer','.footer-row p')]:
+        for name,sel,onde in [('lead','.lead',URL),('nav link','.nav a:not([aria-current])',URL),('section lead','.section-lead',URL),('service p','.service p',URL),('peek p','.peek p',URL),('footer','.footer-row p',URL),('muted tag','.tags li:not(.tag-own)',PROJ),('tag-own','.tag-own',PROJ),('email label','.email-label',CONT)]:
+            if pg.url!=onde: await pg.goto(onde)
             col=await pair(sel); ratio=cr(col,[255,255,255]); check(f'light contrast {name} >=4.5', ratio>=4.5, f'{ratio:.2f}')
         # btn primary
         col=await pair('.btn-primary'); bgb=await pair('.btn-primary','backgroundColor'); check('light primary btn contrast', cr(col,bgb)>=4.5, f'{cr(col,bgb):.2f}')
@@ -79,18 +82,23 @@ async def main():
         check('light input border >=3', cr(edge,[255,255,255])>=3, f'{cr(edge,[255,255,255]):.2f}')
         # dark again
         await pg.click('#theme-btn'); await pg.wait_for_timeout(300)
-        for name,sel in [('lead','.lead'),('muted tag','.tags li'),('nav link','.nav a'),('tag-own','.tag-own'),('footer','.footer-row p')]:
+        for name,sel,onde in [('lead','.lead',URL),('nav link','.nav a:not([aria-current])',URL),('footer','.footer-row p',URL),('muted tag','.tags li:not(.tag-own)',PROJ),('tag-own','.tag-own',PROJ),('email label','.email-label',CONT)]:
+            if pg.url!=onde: await pg.goto(onde)
             col=await pair(sel); ratio=cr(col,[0,0,0]); check(f'dark contrast {name} >=4.5', ratio>=4.5, f'{ratio:.2f}')
         col=await pair('.btn-primary'); bgb=await pair('.btn-primary','backgroundColor'); check('dark primary btn contrast', cr(col,bgb)>=4.5, f'{cr(col,bgb):.2f}')
         edge=parse(await pg.evaluate("getComputedStyle(document.querySelector('#f-name')).borderTopColor"))
         check('dark input border >=3', cr(edge,[0,0,0])>=3, f'{cr(edge,[0,0,0]):.2f}')
         # ---------- language ----------
+        await pg.goto(URL)
         await pg.click('[data-lang="en"]'); await pg.wait_for_timeout(300)
         check('html lang en', await pg.evaluate("document.documentElement.lang")=='en')
         check('h1 in English', 'Your business website' in await pg.inner_text('h1'))
         check('title in English', 'web and software development' in await pg.title())
+        await pg.goto(PROJ); await pg.wait_for_timeout(200)
         check('img alt translated', 'Top of the website for Sol da Vila' in await pg.get_attribute('#case-1 img','alt'))
+        await pg.goto(CONT); await pg.wait_for_timeout(200)
         check('placeholder translated', 'What do you want' in await pg.get_attribute('#f-msg','placeholder'))
+        await pg.goto(URL); await pg.wait_for_timeout(200)
         check('meta desc translated', 'web and software developer' in await pg.get_attribute('meta[name=description]','content'))
         check('theme label EN', 'Switch to' in await pg.get_attribute('#theme-btn','aria-label'))
         missing=await pg.evaluate("""()=>{const out=[];document.querySelectorAll('[data-i18n]').forEach(e=>{const k=e.getAttribute('data-i18n'); if(e.textContent===k) out.push(k)});return out}""")
@@ -101,6 +109,7 @@ async def main():
         await pg.click('[data-lang="pt"]'); await pg.wait_for_timeout(200)
         check('back to PT', 'O site do seu negócio' in await pg.inner_text('h1'))
         # ---------- vitrine de projetos (abas) ----------
+        await pg.goto(PROJ); await pg.wait_for_timeout(300)
         await pg.evaluate("document.querySelector('.showcase').scrollIntoView({block:'center'})"); await pg.wait_for_timeout(300)
         check('tabs: 17 tabs built, tablist visible', await pg.evaluate("document.querySelectorAll('[role=tab]').length")==17 and await pg.evaluate("[...document.querySelectorAll('.tabs')].map(t=>!t.hidden).join()")=='true,true')
         groups=await pg.evaluate("[...document.querySelectorAll('.case-group')].map(g=>g.querySelector('.group-title').textContent+':'+[...g.querySelectorAll('.case')].map(c=>c.id.slice(5)).join()).join('|')")
@@ -142,7 +151,7 @@ async def main():
         tabsEn=await pg.evaluate("[...document.querySelectorAll('[role=tab]')].map(t=>t.textContent).join('|')")
         check('tabs: names follow language', '|Lia 2.0|Site auditor|Course platform|' in tabsEn, tabsEn)
         links=await pg.evaluate("[...document.querySelectorAll('.case-links a:not([data-buy])')].map(a=>a.getAttribute('href')).join(' ')")
-        check('cases: demo and GitHub links', links=='https://olmira.bittracos.workers.dev/ https://github.com/betobelch/olmira https://prumo-e-cota.bittracos.workers.dev/ https://github.com/betobelch/prumo-e-cota https://nuvale.bittracos.workers.dev/ https://github.com/betobelch/nuvale demos/sol-da-vila/ demos/roda-livre/ demos/barro-vivo/ https://github.com/betobelch/barro-vivo demos/agendamento/ https://github.com/betobelch/agendamento-demo https://pousada-vento-leste.bittracos.workers.dev/ https://github.com/betobelch/pousada-vento-leste https://varanda-consultoria.bittracos.workers.dev/ https://github.com/betobelch/varanda-consultoria https://github.com/betobelch/lia-atendimento demos/plataforma-de-cursos/ demos/coleta/referencia/ https://github.com/betobelch/coleta demos/aprova/ https://github.com/betobelch/aprova demos/leitor-notas/ demos/captacao-leads/', links)
+        check('cases: demo and GitHub links', links=='https://olmira.bittracos.workers.dev/ https://github.com/betobelch/olmira https://prumo-e-cota.bittracos.workers.dev/ https://github.com/betobelch/prumo-e-cota https://nuvale.bittracos.workers.dev/ https://github.com/betobelch/nuvale /demos/sol-da-vila/ /demos/roda-livre/ /demos/barro-vivo/ https://github.com/betobelch/barro-vivo /demos/agendamento/ https://github.com/betobelch/agendamento-demo https://pousada-vento-leste.bittracos.workers.dev/ https://github.com/betobelch/pousada-vento-leste https://varanda-consultoria.bittracos.workers.dev/ https://github.com/betobelch/varanda-consultoria https://github.com/betobelch/lia-atendimento /demos/plataforma-de-cursos/ /demos/coleta/referencia/ https://github.com/betobelch/coleta /demos/aprova/ https://github.com/betobelch/aprova /demos/leitor-notas/ /demos/captacao-leads/', links)
         check('carousel: all 17 cases have one', await pg.evaluate("document.querySelectorAll('.carousel').length")==17 and await pg.evaluate("[...document.querySelectorAll('.case')].every(c=>c.querySelector('.carousel'))"))
         await pg.click('#tab-1'); await pg.click('#case-1 .carousel-next'); await pg.wait_for_timeout(700)
         check('carousel: next arrow shows image 2', await pg.inner_text('#case-1 .carousel-count')=='2 / 5' and await pg.inner_text('#case-1 .carousel-cap')=='Menu with ordering over WhatsApp')
@@ -152,9 +161,11 @@ async def main():
         check('cases: no raw keys in EN', raw==0)
         await pg.click('[data-lang="pt"]')
         # ---------- perguntas frequentes e privacidade ----------
+        await pg.goto(PREC); await pg.wait_for_timeout(300)
         check('faq: eleven questions, answers closed', await pg.evaluate("document.querySelectorAll('.faq-item').length")==11 and not await pg.is_visible('.faq-item p'))
         await pg.focus('.faq-item summary'); await pg.keyboard.press('Enter')
         check('faq: keyboard opens the answer', await pg.is_visible('.faq-item p'))
+        await pg.goto(CONT); await pg.wait_for_timeout(300)
         check('privacy: notice visible by the form', 'só para responder' in await pg.inner_text('.privacy'))
         await pg.click('.privacy summary')
         check('privacy: details open and name the form service', 'Formspree' in await pg.inner_text('.privacy'))
@@ -214,7 +225,7 @@ async def main():
             sent.append((route.request.method, route.request.headers, route.request.post_data))
             await route.fulfill(status=200, content_type='application/json', headers={'access-control-allow-origin':'*'}, body='{"ok":true}')
         await pf.route('https://formspree.io/**', fake_fs)
-        await pf.goto(URL); await pf.wait_for_timeout(500)
+        await pf.goto(CONT); await pf.wait_for_timeout(500)
         await pf.fill('#f-name','Ana'); await pf.fill('#f-email','ana@exemplo.com'); await pf.fill('#f-msg','Quero um site.')
         await pf.click('#submit-btn'); await pf.wait_for_timeout(600)
         check('formspree: one POST with JSON body and Accept json', len(sent)==1 and sent[0][0]=='POST' and 'application/json' in sent[0][1].get('accept','') and 'application/json' in sent[0][1].get('content-type',''), sent)
@@ -247,7 +258,7 @@ async def main():
         async def count_fs(route):
             calls.append(route.request.url); await route.abort()
         await pn.route('**/assets/js/main.js', fake_main2); await pn.route('https://formspree.io/**', count_fs)
-        await pn.goto(URL); await pn.wait_for_timeout(400)
+        await pn.goto(CONT); await pn.wait_for_timeout(400)
         await pn.fill('#f-name','Ana'); await pn.fill('#f-email','ana@exemplo.com'); await pn.fill('#f-msg','Quero um site.')
         await pn.click('#submit-btn'); await pn.wait_for_timeout(300)
         check('form: honest message and no request when endpoint is empty', 'ainda não está ativo' in await pn.inner_text('#form-status') and not calls, calls)
@@ -273,7 +284,7 @@ async def main():
           canon:at('link[rel=canonical]','href'),
           ogimg:at('meta[property="og:image"]','content'), ogurl:at('meta[property="og:url"]','content'),
           themes:[...document.querySelectorAll('meta[name=theme-color]')].map(m=>m.media)}}""")
-        check('head: icons, apple-touch, twitter card', meta['ico']=='favicon.ico' and meta['svg']=='assets/img/favicon.svg' and meta['apple']=='apple-touch-icon.png' and meta['tw']=='summary_large_image', meta)
+        check('head: icons, apple-touch, twitter card', meta['ico']=='/favicon.ico' and meta['svg']=='/assets/img/favicon.svg' and meta['apple']=='/apple-touch-icon.png' and meta['tw']=='summary_large_image', meta)
         check('head: all OG tags present', all(v for _,v in meta['og']), meta['og'])
         check('head: canonical/og:url/og:image share one domain token', meta['canon']=='https://any.bittracos.workers.dev/' and meta['ogurl']=='https://any.bittracos.workers.dev/' and meta['ogimg']=='https://any.bittracos.workers.dev/assets/img/og-olmira.png', meta)
         check('head: theme-color for light and dark', len(meta['themes'])==2, meta['themes'])
@@ -308,6 +319,45 @@ async def main():
         rb=(ROOT/'robots.txt').read_text(encoding='utf-8'); sm=(ROOT/'sitemap.xml').read_text(encoding='utf-8')
         check('robots.txt and sitemap.xml point to the same host token', 'Sitemap: https://any.bittracos.workers.dev/sitemap.xml' in rb and '<loc>https://any.bittracos.workers.dev/</loc>' in sm)
 
+        # ---------- páginas ----------
+        import subprocess
+        r=subprocess.run(['node',str(ROOT/'tools/montar-paginas.mjs'),'--conferir'],capture_output=True,text=True,encoding='utf-8')
+        check('pages: published files match paginas/', r.returncode==0, r.stderr.strip())
+        cp=await b.new_context(viewport={'width':1280,'height':800}, locale='pt-BR', reduced_motion='reduce')
+        pp=await cp.new_page(); plog=[]; vistos={}; titulos=set(); destinos=set()
+        pp.on('console', lambda m: plog.append((pp.url,m.text)) if m.type in ('error','warning') else None)
+        pp.on('pageerror', lambda e: plog.append((pp.url,str(e))))
+        for nome in ('','projetos/','precos/','sobre/','contato/'):
+            alvo=BASE+nome; rs=await pp.goto(alvo); await pp.wait_for_timeout(200)
+            d=await pp.evaluate("""()=>{const hs=[...document.querySelectorAll('h1,h2,h3,h4')].map(h=>+h.tagName[1]);return {t:document.title,d:document.querySelector('meta[name=description]').content,
+              h1:hs.filter(n=>n===1).length,salto:hs.some((n,i)=>i&&n>hs[i-1]+1),canon:document.querySelector('link[rel=canonical]').href,og:document.querySelector('meta[property="og:url"]').content,
+              cur:[...document.querySelectorAll('.nav a[aria-current=page]')].map(a=>a.getAttribute('href')).join(),ids:[...document.querySelectorAll('[id]')].map(e=>e.id),
+              links:[...document.querySelectorAll('a[href]')].map(a=>a.href)}}""")
+            site='https://any.bittracos.workers.dev/'+nome
+            check(f'page /{nome}: loads, one h1, no heading skipped, own title, canonical, menu mark', rs.ok and d['h1']==1 and not d['salto'] and d['t'] not in titulos and d['canon']==d['og']==site and d['cur']=='/'+nome and f'<loc>{site}</loc>' in sm, {k:d[k] for k in ('t','h1','salto','canon','cur')})
+            titulos.add(d['t']); vistos[nome]=set(d['ids']); destinos|={(alvo,l) for l in d['links'] if l.startswith(BASE) and '/demos/' not in l}
+            for w in (1440,768,390,320):
+                await pp.set_viewport_size({'width':w,'height':800})
+                sobra=await pp.evaluate("document.documentElement.scrollWidth-innerWidth"); check(f'page /{nome}: no horizontal scroll at {w}px', sobra<=0, sobra)
+            await pp.click('#menu-btn'); await pp.click('[data-lang="en"]'); await pp.wait_for_timeout(100)
+            crus=await pp.evaluate("[...document.querySelectorAll('[data-i18n]')].filter(e=>e.textContent===e.getAttribute('data-i18n')).map(e=>e.textContent)")
+            check(f'page /{nome}: English title and no missing translation', not crus and await pp.title()!=d['t'] and not (await pp.title()).startswith('meta.'), crus)
+            await pp.click('[data-lang="pt"]'); await pp.set_viewport_size({'width':1280,'height':800})
+        ruins=[]
+        for de,l in destinos:
+            cam,_,anc=l[len(BASE):].partition('#')
+            if cam not in vistos or (anc and anc not in vistos[cam]): ruins.append((de,l))
+        check('pages: every internal link and anchor exists', len(destinos)>20 and not ruins, ruins)
+        velhos={'cases':'projetos/','case-12':'projetos/#case-12','case-9':'projetos/#case-9','precos':'precos/','duvidas':'precos/#duvidas','sobre':'sobre/','processo':'sobre/#processo','contato':'contato/','privacidade':'contato/#privacidade'}
+        erros=[]
+        for anc,novo in velhos.items():
+            await pp.goto('about:blank'); await pp.goto(BASE+'#'+anc)
+            try: await pp.wait_for_url(BASE+novo,timeout=3000)
+            except Exception: erros.append((anc,pp.url))
+        check('pages: old one-page links lead to the new pages', not erros, erros)
+        check('pages: console clean', not plog, plog)
+        await cp.close()
+
         # ---------- botão Comprar (número de teste, nunca abre o WhatsApp de verdade) ----------
         from urllib.parse import urlsplit, parse_qs
         js=(pathlib.Path(__file__).parent.parent/'assets/js/main.js').read_text(encoding='utf-8')
@@ -320,35 +370,38 @@ async def main():
             await c.route('https://wa.me/**', lambda r: r.fulfill(content_type='text/html', body='ok'))
             return c
         cb=await ctx_buy('5500000000000')
-        pb=await cb.new_page(); await pb.goto(URL)
+        pb=await cb.new_page(); await pb.goto(PROJ)
         ids=await pb.evaluate("[...document.querySelectorAll('.case')].map(c=>c.id)")
         async def msgs(inicio):
             for cid in ids:
-                nome=await pb.text_content(f'#{cid} h4'); u=urlsplit(await pb.get_attribute(f'#{cid} [data-buy]','href'))
-                if u.netloc+u.path!='wa.me/5500000000000' or parse_qs(u.query)['text']!=[f'{inicio}{nome}\nhttps://any.bittracos.workers.dev/#{cid}']: return False
+                nome=await pb.text_content(f'#{cid} h3'); u=urlsplit(await pb.get_attribute(f'#{cid} [data-buy]','href'))
+                if u.netloc+u.path!='wa.me/5500000000000' or parse_qs(u.query)['text']!=[f'{inicio}{nome}\nhttps://any.bittracos.workers.dev/projetos/#{cid}']: return False
             return True
         check('buy: one button in every project card', await pb.evaluate("[...document.querySelectorAll('.case')].every(c=>c.querySelectorAll('[data-buy]').length===1)"))
-        planos=await pb.evaluate("[...document.querySelectorAll('.plan')].map(p=>[p.querySelector('h3').textContent,p.querySelector('strong').textContent,p.querySelector('.plan-time').textContent,new URL(p.querySelector('[data-plan]').href).searchParams.get('text')])")
-        check('prices: three plans with price, time and WhatsApp message', [p[:3] for p in planos]==[['Site simples','R$ 450','Pronto em 3 a 5 dias úteis'],['Loja virtual','R$ 1.250','Pronta em 7 a 14 dias úteis'],['Sistema','R$ 2.100','Pronto em 15 a 20 dias úteis']] and all(p[3].endswith('quero um orçamento: '+p[0]) for p in planos), planos)
-        check('prices: Olmira level price and time in its card and in the store plan', await pb.evaluate("['#case-12 .case-price','.plan:nth-child(2)'].every(s=>document.querySelector(s).textContent.replace(/\s/g,' ').match(/R\$ 4\.500 .*20 a 25 dias úteis/))"))
-        ex=await pb.evaluate("[...document.querySelectorAll('.plan')].map(p=>{const h=p.querySelector('.plan-ex a').getAttribute('href');return [h,p.querySelector('strong').textContent,p.querySelector('.plan-time').textContent.match(/\\d+ a \\d+ dias úteis/)[0],document.querySelector(h+' .case-price').textContent.replace(/\\s/g,' ')]})")
-        check('prices: every plan links an example whose card has the same price and time', [e[0] for e in ex]==['#case-1','#case-5','#case-9'] and all(e[1].replace('\xa0',' ') in e[3] and e[2] in e[3] for e in ex), ex)
-        vis=[]
-        for e in ex:
-            await pb.click(f'.plan-ex a[href="{e[0]}"]'); await pb.wait_for_timeout(200); vis.append(await pb.is_visible(e[0]))
-        check('prices: example links open their project', all(vis), vis)
         check('buy: label says site or system by group', await pb.evaluate("[...document.querySelectorAll('[data-buy]')].every(a=>a.textContent===(a.closest('#projetos-sites')?'Quero um site assim':'Quero um sistema assim'))"))
         check('buy: WhatsApp message has the project name and link', await msgs('Olá! Quero um projeto como este: '))
+        precos_cards=await pb.evaluate("Object.fromEntries([...document.querySelectorAll('.case')].map(c=>['/projetos/#'+c.id,[c.querySelector('h3').textContent,(c.querySelector('.case-price')||{textContent:''}).textContent.replace(/\\s/g,' ')]]))")
+        await pb.goto(PREC)
+        planos=await pb.evaluate("[...document.querySelectorAll('.plan')].map(p=>[p.querySelector('h2').textContent,p.querySelector('strong').textContent,p.querySelector('.plan-time').textContent,new URL(p.querySelector('[data-plan]').href).searchParams.get('text')])")
+        check('prices: three plans with price, time and WhatsApp message', [p[:3] for p in planos]==[['Site simples','R$ 450','Pronto em 3 a 5 dias úteis'],['Loja virtual','R$ 1.250','Pronta em 7 a 14 dias úteis'],['Sistema','R$ 2.100','Pronto em 15 a 20 dias úteis']] and all(p[3].endswith('quero um orçamento: '+p[0]) for p in planos), planos)
+        loja=(await pb.text_content('.plan:nth-child(2)')).replace('\xa0',' ')
+        check('prices: Olmira level price and time in its card and in the store plan', all(re.search(r'R\$ 4\.500 .*20 a 25 dias úteis',x) for x in (precos_cards['/projetos/#case-12'][1],loja)))
+        ex=await pb.evaluate("[...document.querySelectorAll('.plan')].map(p=>[p.querySelector('.plan-ex a').getAttribute('href'),p.querySelector('strong').textContent.replace(/\\s/g,' '),p.querySelector('.plan-time').textContent.match(/\\d+ a \\d+ dias úteis/)[0]])")
+        check('prices: every plan links an example whose card has the same price and time', [e[0] for e in ex]==['/projetos/#case-1','/projetos/#case-5','/projetos/#case-9'] and all(e[1] in precos_cards[e[0]][1] and e[2] in precos_cards[e[0]][1] for e in ex), ex)
+        vis=[]
+        for e in ex:
+            await pb.goto(PREC); await pb.click(f'.plan-ex a[href="{e[0]}"]'); await pb.wait_for_url('**'+e[0]); await pb.wait_for_timeout(200); vis.append(await pb.is_visible(e[0].split('/')[-1]))
+        check('prices: example links open their project', all(vis), vis)
+        await pb.goto(CONT)
         async def topo(): return parse_qs(urlsplit(await pb.get_attribute('#whats-btn','href')).query)['text'][0]
         check('whats: header message in PT', (await topo()).startswith('Olá! Vim pelo site Bit & Traço'))
         check('contact: WhatsApp button has the same link as the header', await pb.is_visible('#contact-whats') and await pb.get_attribute('#contact-whats','href')==await pb.get_attribute('#whats-btn','href'))
-        sv=await pb.evaluate("[...document.querySelectorAll('.service-ex a')].map(a=>[a.getAttribute('href'),a.textContent,(document.querySelector(a.getAttribute('href')+' h4')||{}).textContent])")
-        check('services: every example link names its project', len(sv)==12 and all(x[1]==x[2] for x in sv), sv)
-        await pb.click('.service-ex a[href="#case-14"]'); await pb.wait_for_timeout(200)
-        first=await pb.is_visible('#case-14'); await pb.click('#tab-12')
-        await pb.click('.service-ex a[href="#case-14"]'); await pb.wait_for_timeout(200)
-        check('services: example link opens its tab, also when clicked twice', first and await pb.is_visible('#case-14'))
-        await pb.click('.hero-shot'); await pb.wait_for_timeout(200)
+        await pb.goto(URL)
+        sv=await pb.evaluate("[...document.querySelectorAll('.service-ex a,.peek')].map(a=>[a.getAttribute('href'),(a.querySelector('h3')||a).textContent])")
+        check('home: every project link names its project', len(sv)==15 and all(precos_cards[h][0]==n for h,n in sv), sv)
+        await pb.click('.service-ex a[href="/projetos/#case-14"]'); await pb.wait_for_url('**/projetos/#case-14'); await pb.wait_for_timeout(200)
+        check('home: example link opens the project tab', await pb.is_visible('#case-14') and not await pb.is_visible('#case-12'))
+        await pb.goto(URL); await pb.click('.hero-shot'); await pb.wait_for_url('**/projetos/#case-12'); await pb.wait_for_timeout(200)
         check('hero: project image opens the Olmira tab', await pb.is_visible('#case-12') and await pb.evaluate("(()=>{const r=document.getElementById('case-12').getBoundingClientRect();return r.top>=0&&r.top<innerHeight/2})()"))
         async with cb.expect_page() as nova: await pb.click('#whats-btn')
         check('whats: header button opens WhatsApp in a new tab', (await nova.value).url.startswith('https://wa.me/5500000000000?text='))
@@ -363,13 +416,19 @@ async def main():
         check('whats: header message and label follow the language', (await topo()).startswith('Hi!') and await pb.get_attribute('#whats-btn','aria-label')=='Chat on WhatsApp')
         ok=True
         for cid in ids:
-            pl=await cb.new_page(); await pl.goto(URL+'#'+cid); await pl.wait_for_timeout(150)
+            pl=await cb.new_page(); await pl.goto(PROJ+'#'+cid); await pl.wait_for_timeout(150)
             ok=ok and await pl.evaluate("id=>{const c=document.getElementById(id),r=c.getBoundingClientRect();return !c.hidden&&r.top>=0&&r.top<innerHeight/2}",cid)
             await pl.close()
         check('buy: project link opens its tab on screen', ok)
+        pl=await cb.new_page(); await pl.goto(PROJ+'#case-8'); await pl.wait_for_timeout(400)
+        d=await pl.evaluate("(()=>{const t=document.getElementById('tab-8').getBoundingClientRect(),h=document.querySelector('.site-header').getBoundingClientRect();return [t.top>=h.bottom-1,document.activeElement.id]})()")
+        check('buy: project link shows the tabs below the header, without a focus ring on the card', d==[True,''], d)
+        await pl.goto(URL); await pl.evaluate("document.querySelector('.peeks').scrollIntoView()")
+        await pl.wait_for_function("[...document.querySelectorAll('.peek img')].every(i=>i.complete&&i.naturalWidth>0)",timeout=5000)
+        check('home: project images load', True); await pl.close()
         await cb.close()
-        cb=await ctx_buy(''); pb=await cb.new_page(); await pb.goto(URL); await pb.click('#case-8 [data-buy]')
-        check('buy: without a number it goes to the contact form', await pb.evaluate("location.hash")=='#contato')
+        cb=await ctx_buy(''); pb=await cb.new_page(); await pb.goto(PROJ); await pb.click('#case-8 [data-buy]'); await pb.wait_for_url(CONT)
+        check('buy: without a number it goes to the contact form', pb.url==CONT and await pb.is_visible('#contact-form'))
         check('contact: WhatsApp button hidden without a number', not await pb.is_visible('#contact-whats'))
         await cb.close()
         # ---------- mobile ----------
@@ -390,15 +449,14 @@ async def main():
             await pg.screenshot(path=OUT+f'm{w}-menu.png')
             await pg.keyboard.press('Escape'); await pg.wait_for_timeout(100)
             check(f'{w}px Escape closes menu', not await pg.is_visible('#nav'))
-            await pg.click('#menu-btn'); await pg.click('#nav a[href="#cases"]'); await pg.wait_for_timeout(700)
-            check(f'{w}px menu closes after link', not await pg.is_visible('#nav'))
+            await pg.click('#menu-btn'); await pg.click('#nav a[href="/projetos/"]'); await pg.wait_for_url(PROJ); await pg.wait_for_timeout(500)
+            check(f'{w}px menu link opens the page with the menu closed', not await pg.is_visible('#nav'))
             # header overlap check
             hdr=await pg.evaluate("(()=>{const r=document.querySelector('.header-row');return [r.scrollWidth,r.clientWidth]})()")
             check(f'{w}px header fits', hdr[0]<=hdr[1], hdr)
             check(f'{w}px featured tabs fit without scrolling', await pg.evaluate("[...document.querySelectorAll('.tabs')].every(t=>t.scrollWidth<=t.clientWidth+2)"))
-            for sid in ['servicos','cases','sobre','processo','contato']:
-                await pg.evaluate(f"document.getElementById('{sid}').scrollIntoView()"); await pg.wait_for_timeout(450)
-                await pg.screenshot(path=OUT+f'm{w}-{sid}.png')
+            for nome in ('precos','sobre','contato'):
+                await pg.goto(BASE+nome+'/'); await pg.wait_for_timeout(300); await pg.screenshot(path=OUT+f'm{w}-{nome}.png')
             bad=[l for l in logs if l[0] in ('error','warning','pageerror')]
             check(f'{w}px console clean', not bad, bad)
             await ctx.close()
@@ -406,10 +464,11 @@ async def main():
         # ---------- sem JavaScript ----------
         ctx=await b.new_context(viewport={'width':1280,'height':800}, java_script_enabled=False, locale='pt-BR')
         pg=await ctx.new_page(); await pg.goto(URL); await pg.wait_for_timeout(500)
+        check('no-JS: Portuguese content present', 'O site do seu negócio' in await pg.inner_text('h1'))
+        await pg.goto(PROJ); await pg.wait_for_timeout(300)
         check('no-JS: tablist stays hidden', not await pg.is_visible('.tabs'))
         vis=[await pg.is_visible(f'#case-{i}') for i in range(1,19) if i!=4]
         check('no-JS: all 17 projects visible', all(vis), vis)
-        check('no-JS: Portuguese content present', 'O site do seu negócio' in await pg.inner_text('h1'))
         await ctx.close()
 
         # ---------- reduced motion ----------
