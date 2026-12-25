@@ -331,7 +331,12 @@ async def main():
         planos=await pb.evaluate("[...document.querySelectorAll('.plan')].map(p=>[p.querySelector('h3').textContent,p.querySelector('strong').textContent,p.querySelector('.plan-time').textContent,new URL(p.querySelector('[data-plan]').href).searchParams.get('text')])")
         check('prices: three plans with price, time and WhatsApp message', [p[:3] for p in planos]==[['Site simples','R$ 450','Pronto em 3 a 5 dias úteis'],['Loja virtual','R$ 1.250','Pronta em 7 a 14 dias úteis'],['Sistema','R$ 2.100','Pronto em 15 a 20 dias úteis']] and all(p[3].endswith('quero um orçamento: '+p[0]) for p in planos), planos)
         check('prices: Olmira level price and time in its card and in the store plan', await pb.evaluate("['#case-12 .case-price','.plan:nth-child(2)'].every(s=>document.querySelector(s).textContent.replace(/\s/g,' ').match(/R\$ 4\.500 .*20 a 25 dias úteis/))"))
-        check('prices: R$ 450 example in the plan and in its card', await pb.get_attribute('.plan-ex a','href')=='#case-1' and await pb.evaluate("/R\\$ 450 .*3 a 5 dias úteis/.test(document.querySelector('#case-1 .case-price').textContent.replace(/\\s/g,' '))"))
+        ex=await pb.evaluate("[...document.querySelectorAll('.plan')].map(p=>{const h=p.querySelector('.plan-ex a').getAttribute('href');return [h,p.querySelector('strong').textContent,p.querySelector('.plan-time').textContent.match(/\\d+ a \\d+ dias úteis/)[0],document.querySelector(h+' .case-price').textContent.replace(/\\s/g,' ')]})")
+        check('prices: every plan links an example whose card has the same price and time', [e[0] for e in ex]==['#case-1','#case-5','#case-9'] and all(e[1].replace('\xa0',' ') in e[3] and e[2] in e[3] for e in ex), ex)
+        vis=[]
+        for e in ex:
+            await pb.click(f'.plan-ex a[href="{e[0]}"]'); await pb.wait_for_timeout(200); vis.append(await pb.is_visible(e[0]))
+        check('prices: example links open their project', all(vis), vis)
         check('buy: label says site or system by group', await pb.evaluate("[...document.querySelectorAll('[data-buy]')].every(a=>a.textContent===(a.closest('#projetos-sites')?'Quero um site assim':'Quero um sistema assim'))"))
         check('buy: WhatsApp message has the project name and link', await msgs('Olá! Quero um projeto como este: '))
         async def topo(): return parse_qs(urlsplit(await pb.get_attribute('#whats-btn','href')).query)['text'][0]
