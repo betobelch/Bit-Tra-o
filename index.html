@@ -88,12 +88,20 @@
   <main id="conteudo">
     <section id="inicio" class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-inner">
-        <h1 id="hero-title" data-i18n="hero.title">Sites desenhados e programados pela mesma pessoa.</h1>
-        <p class="lead" data-i18n="hero.lead">Sou o Roberto, desenvolvedor web e de software. Crio o site, a loja ou o sistema do seu negócio, e você conversa direto com quem faz, do primeiro rascunho ao projeto no ar.</p>
+        <div class="hero-text">
+        <h1 id="hero-title" data-i18n="hero.title">O site do seu negócio, do desenho ao ar.</h1>
+        <p class="lead" data-i18n="hero.lead">Sou o Roberto, desenvolvedor web e de software. Crio o site, a loja ou o sistema do seu negócio, e você conversa direto com quem desenha e programa.</p>
         <div class="actions">
           <a class="btn btn-primary" href="#cases" data-i18n="hero.cta1">Ver projetos</a>
           <a class="btn" href="#contato" data-i18n="hero.cta2">Falar comigo</a>
         </div>
+        </div>
+        <a class="hero-shot" href="#case-12">
+          <span class="case-bar mono" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>olmira</span></span>
+          <img src="assets/img/cases/olmira/1-inicio-720.webp" srcset="assets/img/cases/olmira/1-inicio-720.webp 720w, assets/img/cases/olmira/1-inicio.webp 1200w" sizes="(max-width: 899px) 92vw, 600px" width="1200" height="750" decoding="async" fetchpriority="high"
+               alt="Página inicial da Olmira, com um pote de creme aberto diante do nome da marca." data-i18n-attr="alt:hero.shot.alt">
+          <span class="hero-cap"><strong data-i18n="hero.shot.t">Olmira, loja virtual que eu criei</strong> <span data-i18n="tag.fictional">marca fictícia</span></span>
+        </a>
       </div>
       <div class="wrap hero-legend mono" aria-hidden="true">
         <span data-i18n="hero.legendL">desenho</span>
@@ -109,12 +117,12 @@
           <li class="service">
             <h3 data-i18n="svc1.t">Sites institucionais e portfólios</h3>
             <p data-i18n="svc1.d">Páginas claras e rápidas para apresentar sua empresa ou o seu trabalho, em um ou dois idiomas.</p>
-            <ul class="tags mono"><li data-i18n="tag.design">design</li><li data-i18n="tag.frontend">front-end</li></ul>
+            <ul class="tags mono"><li data-i18n="tag.design">design</li><li data-i18n="tag.frontend">programação</li></ul>
           </li>
           <li class="service">
             <h3 data-i18n="svc2.t">Cardápios, lojas e pedidos online</h3>
             <p data-i18n="svc2.d">Do catálogo ao carrinho e ao checkout, pensados para quem compra pelo celular.</p>
-            <ul class="tags mono"><li data-i18n="tag.design">design</li><li data-i18n="tag.frontend">front-end</li></ul>
+            <ul class="tags mono"><li data-i18n="tag.design">design</li><li data-i18n="tag.frontend">programação</li></ul>
           </li>
           <li class="service">
             <h3 data-i18n="svc3.t">Identidade visual e interfaces</h3>
@@ -184,7 +192,7 @@
             <p class="case-kind mono" data-i18n="case8.kind">Assistente virtual de atendimento com IA</p>
             <p data-i18n="case8.d">Atende clientes em conversas que simulam o WhatsApp: consulta a agenda de um estúdio de beleza fictício, marca, remarca e cancela horários, e chama a equipe quando precisa. As capturas mostram o modo de demonstração, sem IA.</p>
             <div class="case-links"><a class="btn btn-small btn-primary" href="#contato" data-buy data-i18n="link.buySys">Quero um sistema assim</a><a class="btn btn-small" href="https://github.com/betobelch/lia-atendimento" target="_blank" rel="noopener noreferrer" data-i18n="link.github">Código no GitHub ↗</a></div>
-            <ul class="tags mono"><li class="tag-own" data-i18n="tag.fictional">marca fictícia</li><li data-i18n="tag.ai">IA</li><li>Claude API</li><li>Node.js</li></ul>
+            <ul class="tags mono"><li class="tag-own" data-i18n="tag.fictional">marca fictícia</li><li data-i18n="tag.ai">IA</li><li data-i18n="tag.support">atendimento</li><li data-i18n="tag.booking">agendamento</li></ul>
           </div>
           </div>
         </article>
@@ -225,7 +233,7 @@
             <p class="case-kind mono" data-i18n="case2.kind">Ferramenta de diagnóstico para pequenos negócios</p>
             <p data-i18n="case2.d">Analisa uma página e dá nota para presença no Google, acessibilidade e velocidade. Explica em linguagem simples como resolver cada problema e gera um relatório pronto para enviar. Na imagem, o relatório deste próprio site.</p>
             <div class="case-links"><a class="btn btn-small btn-primary" href="#contato" data-buy data-i18n="link.buySys">Quero um sistema assim</a></div>
-            <ul class="tags mono"><li data-i18n="tag.tool">ferramenta</li><li>SEO</li><li data-i18n="tag.a11y">acessibilidade</li><li>Node.js</li></ul>
+            <ul class="tags mono"><li data-i18n="tag.tool">ferramenta</li><li data-i18n="tag.google">busca no Google</li><li data-i18n="tag.a11y">acessibilidade</li></ul>
           </div>
           </div>
         </article>
@@ -271,7 +279,7 @@
             <p class="case-kind mono" data-i18n="case3.kind">Piloto de EAD: protótipo e tema WordPress</p>
             <p data-i18n="case3.d">Modelo navegável de uma plataforma de cursos online, com matrícula, aulas e painel do aluno que acompanha o progresso. Também virou um tema para WordPress. Nome, cursos e alunos são provisórios ou fictícios.</p>
             <div class="case-links"><a class="btn btn-small btn-primary" href="#contato" data-buy data-i18n="link.buySys">Quero um sistema assim</a><a class="btn btn-small" href="demos/plataforma-de-cursos/" data-i18n="link.demo">Ver demo</a></div>
-            <ul class="tags mono"><li class="tag-own" data-i18n="tag.sample">dados fictícios</li><li data-i18n="tag.design">design</li><li data-i18n="tag.frontend">front-end</li><li>WordPress</li></ul>
+            <ul class="tags mono"><li class="tag-own" data-i18n="tag.sample">dados fictícios</li><li data-i18n="tag.design">design</li><li data-i18n="tag.frontend">programação</li><li>WordPress</li></ul>
           </div>
           </div>
         </article>
@@ -312,7 +320,7 @@
             <p class="case-kind mono" data-i18n="case4.kind">App para Windows que acompanha o Claude Code</p>
             <p data-i18n="case4.d">Mostra no topo da tela, ao vivo, o que o assistente de programação está fazendo. Também controla a música, marca o tempo de foco e guarda notas. É um app de computador: o instalador está no GitHub.</p>
             <div class="case-links"><a class="btn btn-small btn-primary" href="#contato" data-buy data-i18n="link.buySys">Quero um sistema assim</a><a class="btn btn-small" href="https://github.com/betobelch/Farol" target="_blank" rel="noopener noreferrer" data-i18n="link.github">Código no GitHub ↗</a></div>
-            <ul class="tags mono"><li data-i18n="tag.desktop">app desktop</li><li>Electron</li><li>Node.js</li></ul>
+            <ul class="tags mono"><li data-i18n="tag.desktop">programa para computador</li></ul>
           </div>
           </div>
         </article>
@@ -358,7 +366,7 @@
             <p class="case-kind mono" data-i18n="case10.kind">SaaS para escritórios de contabilidade · em construção</p>
             <p data-i18n="case10.d">Ajuda o escritório de contabilidade a pedir, receber e organizar os documentos de cada cliente, sem cobrar um por um no WhatsApp. Está em construção: a primeira de nove etapas, o visual do sistema, está pronta. Escritórios e clientes são fictícios.</p>
             <div class="case-links"><a class="btn btn-small btn-primary" href="#contato" data-buy data-i18n="link.buySys">Quero um sistema assim</a><a class="btn btn-small" href="demos/coleta/referencia/" data-i18n="link.demo">Ver demo</a><a class="btn btn-small" href="https://github.com/betobelch/coleta" target="_blank" rel="noopener noreferrer" data-i18n="link.github">Código no GitHub ↗</a></div>
-            <ul class="tags mono"><li class="tag-own" data-i18n="tag.sample">dados fictícios</li><li data-i18n="tag.design">design</li><li data-i18n="tag.a11y">acessibilidade</li><li>Next.js</li><li>TypeScript</li></ul>
+            <ul class="tags mono"><li class="tag-own" data-i18n="tag.sample">dados fictícios</li><li data-i18n="tag.design">design</li><li data-i18n="tag.a11y">acessibilidade</li></ul>
           </div>
           </div>
         </article>
@@ -409,7 +417,7 @@
             <p class="case-kind mono" data-i18n="case11.kind">SaaS de revisão e aprovação de layouts</p>
             <p data-i18n="case11.d">O designer envia o layout por link, e o cliente comenta no ponto exato da imagem, sem criar conta. Ao aprovar, a versão trava e um comprovante em PDF registra quem aprovou e quando. Na demo, você é o cliente: comente, peça ajustes ou aprove. Os dados são fictícios.</p>
             <div class="case-links"><a class="btn btn-small btn-primary" href="#contato" data-buy data-i18n="link.buySys">Quero um sistema assim</a><a class="btn btn-small" href="demos/aprova/" data-i18n="link.demo">Ver demo</a><a class="btn btn-small" href="https://github.com/betobelch/aprova" target="_blank" rel="noopener noreferrer" data-i18n="link.github">Código no GitHub ↗</a></div>
-            <ul class="tags mono"><li class="tag-own" data-i18n="tag.sample">dados fictícios</li><li data-i18n="tag.design">design</li><li>Next.js</li><li>TypeScript</li><li>PostgreSQL</li></ul>
+            <ul class="tags mono"><li class="tag-own" data-i18n="tag.sample">dados fictícios</li><li data-i18n="tag.design">design</li><li data-i18n="tag.frontend">programação</li></ul>
           </div>
           </div>
         </article>
@@ -466,8 +474,9 @@
             <h4>Olmira</h4>
             <p class="case-kind mono" data-i18n="case12.kind">Loja virtual de cosméticos</p>
             <p data-i18n="case12.d">Loja virtual completa: a tampa do pote gira com a rolagem, a vitrine tem filtros e busca, e a sacola calcula frete e cupom até um checkout simulado. Os seis produtos foram modelados em 3D para o projeto. Preços e avaliações são exemplos.</p>
+            <p class="case-price" data-i18n="case12.price">Uma loja neste nível custa a partir de R$&nbsp;4.500 e fica pronta em 20 a 25 dias úteis.</p>
             <div class="case-links"><a class="btn btn-small btn-primary" href="#contato" data-buy data-i18n="link.buy">Quero um site assim</a><a class="btn btn-small" href="https://olmira.bittracos.workers.dev/" target="_blank" rel="noopener noreferrer" data-i18n="link.site">Ver o site ↗</a><a class="btn btn-small" href="https://github.com/betobelch/olmira" target="_blank" rel="noopener noreferrer" data-i18n="link.github">Código no GitHub ↗</a></div>
-            <ul class="tags mono"><li class="tag-own" data-i18n="tag.fictional">marca fictícia</li><li data-i18n="tag.design">design</li><li data-i18n="tag.frontend">front-end</li><li data-i18n="tag.a11y">acessibilidade</li></ul>
+            <ul class="tags mono"><li class="tag-own" data-i18n="tag.fictional">marca fictícia</li><li data-i18n="tag.design">design</li><li data-i18n="tag.frontend">programação</li><li data-i18n="tag.a11y">acessibilidade</li></ul>
           </div>
           </div>
         </article>
@@ -518,7 +527,7 @@
             <p class="case-kind mono" data-i18n="case13.kind">Site com simulador para empresa de reformas</p>
             <p data-i18n="case13.d">O visitante responde cinco perguntas e recebe uma faixa de preço e prazo para a reforma, que pode enviar pelo formulário ou pelo WhatsApp. Tem também oito obras com filtro e comparação de antes e depois. Obras e preços são exemplos.</p>
             <div class="case-links"><a class="btn btn-small btn-primary" href="#contato" data-buy data-i18n="link.buy">Quero um site assim</a><a class="btn btn-small" href="https://prumo-e-cota.bittracos.workers.dev/" target="_blank" rel="noopener noreferrer" data-i18n="link.site">Ver o site ↗</a><a class="btn btn-small" href="https://github.com/betobelch/prumo-e-cota" target="_blank" rel="noopener noreferrer" data-i18n="link.github">Código no GitHub ↗</a></div>
-            <ul class="tags mono"><li class="tag-own" data-i18n="tag.fictional">marca fictícia</li><li data-i18n="tag.design">design</li><li data-i18n="tag.frontend">front-end</li><li data-i18n="tag.a11y">acessibilidade</li></ul>
+            <ul class="tags mono"><li class="tag-own" data-i18n="tag.fictional">marca fictícia</li><li data-i18n="tag.design">design</li><li data-i18n="tag.frontend">programação</li><li data-i18n="tag.a11y">acessibilidade</li></ul>
           </div>
           </div>
         </article>
@@ -564,7 +573,7 @@
             <p class="case-kind mono" data-i18n="case1.kind">Sites para comércio de bairro</p>
             <p data-i18n="case1.d">Um mesmo modelo vira o site de negócios diferentes, com cardápio, pedido pelo WhatsApp, horários, mapa e perguntas frequentes. Veja dois exemplos: a padaria Sol da Vila e a oficina de bicicletas Roda Livre.</p>
             <div class="case-links"><a class="btn btn-small btn-primary" href="#contato" data-buy data-i18n="link.buy">Quero um site assim</a><a class="btn btn-small" href="demos/sol-da-vila/">Demo: Sol da Vila</a><a class="btn btn-small" href="demos/roda-livre/">Demo: Roda Livre</a></div>
-            <ul class="tags mono"><li class="tag-own" data-i18n="tag.fictional">marca fictícia</li><li data-i18n="tag.design">design</li><li data-i18n="tag.frontend">front-end</li><li>Node.js</li></ul>
+            <ul class="tags mono"><li class="tag-own" data-i18n="tag.fictional">marca fictícia</li><li data-i18n="tag.design">design</li><li data-i18n="tag.frontend">programação</li></ul>
           </div>
           </div>
         </article>
@@ -580,7 +589,7 @@
             <p class="case-kind mono" data-i18n="case5.kind">Protótipo de site para restaurante</p>
             <p data-i18n="case5.d">Caminho completo do pedido, em sete páginas: início, cardápio, produto, carrinho, pagamento, confirmação e um guia do visual.</p>
             <div class="case-links"><a class="btn btn-small btn-primary" href="#contato" data-buy data-i18n="link.buy">Quero um site assim</a></div>
-            <ul class="tags mono"><li class="tag-own" data-i18n="tag.fictional">marca fictícia</li><li data-i18n="tag.design">design</li><li data-i18n="tag.frontend">front-end</li></ul>
+            <ul class="tags mono"><li class="tag-own" data-i18n="tag.fictional">marca fictícia</li><li data-i18n="tag.design">design</li><li data-i18n="tag.frontend">programação</li></ul>
           </div>
           </div>
         </article>
@@ -596,7 +605,7 @@
             <p class="case-kind mono" data-i18n="case6.kind">Landing page de app de feiras livres</p>
             <p data-i18n="case6.d">Página de um app para achar feiras livres: o que está aberto agora, a agenda da semana e uma lista de espera por e-mail. Feiras e horários são exemplos.</p>
             <div class="case-links"><a class="btn btn-small btn-primary" href="#contato" data-buy data-i18n="link.buy">Quero um site assim</a></div>
-            <ul class="tags mono"><li class="tag-own" data-i18n="tag.fictional">marca fictícia</li><li data-i18n="tag.design">design</li><li data-i18n="tag.frontend">front-end</li></ul>
+            <ul class="tags mono"><li class="tag-own" data-i18n="tag.fictional">marca fictícia</li><li data-i18n="tag.design">design</li><li data-i18n="tag.frontend">programação</li></ul>
           </div>
           </div>
         </article>
@@ -637,7 +646,7 @@
             <p class="case-kind mono" data-i18n="case7.kind">Landing page de ateliê de cerâmica</p>
             <p data-i18n="case7.d">Página de um ateliê de cerâmica com aulas, etapas da queima, três planos e perguntas frequentes. Preços e turmas são exemplos.</p>
             <div class="case-links"><a class="btn btn-small btn-primary" href="#contato" data-buy data-i18n="link.buy">Quero um site assim</a><a class="btn btn-small" href="demos/barro-vivo/" data-i18n="link.demo">Ver demo</a><a class="btn btn-small" href="https://github.com/betobelch/barro-vivo" target="_blank" rel="noopener noreferrer" data-i18n="link.github">Código no GitHub ↗</a></div>
-            <ul class="tags mono"><li class="tag-own" data-i18n="tag.fictional">marca fictícia</li><li data-i18n="tag.design">design</li><li data-i18n="tag.frontend">front-end</li></ul>
+            <ul class="tags mono"><li class="tag-own" data-i18n="tag.fictional">marca fictícia</li><li data-i18n="tag.design">design</li><li data-i18n="tag.frontend">programação</li></ul>
           </div>
           </div>
         </article>
@@ -688,7 +697,7 @@
             <p class="case-kind mono" data-i18n="case9.kind">Landing page com agenda para negócios de serviços</p>
             <p data-i18n="case9.d">Para salões, estúdios e clínicas: o cliente escolhe o serviço, vê só os horários livres e recebe a confirmação com um arquivo para o calendário. O negócio acompanha os pedidos numa área administrativa de demonstração. Os dados são fictícios.</p>
             <div class="case-links"><a class="btn btn-small btn-primary" href="#contato" data-buy data-i18n="link.buy">Quero um site assim</a><a class="btn btn-small" href="demos/agendamento/" data-i18n="link.demo">Ver demo</a><a class="btn btn-small" href="https://github.com/betobelch/agendamento-demo" target="_blank" rel="noopener noreferrer" data-i18n="link.github">Código no GitHub ↗</a></div>
-            <ul class="tags mono"><li class="tag-own" data-i18n="tag.fictional">marca fictícia</li><li data-i18n="tag.design">design</li><li data-i18n="tag.frontend">front-end</li><li data-i18n="tag.a11y">acessibilidade</li></ul>
+            <ul class="tags mono"><li class="tag-own" data-i18n="tag.fictional">marca fictícia</li><li data-i18n="tag.design">design</li><li data-i18n="tag.frontend">programação</li><li data-i18n="tag.a11y">acessibilidade</li></ul>
           </div>
           </div>
         </article>
@@ -739,7 +748,7 @@
             <p class="case-kind mono" data-i18n="case14.kind">Site de pousada com pedido de reserva</p>
             <p data-i18n="case14.d">Suítes com preço, pedido de reserva com estimativa na hora e guia de viagem, num site preparado para o Google e os assistentes de IA. Um painel mostra o que os buscadores leem em cada página. A pousada é fictícia.</p>
             <div class="case-links"><a class="btn btn-small btn-primary" href="#contato" data-buy data-i18n="link.buy">Quero um site assim</a><a class="btn btn-small" href="https://pousada-vento-leste.bittracos.workers.dev/" target="_blank" rel="noopener noreferrer" data-i18n="link.site">Ver o site ↗</a></div>
-            <ul class="tags mono"><li class="tag-own" data-i18n="tag.fictional">marca fictícia</li><li data-i18n="tag.design">design</li><li data-i18n="tag.frontend">front-end</li><li>SEO</li></ul>
+            <ul class="tags mono"><li class="tag-own" data-i18n="tag.fictional">marca fictícia</li><li data-i18n="tag.design">design</li><li data-i18n="tag.frontend">programação</li><li data-i18n="tag.google">busca no Google</li></ul>
           </div>
           </div>
         </article>
@@ -790,7 +799,7 @@
             <p class="case-kind mono" data-i18n="case15.kind">Site de consultoria com página de evento</p>
             <p data-i18n="case15.d">Apresenta os serviços de uma consultoria hoteleira e recebe inscrições para um evento, registrando de qual divulgação cada pessoa veio. Preparado para o Google e os assistentes de IA. A empresa é fictícia.</p>
             <div class="case-links"><a class="btn btn-small btn-primary" href="#contato" data-buy data-i18n="link.buy">Quero um site assim</a><a class="btn btn-small" href="https://varanda-consultoria.bittracos.workers.dev/" target="_blank" rel="noopener noreferrer" data-i18n="link.site">Ver o site ↗</a></div>
-            <ul class="tags mono"><li class="tag-own" data-i18n="tag.fictional">marca fictícia</li><li data-i18n="tag.design">design</li><li data-i18n="tag.frontend">front-end</li><li>SEO</li></ul>
+            <ul class="tags mono"><li class="tag-own" data-i18n="tag.fictional">marca fictícia</li><li data-i18n="tag.design">design</li><li data-i18n="tag.frontend">programação</li><li data-i18n="tag.google">busca no Google</li></ul>
           </div>
           </div>
         </article>
@@ -810,14 +819,14 @@
             <h3 data-i18n="plan1.t">Site simples</h3>
             <p class="plan-price"><span class="mono" data-i18n="price.from">a partir de</span> <strong data-i18n="plan1.v">R$ 450</strong></p>
             <p class="plan-time" data-i18n="plan1.p">Pronto em 3 a 5 dias úteis</p>
-            <p data-i18n="plan1.d">Para apresentar o seu negócio ou o seu trabalho e receber contatos.</p>
+            <p data-i18n="plan1.d">Uma página para apresentar o seu negócio e receber contatos. Cada página a mais custa de R$&nbsp;150 a R$&nbsp;200.</p>
             <a class="btn" href="#contato" data-plan data-i18n="price.cta">Pedir orçamento</a>
           </li>
           <li class="plan">
             <h3 data-i18n="plan2.t">Loja virtual</h3>
             <p class="plan-price"><span class="mono" data-i18n="price.from">a partir de</span> <strong data-i18n="plan2.v">R$ 1.250</strong></p>
             <p class="plan-time" data-i18n="plan2.p">Pronta em 7 a 14 dias úteis</p>
-            <p data-i18n="plan2.d">Para mostrar os seus produtos e receber pedidos pela internet.</p>
+            <p data-i18n="plan2.d">Até 20 produtos, com pagamento online. Lojas com produtos em 3D e animações, como a Olmira, custam a partir de R$&nbsp;4.500 e levam de 20 a 25 dias úteis.</p>
             <a class="btn" href="#contato" data-plan data-i18n="price.cta">Pedir orçamento</a>
           </li>
           <li class="plan">
@@ -895,11 +904,15 @@
         <div class="faq">
           <details class="faq-item">
             <summary data-i18n="faq1.q">Quanto custa um site?</summary>
-            <p data-i18n="faq1.a">Um site simples custa a partir de R$ 450, uma loja virtual a partir de R$ 1.250 e um sistema a partir de R$ 2.100. O valor final depende do que o projeto precisa ter, e você o recebe antes de decidir.</p>
+            <p data-i18n="faq1.a">Um site simples, de uma página, custa a partir de R$&nbsp;450, e cada página a mais, de R$&nbsp;150 a R$&nbsp;200. Uma loja virtual com pagamento online e até 20 produtos custa a partir de R$&nbsp;1.250, e um sistema, a partir de R$&nbsp;2.100. O valor final depende do que o projeto precisa ter, e você o recebe antes de decidir.</p>
           </details>
           <details class="faq-item">
             <summary data-i18n="faq7.q">Quais são as formas de pagamento?</summary>
             <p data-i18n="faq7.a">Pix, transferência bancária, cartão de débito e cartão de crédito. São 30% na apresentação do projeto e 70% na entrega final.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq11.q">A loja virtual tem alguma taxa por venda?</summary>
+            <p data-i18n="faq11.a">Sim. A empresa que processa o pagamento online, como Mercado Pago ou PagSeguro, cobra uma taxa em cada venda, e quem paga é o dono da loja.</p>
           </details>
           <details class="faq-item">
             <summary data-i18n="faq8.q">A hospedagem e o domínio estão inclusos?</summary>
@@ -941,7 +954,8 @@
       <div class="wrap split">
         <div class="contact-intro">
           <h2 id="contato-title" class="section-title" data-i18n="contact.title">Vamos conversar sobre o seu projeto</h2>
-          <p class="section-lead" data-i18n="contact.lead">Conte o que você precisa pelo formulário e respondo por e-mail. Se preferir, chame no WhatsApp pelo botão no topo da página.</p>
+          <p class="section-lead" data-i18n="contact.lead">Conte o que você precisa pelo formulário e respondo por e-mail. Se preferir, chame no WhatsApp.</p>
+          <a class="btn btn-primary contact-whats" id="contact-whats" href="#contato" hidden><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" focusable="false"><path d="M3.5 20.5l1.3-4.4a8.6 8.6 0 1 1 3.2 3.1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.6 7.6c.5-.5 1.1-.4 1.4.2l.7 1.5c.2.4.1.7-.2 1l-.5.6c.6 1.3 1.6 2.3 2.9 2.9l.6-.5c.3-.3.6-.4 1-.2l1.5.7c.6.3.7.9.2 1.4-.8 1-1.900 1.300-3.100.900-2.600-.9-4.500-2.800-5.400-5.400-.4-1.200-.1-2.300.9-3.100z" fill="currentColor"/></svg><span data-i18n="contact.whats">Chamar no WhatsApp</span></a>
           <div class="email-box">
             <p class="mono email-label" data-i18n="contact.emailLabel">E-mail</p>
             <p class="email-row">

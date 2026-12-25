@@ -59,13 +59,16 @@ Ele abre o WhatsApp com a mensagem pronta (`buy.msg` no `i18n.js`), o nome do pr
 site já na aba certa. O número fica em `WHATSAPP`, em `assets/js/main.js`, só com dígitos (55 + DDD + número). Sem número, ou sem
 JavaScript, o botão leva ao formulário. O site não recebe pagamento.
 
-O botão de WhatsApp do topo (`#whats-btn`) usa o mesmo número, com a mensagem `whats.msg` do `i18n.js`.
+O projeto mostrado no topo da página é o link `.hero-shot` do `index.html` (hoje a Olmira, `#case-12`).
+
+O botão de WhatsApp do topo (`#whats-btn`) e o da seção de contato (`#contact-whats`) usam o mesmo número, com a mensagem `whats.msg` do `i18n.js`.
 
 ## Preços
 
 Os valores e prazos ficam na seção `#precos` do `index.html` e se repetem em `plan1` a `plan3` e `faq1.a` no `i18n.js` (inglês), na resposta
 "Quanto custa um site?" e na descrição da página (`meta.desc` e `og:description`). Ao mudar um preço, troque em todos e no teste `prices:`.
-Os prazos são em dias úteis. As condições (rodadas de alteração, hospedagem, pagamento e suporte) ficam em `inc3` a `inc6` e em `faq7` a `faq10`.
+O preço e o prazo de uma loja no nível da Olmira (R$ 4.500, 20 a 25 dias úteis) ficam em `case12.price` e `plan2.d`; o das páginas extras, em `plan1.d` e `faq1.a`.
+Os prazos são em dias úteis. As condições (rodadas de alteração, hospedagem, pagamento e suporte) ficam em `inc3` a `inc6` e em `faq7` a `faq11`.
 
 ## Formulário (Formspree)
 

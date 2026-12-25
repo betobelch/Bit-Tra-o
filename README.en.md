@@ -17,7 +17,7 @@
 
 </div>
 
-![Bit & Traço home page: the headline "Websites designed and coded by the same person" over the animated background that turns curves into pixels](docs/captura-inicio.png)
+![Bit & Traço home page: the headline "O site do seu negócio, do desenho ao ar" (your business website, from sketch to launch) and the Olmira store over the animated background that turns curves into pixels](docs/captura-inicio.png)
 
 ## The problem
 

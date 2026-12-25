@@ -151,6 +151,7 @@
     };
     var setWhatsLinks = function () {
       if ($('whats-btn')) linkWhats($('whats-btn'), BT.t('whats.msg'));
+      if ($('contact-whats')) { linkWhats($('contact-whats'), BT.t('whats.msg')); $('contact-whats').hidden = false; }
       Array.prototype.forEach.call(document.querySelectorAll('[data-plan]'), function (a) {
         linkWhats(a, BT.t('plan.msg').replace('{plano}', a.closest('.plan').querySelector('h3').textContent));
       });

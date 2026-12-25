@@ -87,7 +87,7 @@ async def main():
         # ---------- language ----------
         await pg.click('[data-lang="en"]'); await pg.wait_for_timeout(300)
         check('html lang en', await pg.evaluate("document.documentElement.lang")=='en')
-        check('h1 in English', 'Websites designed' in await pg.inner_text('h1'))
+        check('h1 in English', 'Your business website' in await pg.inner_text('h1'))
         check('title in English', 'web and software development' in await pg.title())
         check('img alt translated', 'Top of the website for Sol da Vila' in await pg.get_attribute('#case-1 img','alt'))
         check('placeholder translated', 'What do you want' in await pg.get_attribute('#f-msg','placeholder'))
@@ -99,7 +99,7 @@ async def main():
         await pg.reload(); await pg.wait_for_timeout(400)
         check('language persists after reload', await pg.evaluate("document.documentElement.lang")=='en')
         await pg.click('[data-lang="pt"]'); await pg.wait_for_timeout(200)
-        check('back to PT', 'Sites desenhados' in await pg.inner_text('h1'))
+        check('back to PT', 'O site do seu negócio' in await pg.inner_text('h1'))
         # ---------- vitrine de projetos (abas) ----------
         await pg.evaluate("document.querySelector('.showcase').scrollIntoView({block:'center'})"); await pg.wait_for_timeout(300)
         check('tabs: 15 tabs built, tablist visible', await pg.evaluate("document.querySelectorAll('[role=tab]').length")==15 and await pg.evaluate("[...document.querySelectorAll('.tabs')].map(t=>!t.hidden).join()")=='true,true')
@@ -144,7 +144,7 @@ async def main():
         check('cases: no raw keys in EN', raw==0)
         await pg.click('[data-lang="pt"]')
         # ---------- perguntas frequentes e privacidade ----------
-        check('faq: ten questions, answers closed', await pg.evaluate("document.querySelectorAll('.faq-item').length")==10 and not await pg.is_visible('.faq-item p'))
+        check('faq: eleven questions, answers closed', await pg.evaluate("document.querySelectorAll('.faq-item').length")==11 and not await pg.is_visible('.faq-item p'))
         await pg.focus('.faq-item summary'); await pg.keyboard.press('Enter')
         check('faq: keyboard opens the answer', await pg.is_visible('.faq-item p'))
         check('privacy: notice visible by the form', 'só para responder' in await pg.inner_text('.privacy'))
@@ -253,9 +253,9 @@ async def main():
         pe=await cx.new_page(); elogs=[]
         pe.on('console', lambda m: elogs.append((m.type,m.text)))
         await pe.goto(URL); await pe.wait_for_timeout(500)
-        check('default language is PT even in an English browser', await pe.evaluate("document.documentElement.lang")=='pt-BR' and 'Sites desenhados' in await pe.inner_text('h1'))
+        check('default language is PT even in an English browser', await pe.evaluate("document.documentElement.lang")=='pt-BR' and 'O site do seu negócio' in await pe.inner_text('h1'))
         await pe.click('[data-lang="en"]'); await pe.wait_for_timeout(200)
-        check('chosen EN language still wins', 'Websites designed' in await pe.inner_text('h1'))
+        check('chosen EN language still wins', 'Your business website' in await pe.inner_text('h1'))
         meta=await pe.evaluate("""()=>{const g=s=>document.querySelector(s);const at=(s,a)=>g(s)&&g(s).getAttribute(a);return {
           ico:at('link[rel=icon][sizes="32x32"]','href'),
           svg:at('link[rel=icon][type="image/svg+xml"]','href'),
@@ -322,10 +322,14 @@ async def main():
         check('buy: one button in every project card', await pb.evaluate("[...document.querySelectorAll('.case')].every(c=>c.querySelectorAll('[data-buy]').length===1)"))
         planos=await pb.evaluate("[...document.querySelectorAll('.plan')].map(p=>[p.querySelector('h3').textContent,p.querySelector('strong').textContent,p.querySelector('.plan-time').textContent,new URL(p.querySelector('a').href).searchParams.get('text')])")
         check('prices: three plans with price, time and WhatsApp message', [p[:3] for p in planos]==[['Site simples','R$ 450','Pronto em 3 a 5 dias úteis'],['Loja virtual','R$ 1.250','Pronta em 7 a 14 dias úteis'],['Sistema','R$ 2.100','Pronto em 15 a 20 dias úteis']] and all(p[3].endswith('quero um orçamento: '+p[0]) for p in planos), planos)
+        check('prices: Olmira level price and time in its card and in the store plan', await pb.evaluate("['#case-12 .case-price','.plan:nth-child(2)'].every(s=>document.querySelector(s).textContent.replace(/\s/g,' ').match(/R\$ 4\.500 .*20 a 25 dias úteis/))"))
         check('buy: label says site or system by group', await pb.evaluate("[...document.querySelectorAll('[data-buy]')].every(a=>a.textContent===(a.closest('#projetos-sites')?'Quero um site assim':'Quero um sistema assim'))"))
         check('buy: WhatsApp message has the project name and link', await msgs('Olá! Quero um projeto como este: '))
         async def topo(): return parse_qs(urlsplit(await pb.get_attribute('#whats-btn','href')).query)['text'][0]
         check('whats: header message in PT', (await topo()).startswith('Olá! Vim pelo site Bit & Traço'))
+        check('contact: WhatsApp button has the same link as the header', await pb.is_visible('#contact-whats') and await pb.get_attribute('#contact-whats','href')==await pb.get_attribute('#whats-btn','href'))
+        await pb.click('.hero-shot'); await pb.wait_for_timeout(200)
+        check('hero: project image opens the Olmira tab', await pb.is_visible('#case-12') and await pb.evaluate("(()=>{const r=document.getElementById('case-12').getBoundingClientRect();return r.top>=0&&r.top<innerHeight/2})()"))
         async with cb.expect_page() as nova: await pb.click('#whats-btn')
         check('whats: header button opens WhatsApp in a new tab', (await nova.value).url.startswith('https://wa.me/5500000000000?text='))
         for w in (320,360,390,768,960,1120,1280):
@@ -346,6 +350,7 @@ async def main():
         await cb.close()
         cb=await ctx_buy(''); pb=await cb.new_page(); await pb.goto(URL); await pb.click('#case-8 [data-buy]')
         check('buy: without a number it goes to the contact form', await pb.evaluate("location.hash")=='#contato')
+        check('contact: WhatsApp button hidden without a number', not await pb.is_visible('#contact-whats'))
         await cb.close()
         # ---------- mobile ----------
         for w,hh in [(390,844),(360,740)]:
@@ -383,7 +388,7 @@ async def main():
         check('no-JS: tablist stays hidden', not await pg.is_visible('.tabs'))
         vis=[await pg.is_visible(f'#case-{i}') for i in range(1,16)]
         check('no-JS: all 15 projects visible', all(vis), vis)
-        check('no-JS: Portuguese content present', 'Sites desenhados' in await pg.inner_text('h1'))
+        check('no-JS: Portuguese content present', 'O site do seu negócio' in await pg.inner_text('h1'))
         await ctx.close()
 
         # ---------- reduced motion ----------

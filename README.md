@@ -17,7 +17,7 @@
 
 </div>
 
-![Página inicial do Bit & Traço: título "Sites desenhados e programados pela mesma pessoa" sobre o fundo animado que transforma curvas em pixels](docs/captura-inicio.png)
+![Página inicial do Bit & Traço: título "O site do seu negócio, do desenho ao ar" e a loja Olmira sobre o fundo animado que transforma curvas em pixels](docs/captura-inicio.png)
 
 ## O problema
 
