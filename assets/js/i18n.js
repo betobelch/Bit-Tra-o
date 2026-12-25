@@ -51,7 +51,7 @@
     'svc2.t': 'Online stores and menus',
     'svc2.d': 'From catalog to payment, with a cart and online ordering, built for people shopping on their phones.',
     'svc3.t': 'Booking and business systems',
-    'svc3.d': 'Online booking, customer service, documents or approvals: a system to take repetitive work out of your day.',
+    'svc3.d': 'Online booking, customer service, lead intake, invoice reading or approvals: a system to take repetitive work out of your day.',
     'svc4.t': 'Visual identity and interfaces',
     'svc4.d': 'Colors, type and screens designed for your brand, gathered in a guide ready to become a website.',
     'tag.design': 'design',

@@ -329,7 +329,7 @@ async def main():
         check('whats: header message in PT', (await topo()).startswith('Olá! Vim pelo site Bit & Traço'))
         check('contact: WhatsApp button has the same link as the header', await pb.is_visible('#contact-whats') and await pb.get_attribute('#contact-whats','href')==await pb.get_attribute('#whats-btn','href'))
         sv=await pb.evaluate("[...document.querySelectorAll('.service-ex a')].map(a=>[a.getAttribute('href'),a.textContent,(document.querySelector(a.getAttribute('href')+' h4')||{}).textContent])")
-        check('services: every example link names its project', len(sv)==10 and all(x[1]==x[2] for x in sv), sv)
+        check('services: every example link names its project', len(sv)==12 and all(x[1]==x[2] for x in sv), sv)
         await pb.click('.service-ex a[href="#case-14"]'); await pb.wait_for_timeout(200)
         first=await pb.is_visible('#case-14'); await pb.click('#tab-12')
         await pb.click('.service-ex a[href="#case-14"]'); await pb.wait_for_timeout(200)
