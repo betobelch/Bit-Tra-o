@@ -130,7 +130,7 @@ Enquanto `FORM_ENDPOINT` estiver vazio, o formulário valida os campos e avisa q
 
 ## Imagens dos cases
 
-Treze cards mostram um **carrossel de capturas** (1200×750, WebP): no celular dá para arrastar, e no computador as
+Todos os 14 cards mostram um **carrossel de capturas** (1200×750, WebP): no celular dá para arrastar, e no computador as
 setas ficam na barra abaixo da imagem, junto com a legenda e o contador. As setas também respondem às teclas ← e →.
 As capturas do mesmo projeto ficam numa pasta em `assets/img/cases/`:
 
@@ -139,7 +139,6 @@ As capturas do mesmo projeto ficam numa pasta em `assets/img/cases/`:
 | `modelo-site/` | Modelo de site | Sol da Vila (topo e cardápio), Roda Livre (topo e serviços), celular |
 | `auditor/` | Auditor de sites | relatório do próprio Bit & Traço (16/12/2026): nota, "Comece por aqui", detalhes, celular |
 | `plataforma/` | Plataforma de cursos | início, página do curso, painel do aluno, aula, celular |
-| `farol/` | Farol | abas Início, Claude, Foco e Notas, desenhadas no navegador com uma sessão de exemplo |
 | `lia/` | Lia 2.0 | painel de agendamento no modo simulado (sem IA): agendamento, remarcação, prazo de 24 horas, reclamação, celular |
 | `barro-vivo/` | Barro Vivo | topo, etapas da queima, planos, celular |
 | `agendamento/` | Agendamento | início, data e horário, validação dos dados, confirmação, área administrativa, celular |
@@ -148,14 +147,15 @@ As capturas do mesmo projeto ficam numa pasta em `assets/img/cases/`:
 | `prumo-e-cota/` | Prumo e Cota | início, simulador, estimativa, obras, antes e depois, celular |
 | `vento-leste/` | Pousada Vento Leste | início, suítes, pedido de reserva, guia, bastidores do SEO, celular |
 | `varanda/` | Varanda Consultoria | início, serviços, evento, inscrição, bastidores do SEO, celular |
+| `yakisoba-lucky/` | Yakisoba Lucky | início, cardápio, prato, carrinho, entrega, celular |
+| `feirinha/` | Feirinha | topo, feiras abertas, agenda, lista de espera, celular |
 
 - Cada imagem tem texto alternativo e legenda em português (no HTML) e em inglês (`i18n.js`, chaves `caseN.sM.alt`
   e `caseN.sM.c`). Para trocar uma captura, mantenha o nome do arquivo e o tamanho 1200×750.
 - A imagem "celular" de cada projeto junta três telas de 390 px de largura lado a lado, sobre um fundo nas cores do projeto.
-- **Yakisoba Lucky** e **Feirinha** continuam com uma imagem só (`yakisoba-lucky.webp`, `feirinha.webp`), porque os
-  arquivos desses projetos não estão nesta pasta. A Feirinha está com fontes substitutas (Inter e DejaVu Sans Mono).
+- **Yakisoba Lucky** e **Feirinha** vêm de artefatos do Claude do Roberto (páginas "Yakisoba Lucky — Liberdade" e "Feirinha"), não de uma pasta em `Projetos/`.
 - Os cards são rotulados "marca fictícia" (Sol da Vila, Lia, Yakisoba Lucky, Feirinha e Barro Vivo) ou "dados fictícios"
-  (plataforma de cursos). O auditor e o Farol não levam rótulo: são ferramentas reais.
+  (plataforma de cursos). O auditor não leva rótulo: é uma ferramenta real.
 
 ## Demos dos projetos
 
@@ -192,7 +192,7 @@ marca as páginas como `noindex` e tira o script inline do Barro Vivo.
 - **Sites em endereço próprio:** Olmira, Prumo e Cota, Pousada Vento Leste e Varanda Consultoria não ficam em `demos/`. Cada um tem o seu
   Worker (`olmira`, `prumo-e-cota`, `pousada-vento-leste`, `varanda-consultoria`) e o botão do card abre o endereço dele em outra aba.
   A pousada e a consultoria não têm repositório no GitHub. Capturas dos cards feitas em 24/12/2026.
-- **Só GitHub:** o Farol é um app de Windows e tem só o link do repositório. O auditor ainda não tem link: o repositório
+- **Sem link:** o auditor, porque o repositório
   dele (`betobelch/auditor-sites`) é privado.
 - O endereço `any.bittracos.workers.dev` também aparece em `tools/montar-demos.mjs` (`URL_SITE`): troque quando houver domínio.
 
@@ -207,7 +207,7 @@ marca as páginas como `noindex` e tira o script inline do Barro Vivo.
 ## Ícones e compartilhamento
 
 - `assets/img/favicon.svg` (ícone Degraus final), `favicon.ico` (16, 32 e 48 px) e `apple-touch-icon.png` (180×180, fundo preto cheio).
-- `assets/img/og-image.png` (1200×630): imagem que aparece quando o link é compartilhado.
+- `assets/img/og-olmira.png` (1200×630): imagem que aparece quando o link é compartilhado. Ao trocar, use um nome novo: o WhatsApp guarda a antiga pelo endereço.
 
 ## Testes
 
