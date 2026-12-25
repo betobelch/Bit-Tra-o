@@ -7,8 +7,8 @@
   // O domínio formspree.io já está liberado em "connect-src" na tag de CSP do index.html.
   var FORM_ENDPOINT = 'https://formspree.io/f/moejlkky';
 
-  // WhatsApp que recebe os pedidos do botão "Comprar", só números: 55 + DDD + número.
-  // Se ficar vazio, o botão leva ao formulário de contato.
+  // WhatsApp que recebe as mensagens do botão do topo e dos "Comprar", só números: 55 + DDD + número.
+  // Se ficar vazio, os botões levam ao formulário de contato.
   var WHATSAPP = '5511912100452';
 
   var BT = window.BT;
@@ -141,20 +141,23 @@
     openFromHash();
   });
 
-  // botão "Comprar": abre o WhatsApp com a mensagem pronta e o link do projeto
+  // WhatsApp com mensagem pronta: o botão do topo e os "Comprar", que levam também o link do projeto
   if (WHATSAPP) {
     var siteUrl = document.querySelector('link[rel="canonical"]').href;
-    var setBuyLinks = function () {
+    var linkWhats = function (a, text) {
+      a.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text);
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+    };
+    var setWhatsLinks = function () {
+      if ($('whats-btn')) linkWhats($('whats-btn'), BT.t('whats.msg'));
       Array.prototype.forEach.call(document.querySelectorAll('[data-buy]'), function (a) {
         var card = a.closest('.case');
-        var text = BT.t('buy.msg').replace('{projeto}', card.querySelector('h4').textContent) + '\n' + siteUrl + '#' + card.id;
-        a.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text);
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
+        linkWhats(a, BT.t('buy.msg').replace('{projeto}', card.querySelector('h4').textContent) + '\n' + siteUrl + '#' + card.id);
       });
     };
-    document.addEventListener('bt:langchange', setBuyLinks);
-    setBuyLinks();
+    document.addEventListener('bt:langchange', setWhatsLinks);
+    setWhatsLinks();
   }
 
   // carrossel de capturas: as setas andam de uma em uma e, no fim, voltam ao início.

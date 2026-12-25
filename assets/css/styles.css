@@ -73,6 +73,8 @@ button { cursor: pointer; }
 .seg button { border: 0; background: transparent; color: var(--muted); padding: 6px 10px; min-width: 38px; min-height: 37px; font-family: var(--font-mono); font-size: .875rem; }
 .seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
 .seg button:not([aria-pressed="true"]):hover { color: var(--fg); }
+.whats-btn { order: 2; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; min-width: 40px; padding: 0 14px 0 11px; border: 1.5px solid var(--accent); background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: .9375rem; text-decoration: none; transition: background .15s, color .15s, border-color .15s; }
+.whats-btn:hover { background: var(--fg); border-color: var(--fg); color: var(--bg); }
 #theme-btn { order: 3; }
 #anim-btn { order: 4; }
 .icon-btn { width: 40px; height: 40px; display: inline-grid; place-items: center; border: 1.5px solid var(--edge); background: transparent; color: var(--fg); transition: background .15s; }
@@ -80,9 +82,15 @@ button { cursor: pointer; }
 .icon-btn[aria-pressed="true"] .ico-pause, .icon-btn:not([aria-pressed="true"]) .ico-play { display: none; }
 .menu-btn { order: 5; display: none; height: 40px; padding: 0 14px; border: 1.5px solid var(--edge); background: transparent; font-family: var(--font-mono); font-size: .9375rem; }
 
+/* sem espaço para o texto, fica só o ícone do WhatsApp */
+@media (max-width: 1119px) {
+  .whats-btn { padding: 0; }
+  .whats-label { display: none; }
+}
+@media (max-width: 349px) { .brand-name { display: none; } }
 @media (max-width: 959px) {
   .header-row { position: relative; }
-  #theme-btn { margin-left: auto; }
+  .whats-btn { margin-left: auto; }
   .menu-btn { display: inline-block; }
   .panel { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; gap: 16px; padding: 16px var(--gutter) 24px; background: var(--bg); border-bottom: 1px solid var(--line); }
   .panel.open { display: flex; }

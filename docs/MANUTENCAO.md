@@ -59,6 +59,8 @@ Ele abre o WhatsApp com a mensagem pronta (`buy.msg` no `i18n.js`), o nome do pr
 site já na aba certa. O número fica em `WHATSAPP`, em `assets/js/main.js`, só com dígitos (55 + DDD + número). Sem número, ou sem
 JavaScript, o botão leva ao formulário. Não há preço nem pagamento no site.
 
+O botão de WhatsApp do topo (`#whats-btn`) usa o mesmo número, com a mensagem `whats.msg` do `i18n.js`.
+
 ## Formulário (Formspree)
 
 O endereço do formulário (`https://formspree.io/f/moejlkky`) já está em `FORM_ENDPOINT`, em `assets/js/main.js`, e o domínio

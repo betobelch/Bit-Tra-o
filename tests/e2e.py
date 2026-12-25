@@ -314,11 +314,19 @@ async def main():
             return True
         check('buy: one button in every project card', await pb.evaluate("[...document.querySelectorAll('.case')].every(c=>c.querySelectorAll('[data-buy]').length===1)"))
         check('buy: WhatsApp message has the project name and link', await msgs('Olá! Quero comprar um projeto como este: '))
+        async def topo(): return parse_qs(urlsplit(await pb.get_attribute('#whats-btn','href')).query)['text'][0]
+        check('whats: header message in PT', (await topo()).startswith('Olá! Vim pelo site Bit & Traço'))
+        async with cb.expect_page() as nova: await pb.click('#whats-btn')
+        check('whats: header button opens WhatsApp in a new tab', (await nova.value).url.startswith('https://wa.me/5500000000000?text='))
+        for w in (320,360,390,768,960,1120,1280):
+            await pb.set_viewport_size({'width':w,'height':900})
+            check(f'whats: visible and header fits at {w}px', await pb.is_visible('#whats-btn') and await pb.evaluate("(()=>{const h=document.querySelector('.header-row'),k=[...h.querySelectorAll('.brand,.nav a,.seg,.whats-btn,.icon-btn,.menu-btn')].filter(e=>e.offsetWidth).map(e=>e.getBoundingClientRect()).sort((a,b)=>a.left-b.left);return h.scrollWidth<=h.clientWidth&&document.documentElement.scrollWidth<=innerWidth&&k.every((r,i)=>!i||r.left>=k[i-1].right-1)})()"))
         await pb.click('#tab-8')
         async with cb.expect_page() as nova: await pb.click('#case-8 [data-buy]')
         check('buy: click opens WhatsApp in a new tab', (await nova.value).url.startswith('https://wa.me/5500000000000?text='))
         await pb.click('[data-lang="en"]')
         check('buy: button and message follow the language', await pb.text_content('#case-8 [data-buy]')=='Buy' and await msgs('Hi! I’d like to buy a project like this one: '))
+        check('whats: header message and label follow the language', (await topo()).startswith('Hi!') and await pb.get_attribute('#whats-btn','aria-label')=='Chat on WhatsApp')
         ok=True
         for cid in ids:
             pl=await cb.new_page(); await pl.goto(URL+'#'+cid); await pl.wait_for_timeout(150)
