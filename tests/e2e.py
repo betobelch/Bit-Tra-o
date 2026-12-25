@@ -143,6 +143,13 @@ async def main():
         raw=await pg.evaluate("[...document.querySelectorAll('.case [data-i18n]')].filter(e=>e.textContent===e.getAttribute('data-i18n')).length")
         check('cases: no raw keys in EN', raw==0)
         await pg.click('[data-lang="pt"]')
+        # ---------- perguntas frequentes e privacidade ----------
+        check('faq: ten questions, answers closed', await pg.evaluate("document.querySelectorAll('.faq-item').length")==10 and not await pg.is_visible('.faq-item p'))
+        await pg.focus('.faq-item summary'); await pg.keyboard.press('Enter')
+        check('faq: keyboard opens the answer', await pg.is_visible('.faq-item p'))
+        check('privacy: notice visible by the form', 'só para responder' in await pg.inner_text('.privacy'))
+        await pg.click('.privacy summary')
+        check('privacy: details open and name the form service', 'Formspree' in await pg.inner_text('.privacy'))
         # ---------- form ----------
         await pg.evaluate("document.getElementById('contato').scrollIntoView()")
         await pg.click('#submit-btn'); await pg.wait_for_timeout(200)
@@ -313,7 +320,10 @@ async def main():
                 if u.netloc+u.path!='wa.me/5500000000000' or parse_qs(u.query)['text']!=[f'{inicio}{nome}\nhttps://any.bittracos.workers.dev/#{cid}']: return False
             return True
         check('buy: one button in every project card', await pb.evaluate("[...document.querySelectorAll('.case')].every(c=>c.querySelectorAll('[data-buy]').length===1)"))
-        check('buy: WhatsApp message has the project name and link', await msgs('Olá! Quero comprar um projeto como este: '))
+        planos=await pb.evaluate("[...document.querySelectorAll('.plan')].map(p=>[p.querySelector('h3').textContent,p.querySelector('strong').textContent,p.querySelector('.plan-time').textContent,new URL(p.querySelector('a').href).searchParams.get('text')])")
+        check('prices: three plans with price, time and WhatsApp message', [p[:3] for p in planos]==[['Site simples','R$ 450','Pronto em 3 a 5 dias úteis'],['Loja virtual','R$ 1.250','Pronta em 7 a 14 dias úteis'],['Sistema','R$ 2.100','Pronto em 15 a 20 dias úteis']] and all(p[3].endswith('quero um orçamento: '+p[0]) for p in planos), planos)
+        check('buy: label says site or system by group', await pb.evaluate("[...document.querySelectorAll('[data-buy]')].every(a=>a.textContent===(a.closest('#projetos-sites')?'Quero um site assim':'Quero um sistema assim'))"))
+        check('buy: WhatsApp message has the project name and link', await msgs('Olá! Quero um projeto como este: '))
         async def topo(): return parse_qs(urlsplit(await pb.get_attribute('#whats-btn','href')).query)['text'][0]
         check('whats: header message in PT', (await topo()).startswith('Olá! Vim pelo site Bit & Traço'))
         async with cb.expect_page() as nova: await pb.click('#whats-btn')
@@ -325,7 +335,7 @@ async def main():
         async with cb.expect_page() as nova: await pb.click('#case-8 [data-buy]')
         check('buy: click opens WhatsApp in a new tab', (await nova.value).url.startswith('https://wa.me/5500000000000?text='))
         await pb.click('[data-lang="en"]')
-        check('buy: button and message follow the language', await pb.text_content('#case-8 [data-buy]')=='Buy' and await msgs('Hi! I’d like to buy a project like this one: '))
+        check('buy: button and message follow the language', await pb.text_content('#case-8 [data-buy]')=='I want a system like this' and await msgs('Hi! I’d like a project like this one: '))
         check('whats: header message and label follow the language', (await topo()).startswith('Hi!') and await pb.get_attribute('#whats-btn','aria-label')=='Chat on WhatsApp')
         ok=True
         for cid in ids:

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formspree.io; form-action 'self'; base-uri 'none'">
   <title data-i18n="meta.title">Bit &amp; Traço — desenvolvimento web e software</title>
-  <meta name="description" content="Roberto, desenvolvedor web e de software. Sites e sistemas do primeiro rascunho ao ar, para clientes no Brasil e no exterior." data-i18n-attr="content:meta.desc">
+  <meta name="description" content="Roberto Belchior, desenvolvedor web em São Paulo. Sites a partir de R$ 450, lojas virtuais e sistemas, do primeiro rascunho ao ar." data-i18n-attr="content:meta.desc">
   <meta name="color-scheme" content="dark light">
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -16,7 +16,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Bit &amp; Traço">
   <meta property="og:title" content="Bit &amp; Traço — desenvolvimento web e software">
-  <meta property="og:description" content="Roberto, desenvolvedor web e de software. Sites e sistemas do primeiro rascunho ao ar, para clientes no Brasil e no exterior.">
+  <meta property="og:description" content="Roberto Belchior, desenvolvedor web em São Paulo. Sites a partir de R$ 450, lojas virtuais e sistemas, do primeiro rascunho ao ar.">
   <meta property="og:url" content="https://any.bittracos.workers.dev/">
   <meta property="og:image" content="https://any.bittracos.workers.dev/assets/img/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -47,6 +47,7 @@
         <nav id="nav" class="nav" aria-label="Principal" data-i18n-attr="aria-label:nav.aria">
           <a href="#servicos" data-i18n="nav.services">Serviços</a>
           <a href="#cases" data-i18n="nav.cases">Projetos</a>
+          <a href="#precos" data-i18n="nav.prices">Preços</a>
           <a href="#sobre" data-i18n="nav.about">Sobre mim</a>
           <a href="#processo" data-i18n="nav.process">Processo</a>
           <a href="#contato" data-i18n="nav.contact">Contato</a>
@@ -88,7 +89,7 @@
     <section id="inicio" class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-inner">
         <h1 id="hero-title" data-i18n="hero.title">Sites desenhados e programados pela mesma pessoa.</h1>
-        <p class="lead" data-i18n="hero.lead">Sou o Roberto, desenvolvedor web e de software. Você conversa direto com quem faz, do primeiro rascunho ao projeto no ar.</p>
+        <p class="lead" data-i18n="hero.lead">Sou o Roberto, desenvolvedor web e de software. Crio o site, a loja ou o sistema do seu negócio, e você conversa direto com quem faz, do primeiro rascunho ao projeto no ar.</p>
         <div class="actions">
           <a class="btn btn-primary" href="#cases" data-i18n="hero.cta1">Ver projetos</a>
           <a class="btn" href="#contato" data-i18n="hero.cta2">Falar comigo</a>
@@ -117,12 +118,12 @@
           </li>
           <li class="service">
             <h3 data-i18n="svc3.t">Identidade visual e interfaces</h3>
-            <p data-i18n="svc3.d">Cores, tipografia e telas desenhadas no Figma, com um design system pronto para o código.</p>
+            <p data-i18n="svc3.d">Cores, letras e telas pensadas para a sua marca, reunidas num guia pronto para virar site.</p>
             <ul class="tags mono"><li data-i18n="tag.design">design</li></ul>
           </li>
           <li class="service">
             <h3 data-i18n="svc4.t">Revisão e segurança de código</h3>
-            <p data-i18n="svc4.d">Leio o código que você já tem, aponto falhas como SQL Injection e XSS e entrego a correção testada.</p>
+            <p data-i18n="svc4.d">Leio o código que você já tem, encontro falhas que facilitariam uma invasão e entrego a correção testada.</p>
             <ul class="tags mono"><li data-i18n="tag.security">segurança</li><li data-i18n="tag.tests">testes</li></ul>
           </li>
         </ul>
@@ -133,12 +134,12 @@
       <div class="wrap">
         <div class="section-head">
           <h2 id="cases-title" class="section-title" data-i18n="cases.title">Projetos</h2>
-          <p class="section-lead" data-i18n="cases.lead">Alguns projetos que mostram como penso e trabalho.</p>
+          <p class="section-lead" data-i18n="cases.lead">Abra, clique e use: a maioria tem uma versão que funciona no navegador ou o código no GitHub.</p>
         </div>
 
         <div class="case-group" id="projetos-sistemas">
           <h3 class="group-title" id="grupo-sistemas" data-i18n="cases.sistemas">Sistemas próprios</h3>
-          <p class="group-lead" data-i18n="cases.sistemas.lead">Ferramentas, plataformas e aplicativos que criei.</p>
+          <p class="group-lead" data-i18n="cases.sistemas.lead">Seis ferramentas, plataformas e aplicativos que criei. Escolha nas abas.</p>
         <div class="showcase">
           <div class="tabs" role="tablist" aria-labelledby="grupo-sistemas" hidden></div>
         <article class="case" id="case-8">
@@ -181,8 +182,8 @@
           <div class="case-body">
             <h4>Lia 2.0</h4>
             <p class="case-kind mono" data-i18n="case8.kind">Assistente virtual de atendimento com IA</p>
-            <p data-i18n="case8.d">Atende clientes em conversas que simulam o WhatsApp. Na versão 2.0, ela consulta a agenda de um estúdio de beleza fictício, marca, remarca e cancela horários, respeita o prazo de 24 horas e passa a conversa para a equipe quando precisa. Também junta mensagens seguidas numa resposta só, lembra de conversas anteriores e apaga dados sensíveis antes de enviar à IA. Feita para responder com a API do Claude; as capturas são do modo de demonstração sem IA.</p>
-            <div class="case-links"><a class="btn btn-small btn-primary" href="#contato" data-buy data-i18n="link.buy">Comprar</a><a class="btn btn-small" href="https://github.com/betobelch/lia-atendimento" target="_blank" rel="noopener noreferrer" data-i18n="link.github">Código no GitHub ↗</a></div>
+            <p data-i18n="case8.d">Atende clientes em conversas que simulam o WhatsApp: consulta a agenda de um estúdio de beleza fictício, marca, remarca e cancela horários, e chama a equipe quando precisa. As capturas mostram o modo de demonstração, sem IA.</p>
+            <div class="case-links"><a class="btn btn-small btn-primary" href="#contato" data-buy data-i18n="link.buySys">Quero um sistema assim</a><a class="btn btn-small" href="https://github.com/betobelch/lia-atendimento" target="_blank" rel="noopener noreferrer" data-i18n="link.github">Código no GitHub ↗</a></div>
             <ul class="tags mono"><li class="tag-own" data-i18n="tag.fictional">marca fictícia</li><li data-i18n="tag.ai">IA</li><li>Claude API</li><li>Node.js</li></ul>
           </div>
           </div>
@@ -222,8 +223,8 @@
           <div class="case-body">
             <h4 data-i18n="case2.t">Auditor de sites</h4>
             <p class="case-kind mono" data-i18n="case2.kind">Ferramenta de diagnóstico para pequenos negócios</p>
-            <p data-i18n="case2.d">Analisa uma página e dá nota para Google e meta tags, SEO local, acessibilidade e velocidade. Explica em linguagem simples como resolver cada problema, mostra quantos pontos cada correção soma e gera um relatório pronto para enviar ao cliente. Na imagem, o relatório deste próprio site.</p>
-            <div class="case-links"><a class="btn btn-small btn-primary" href="#contato" data-buy data-i18n="link.buy">Comprar</a></div>
+            <p data-i18n="case2.d">Analisa uma página e dá nota para presença no Google, acessibilidade e velocidade. Explica em linguagem simples como resolver cada problema e gera um relatório pronto para enviar. Na imagem, o relatório deste próprio site.</p>
+            <div class="case-links"><a class="btn btn-small btn-primary" href="#contato" data-buy data-i18n="link.buySys">Quero um sistema assim</a></div>
             <ul class="tags mono"><li data-i18n="tag.tool">ferramenta</li><li>SEO</li><li data-i18n="tag.a11y">acessibilidade</li><li>Node.js</li></ul>
           </div>
           </div>
@@ -268,8 +269,8 @@
           <div class="case-body">
             <h4 data-i18n="case3.t">Plataforma de cursos</h4>
             <p class="case-kind mono" data-i18n="case3.kind">Piloto de EAD: protótipo e tema WordPress</p>
-            <p data-i18n="case3.d">Modelo navegável de uma plataforma de cursos online, feito para aprovação: página inicial, curso, matrícula, painel do aluno e aula, com o progresso mudando em todas as telas. A mesma interface virou um tema para WordPress com Tutor LMS, testado no computador, no tablet e no celular. Nome, cursos e alunos são provisórios ou fictícios.</p>
-            <div class="case-links"><a class="btn btn-small btn-primary" href="#contato" data-buy data-i18n="link.buy">Comprar</a><a class="btn btn-small" href="demos/plataforma-de-cursos/" data-i18n="link.demo">Ver demo</a></div>
+            <p data-i18n="case3.d">Modelo navegável de uma plataforma de cursos online, com matrícula, aulas e painel do aluno que acompanha o progresso. Também virou um tema para WordPress. Nome, cursos e alunos são provisórios ou fictícios.</p>
+            <div class="case-links"><a class="btn btn-small btn-primary" href="#contato" data-buy data-i18n="link.buySys">Quero um sistema assim</a><a class="btn btn-small" href="demos/plataforma-de-cursos/" data-i18n="link.demo">Ver demo</a></div>
             <ul class="tags mono"><li class="tag-own" data-i18n="tag.sample">dados fictícios</li><li data-i18n="tag.design">design</li><li data-i18n="tag.frontend">front-end</li><li>WordPress</li></ul>
           </div>
           </div>
@@ -309,8 +310,8 @@
           <div class="case-body">
             <h4>Farol</h4>
             <p class="case-kind mono" data-i18n="case4.kind">App para Windows que acompanha o Claude Code</p>
-            <p data-i18n="case4.d">Uma ilha no topo da tela mostra, ao vivo, o que o agente de programação está fazendo e deixa aprovar pedidos de permissão sem voltar ao terminal. Também controla a música do Windows e tem assistente, cronômetro de foco, histórico do que foi copiado e notas. Por ser um app de computador, não há demo no navegador: o código e o instalador estão no GitHub.</p>
-            <div class="case-links"><a class="btn btn-small btn-primary" href="#contato" data-buy data-i18n="link.buy">Comprar</a><a class="btn btn-small" href="https://github.com/betobelch/Farol" target="_blank" rel="noopener noreferrer" data-i18n="link.github">Código no GitHub ↗</a></div>
+            <p data-i18n="case4.d">Mostra no topo da tela, ao vivo, o que o assistente de programação está fazendo. Também controla a música, marca o tempo de foco e guarda notas. É um app de computador: o instalador está no GitHub.</p>
+            <div class="case-links"><a class="btn btn-small btn-primary" href="#contato" data-buy data-i18n="link.buySys">Quero um sistema assim</a><a class="btn btn-small" href="https://github.com/betobelch/Farol" target="_blank" rel="noopener noreferrer" data-i18n="link.github">Código no GitHub ↗</a></div>
             <ul class="tags mono"><li data-i18n="tag.desktop">app desktop</li><li>Electron</li><li>Node.js</li></ul>
           </div>
           </div>
@@ -355,8 +356,8 @@
           <div class="case-body">
             <h4 data-i18n="case10.t">Coleta</h4>
             <p class="case-kind mono" data-i18n="case10.kind">SaaS para escritórios de contabilidade · em construção</p>
-            <p data-i18n="case10.d">Sistema para o escritório de contabilidade pedir, receber e organizar os documentos do mês de cada cliente, sem cobrar um por um no WhatsApp. Está sendo construído em nove etapas; a primeira, pronta, é o sistema de design “escritório de papel”: cores, tipografia e espaço em tokens, tema claro e escuro, e a referência de componentes, com o mapa de pendências, carimbos de situação, abas de pasta, tabela livro-razão e a área do cliente pensada para o celular. O contraste de todas as cores é conferido por teste (WCAG AA). Escritórios e clientes são fictícios.</p>
-            <div class="case-links"><a class="btn btn-small btn-primary" href="#contato" data-buy data-i18n="link.buy">Comprar</a><a class="btn btn-small" href="demos/coleta/referencia/" data-i18n="link.demo">Ver demo</a><a class="btn btn-small" href="https://github.com/betobelch/coleta" target="_blank" rel="noopener noreferrer" data-i18n="link.github">Código no GitHub ↗</a></div>
+            <p data-i18n="case10.d">Ajuda o escritório de contabilidade a pedir, receber e organizar os documentos de cada cliente, sem cobrar um por um no WhatsApp. Está em construção: a primeira de nove etapas, o visual do sistema, está pronta. Escritórios e clientes são fictícios.</p>
+            <div class="case-links"><a class="btn btn-small btn-primary" href="#contato" data-buy data-i18n="link.buySys">Quero um sistema assim</a><a class="btn btn-small" href="demos/coleta/referencia/" data-i18n="link.demo">Ver demo</a><a class="btn btn-small" href="https://github.com/betobelch/coleta" target="_blank" rel="noopener noreferrer" data-i18n="link.github">Código no GitHub ↗</a></div>
             <ul class="tags mono"><li class="tag-own" data-i18n="tag.sample">dados fictícios</li><li data-i18n="tag.design">design</li><li data-i18n="tag.a11y">acessibilidade</li><li>Next.js</li><li>TypeScript</li></ul>
           </div>
           </div>
@@ -406,8 +407,8 @@
           <div class="case-body">
             <h4 data-i18n="case11.t">Aprova</h4>
             <p class="case-kind mono" data-i18n="case11.kind">SaaS de revisão e aprovação de layouts</p>
-            <p data-i18n="case11.d">Sistema para designers e agências enviarem layouts por link e receberem os comentários no ponto exato da imagem, sem o cliente criar conta. Cada envio vira uma versão, com comparação entre elas. Ao aprovar, a versão trava e um comprovante em PDF registra quem aprovou, quando e qual arquivo. Tem painel em tempo real, avisos por e-mail, planos com limites e isolamento entre estúdios conferido por testes. A demo abre a tela de revisão como cliente: comente, peça ajustes ou aprove. Nada sai do seu navegador. O sistema completo, com banco e fila, está no GitHub. Estúdio, clientes e layouts são fictícios.</p>
-            <div class="case-links"><a class="btn btn-small btn-primary" href="#contato" data-buy data-i18n="link.buy">Comprar</a><a class="btn btn-small" href="demos/aprova/" data-i18n="link.demo">Ver demo</a><a class="btn btn-small" href="https://github.com/betobelch/aprova" target="_blank" rel="noopener noreferrer" data-i18n="link.github">Código no GitHub ↗</a></div>
+            <p data-i18n="case11.d">O designer envia o layout por link, e o cliente comenta no ponto exato da imagem, sem criar conta. Ao aprovar, a versão trava e um comprovante em PDF registra quem aprovou e quando. Na demo, você é o cliente: comente, peça ajustes ou aprove. Os dados são fictícios.</p>
+            <div class="case-links"><a class="btn btn-small btn-primary" href="#contato" data-buy data-i18n="link.buySys">Quero um sistema assim</a><a class="btn btn-small" href="demos/aprova/" data-i18n="link.demo">Ver demo</a><a class="btn btn-small" href="https://github.com/betobelch/aprova" target="_blank" rel="noopener noreferrer" data-i18n="link.github">Código no GitHub ↗</a></div>
             <ul class="tags mono"><li class="tag-own" data-i18n="tag.sample">dados fictícios</li><li data-i18n="tag.design">design</li><li>Next.js</li><li>TypeScript</li><li>PostgreSQL</li></ul>
           </div>
           </div>
@@ -416,7 +417,7 @@
         </div>
         <div class="case-group" id="projetos-sites">
           <h3 class="group-title" id="grupo-sites" data-i18n="cases.sites">Sites</h3>
-          <p class="group-lead" data-i18n="cases.sites.lead">Sites e landing pages para negócios.</p>
+          <p class="group-lead" data-i18n="cases.sites.lead">Nove sites e landing pages para negócios. Escolha nas abas.</p>
         <div class="showcase">
           <div class="tabs" role="tablist" aria-labelledby="grupo-sites" hidden></div>
         <article class="case" id="case-12">
@@ -464,8 +465,8 @@
           <div class="case-body">
             <h4>Olmira</h4>
             <p class="case-kind mono" data-i18n="case12.kind">Loja virtual de cosméticos</p>
-            <p data-i18n="case12.d">Loja virtual completa para uma marca de cosméticos fictícia: a tampa do pote gira e se afasta com a rolagem, a vitrine tem filtros e busca, e a sacola calcula frete e cupom até um checkout simulado, que não pede dados de cartão. Os seis produtos foram modelados em 3D para o projeto. Preços e avaliações são exemplos.</p>
-            <div class="case-links"><a class="btn btn-small btn-primary" href="#contato" data-buy data-i18n="link.buy">Comprar</a><a class="btn btn-small" href="https://olmira.bittracos.workers.dev/" target="_blank" rel="noopener noreferrer" data-i18n="link.site">Ver o site ↗</a><a class="btn btn-small" href="https://github.com/betobelch/olmira" target="_blank" rel="noopener noreferrer" data-i18n="link.github">Código no GitHub ↗</a></div>
+            <p data-i18n="case12.d">Loja virtual completa: a tampa do pote gira com a rolagem, a vitrine tem filtros e busca, e a sacola calcula frete e cupom até um checkout simulado. Os seis produtos foram modelados em 3D para o projeto. Preços e avaliações são exemplos.</p>
+            <div class="case-links"><a class="btn btn-small btn-primary" href="#contato" data-buy data-i18n="link.buy">Quero um site assim</a><a class="btn btn-small" href="https://olmira.bittracos.workers.dev/" target="_blank" rel="noopener noreferrer" data-i18n="link.site">Ver o site ↗</a><a class="btn btn-small" href="https://github.com/betobelch/olmira" target="_blank" rel="noopener noreferrer" data-i18n="link.github">Código no GitHub ↗</a></div>
             <ul class="tags mono"><li class="tag-own" data-i18n="tag.fictional">marca fictícia</li><li data-i18n="tag.design">design</li><li data-i18n="tag.frontend">front-end</li><li data-i18n="tag.a11y">acessibilidade</li></ul>
           </div>
           </div>
@@ -515,8 +516,8 @@
           <div class="case-body">
             <h4>Prumo e Cota</h4>
             <p class="case-kind mono" data-i18n="case13.kind">Site com simulador para empresa de reformas</p>
-            <p data-i18n="case13.d">Site de uma empresa de reformas fictícia em Porto Alegre. Um simulador de cinco perguntas devolve faixa de preço e prazo, e o resumo segue pelo formulário ou pelo WhatsApp. Tem páginas de serviço com o que está incluso, oito obras com filtro e uma comparação deslizante de antes e depois. Obras e preços são exemplos.</p>
-            <div class="case-links"><a class="btn btn-small btn-primary" href="#contato" data-buy data-i18n="link.buy">Comprar</a><a class="btn btn-small" href="https://prumo-e-cota.bittracos.workers.dev/" target="_blank" rel="noopener noreferrer" data-i18n="link.site">Ver o site ↗</a><a class="btn btn-small" href="https://github.com/betobelch/prumo-e-cota" target="_blank" rel="noopener noreferrer" data-i18n="link.github">Código no GitHub ↗</a></div>
+            <p data-i18n="case13.d">O visitante responde cinco perguntas e recebe uma faixa de preço e prazo para a reforma, que pode enviar pelo formulário ou pelo WhatsApp. Tem também oito obras com filtro e comparação de antes e depois. Obras e preços são exemplos.</p>
+            <div class="case-links"><a class="btn btn-small btn-primary" href="#contato" data-buy data-i18n="link.buy">Quero um site assim</a><a class="btn btn-small" href="https://prumo-e-cota.bittracos.workers.dev/" target="_blank" rel="noopener noreferrer" data-i18n="link.site">Ver o site ↗</a><a class="btn btn-small" href="https://github.com/betobelch/prumo-e-cota" target="_blank" rel="noopener noreferrer" data-i18n="link.github">Código no GitHub ↗</a></div>
             <ul class="tags mono"><li class="tag-own" data-i18n="tag.fictional">marca fictícia</li><li data-i18n="tag.design">design</li><li data-i18n="tag.frontend">front-end</li><li data-i18n="tag.a11y">acessibilidade</li></ul>
           </div>
           </div>
@@ -561,8 +562,8 @@
           <div class="case-body">
             <h4 data-i18n="case1.t">Modelo de site</h4>
             <p class="case-kind mono" data-i18n="case1.kind">Sites para comércio de bairro</p>
-            <p data-i18n="case1.d">Um único arquivo de configuração vira um site completo: cardápio com pedido pelo WhatsApp, horários com aviso de aberto ou fechado, perguntas, mapa e a imagem que aparece quando o link é compartilhado. As duas demos abaixo saíram do mesmo modelo: a padaria Sol da Vila e a oficina de bicicletas Roda Livre.</p>
-            <div class="case-links"><a class="btn btn-small btn-primary" href="#contato" data-buy data-i18n="link.buy">Comprar</a><a class="btn btn-small" href="demos/sol-da-vila/">Demo: Sol da Vila</a><a class="btn btn-small" href="demos/roda-livre/">Demo: Roda Livre</a></div>
+            <p data-i18n="case1.d">Um mesmo modelo vira o site de negócios diferentes, com cardápio, pedido pelo WhatsApp, horários, mapa e perguntas frequentes. Veja dois exemplos: a padaria Sol da Vila e a oficina de bicicletas Roda Livre.</p>
+            <div class="case-links"><a class="btn btn-small btn-primary" href="#contato" data-buy data-i18n="link.buy">Quero um site assim</a><a class="btn btn-small" href="demos/sol-da-vila/">Demo: Sol da Vila</a><a class="btn btn-small" href="demos/roda-livre/">Demo: Roda Livre</a></div>
             <ul class="tags mono"><li class="tag-own" data-i18n="tag.fictional">marca fictícia</li><li data-i18n="tag.design">design</li><li data-i18n="tag.frontend">front-end</li><li>Node.js</li></ul>
           </div>
           </div>
@@ -577,8 +578,8 @@
           <div class="case-body">
             <h4>Yakisoba Lucky</h4>
             <p class="case-kind mono" data-i18n="case5.kind">Protótipo de site para restaurante</p>
-            <p data-i18n="case5.d">Sete páginas: home, cardápio, produto, carrinho, checkout, confirmação e a página do design system.</p>
-            <div class="case-links"><a class="btn btn-small btn-primary" href="#contato" data-buy data-i18n="link.buy">Comprar</a></div>
+            <p data-i18n="case5.d">Caminho completo do pedido, em sete páginas: início, cardápio, produto, carrinho, pagamento, confirmação e um guia do visual.</p>
+            <div class="case-links"><a class="btn btn-small btn-primary" href="#contato" data-buy data-i18n="link.buy">Quero um site assim</a></div>
             <ul class="tags mono"><li class="tag-own" data-i18n="tag.fictional">marca fictícia</li><li data-i18n="tag.design">design</li><li data-i18n="tag.frontend">front-end</li></ul>
           </div>
           </div>
@@ -593,8 +594,8 @@
           <div class="case-body">
             <h4>Feirinha</h4>
             <p class="case-kind mono" data-i18n="case6.kind">Landing page de app de feiras livres</p>
-            <p data-i18n="case6.d">Página de um app fictício para achar feiras livres: o que está aberto agora, a agenda da semana por dia, o aviso de xepa e uma lista de espera por e-mail. Feiras e horários são dados de exemplo.</p>
-            <div class="case-links"><a class="btn btn-small btn-primary" href="#contato" data-buy data-i18n="link.buy">Comprar</a></div>
+            <p data-i18n="case6.d">Página de um app para achar feiras livres: o que está aberto agora, a agenda da semana e uma lista de espera por e-mail. Feiras e horários são exemplos.</p>
+            <div class="case-links"><a class="btn btn-small btn-primary" href="#contato" data-buy data-i18n="link.buy">Quero um site assim</a></div>
             <ul class="tags mono"><li class="tag-own" data-i18n="tag.fictional">marca fictícia</li><li data-i18n="tag.design">design</li><li data-i18n="tag.frontend">front-end</li></ul>
           </div>
           </div>
@@ -634,8 +635,8 @@
           <div class="case-body">
             <h4>Barro Vivo</h4>
             <p class="case-kind mono" data-i18n="case7.kind">Landing page de ateliê de cerâmica</p>
-            <p data-i18n="case7.d">Página de um ateliê fictício de cerâmica: aulas de torno e modelagem, as etapas das duas queimas, esmaltes, três planos e perguntas frequentes. Preços e turmas são de exemplo.</p>
-            <div class="case-links"><a class="btn btn-small btn-primary" href="#contato" data-buy data-i18n="link.buy">Comprar</a><a class="btn btn-small" href="demos/barro-vivo/" data-i18n="link.demo">Ver demo</a><a class="btn btn-small" href="https://github.com/betobelch/barro-vivo" target="_blank" rel="noopener noreferrer" data-i18n="link.github">Código no GitHub ↗</a></div>
+            <p data-i18n="case7.d">Página de um ateliê de cerâmica com aulas, etapas da queima, três planos e perguntas frequentes. Preços e turmas são exemplos.</p>
+            <div class="case-links"><a class="btn btn-small btn-primary" href="#contato" data-buy data-i18n="link.buy">Quero um site assim</a><a class="btn btn-small" href="demos/barro-vivo/" data-i18n="link.demo">Ver demo</a><a class="btn btn-small" href="https://github.com/betobelch/barro-vivo" target="_blank" rel="noopener noreferrer" data-i18n="link.github">Código no GitHub ↗</a></div>
             <ul class="tags mono"><li class="tag-own" data-i18n="tag.fictional">marca fictícia</li><li data-i18n="tag.design">design</li><li data-i18n="tag.frontend">front-end</li></ul>
           </div>
           </div>
@@ -685,8 +686,8 @@
           <div class="case-body">
             <h4 data-i18n="case9.t">Agendamento</h4>
             <p class="case-kind mono" data-i18n="case9.kind">Landing page com agenda para negócios de serviços</p>
-            <p data-i18n="case9.d">Protótipo para apresentar a salões, estúdios e clínicas: o cliente escolhe o serviço, vê só os dias e horários livres, preenche os dados com validação na hora e recebe a confirmação com um arquivo para o calendário. Os horários saem do expediente, das pausas, da duração de cada serviço e do intervalo entre atendimentos, tudo num único arquivo de configuração. Tem também uma área administrativa de demonstração. Negócio e dados são fictícios.</p>
-            <div class="case-links"><a class="btn btn-small btn-primary" href="#contato" data-buy data-i18n="link.buy">Comprar</a><a class="btn btn-small" href="demos/agendamento/" data-i18n="link.demo">Ver demo</a><a class="btn btn-small" href="https://github.com/betobelch/agendamento-demo" target="_blank" rel="noopener noreferrer" data-i18n="link.github">Código no GitHub ↗</a></div>
+            <p data-i18n="case9.d">Para salões, estúdios e clínicas: o cliente escolhe o serviço, vê só os horários livres e recebe a confirmação com um arquivo para o calendário. O negócio acompanha os pedidos numa área administrativa de demonstração. Os dados são fictícios.</p>
+            <div class="case-links"><a class="btn btn-small btn-primary" href="#contato" data-buy data-i18n="link.buy">Quero um site assim</a><a class="btn btn-small" href="demos/agendamento/" data-i18n="link.demo">Ver demo</a><a class="btn btn-small" href="https://github.com/betobelch/agendamento-demo" target="_blank" rel="noopener noreferrer" data-i18n="link.github">Código no GitHub ↗</a></div>
             <ul class="tags mono"><li class="tag-own" data-i18n="tag.fictional">marca fictícia</li><li data-i18n="tag.design">design</li><li data-i18n="tag.frontend">front-end</li><li data-i18n="tag.a11y">acessibilidade</li></ul>
           </div>
           </div>
@@ -736,8 +737,8 @@
           <div class="case-body">
             <h4>Pousada Vento Leste</h4>
             <p class="case-kind mono" data-i18n="case14.kind">Site de pousada com pedido de reserva</p>
-            <p data-i18n="case14.d">Site de uma pousada fictícia em Itacaré, preparado para aparecer nas buscas do Google e nas respostas de assistentes de IA. Tem suítes com preço, pedido de reserva com estimativa na hora e guia de viagem com três artigos. O painel “Bastidores do SEO” mostra os dados que os buscadores leem em cada página.</p>
-            <div class="case-links"><a class="btn btn-small btn-primary" href="#contato" data-buy data-i18n="link.buy">Comprar</a><a class="btn btn-small" href="https://pousada-vento-leste.bittracos.workers.dev/" target="_blank" rel="noopener noreferrer" data-i18n="link.site">Ver o site ↗</a></div>
+            <p data-i18n="case14.d">Suítes com preço, pedido de reserva com estimativa na hora e guia de viagem, num site preparado para o Google e os assistentes de IA. Um painel mostra o que os buscadores leem em cada página. A pousada é fictícia.</p>
+            <div class="case-links"><a class="btn btn-small btn-primary" href="#contato" data-buy data-i18n="link.buy">Quero um site assim</a><a class="btn btn-small" href="https://pousada-vento-leste.bittracos.workers.dev/" target="_blank" rel="noopener noreferrer" data-i18n="link.site">Ver o site ↗</a></div>
             <ul class="tags mono"><li class="tag-own" data-i18n="tag.fictional">marca fictícia</li><li data-i18n="tag.design">design</li><li data-i18n="tag.frontend">front-end</li><li>SEO</li></ul>
           </div>
           </div>
@@ -787,8 +788,8 @@
           <div class="case-body">
             <h4>Varanda Consultoria</h4>
             <p class="case-kind mono" data-i18n="case15.kind">Site de consultoria com página de evento</p>
-            <p data-i18n="case15.d">Site de uma consultoria hoteleira fictícia, com páginas de serviço, perguntas frequentes e um evento com inscrição. Os textos e os dados da empresa são organizados para o Google e os assistentes de IA, e cada inscrição registra de qual divulgação a pessoa veio. O que está por trás aparece no painel “Bastidores do SEO”.</p>
-            <div class="case-links"><a class="btn btn-small btn-primary" href="#contato" data-buy data-i18n="link.buy">Comprar</a><a class="btn btn-small" href="https://varanda-consultoria.bittracos.workers.dev/" target="_blank" rel="noopener noreferrer" data-i18n="link.site">Ver o site ↗</a></div>
+            <p data-i18n="case15.d">Apresenta os serviços de uma consultoria hoteleira e recebe inscrições para um evento, registrando de qual divulgação cada pessoa veio. Preparado para o Google e os assistentes de IA. A empresa é fictícia.</p>
+            <div class="case-links"><a class="btn btn-small btn-primary" href="#contato" data-buy data-i18n="link.buy">Quero um site assim</a><a class="btn btn-small" href="https://varanda-consultoria.bittracos.workers.dev/" target="_blank" rel="noopener noreferrer" data-i18n="link.site">Ver o site ↗</a></div>
             <ul class="tags mono"><li class="tag-own" data-i18n="tag.fictional">marca fictícia</li><li data-i18n="tag.design">design</li><li data-i18n="tag.frontend">front-end</li><li>SEO</li></ul>
           </div>
           </div>
@@ -798,17 +799,62 @@
       </div>
     </section>
 
+    <section id="precos" class="section" aria-labelledby="precos-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="precos-title" class="section-title" data-i18n="price.title">Preços e prazos</h2>
+          <p class="section-lead" data-i18n="price.lead">Valores de partida. O preço final depende do que o seu projeto precisa, e você o recebe antes de decidir.</p>
+        </div>
+        <ul class="plans">
+          <li class="plan">
+            <h3 data-i18n="plan1.t">Site simples</h3>
+            <p class="plan-price"><span class="mono" data-i18n="price.from">a partir de</span> <strong data-i18n="plan1.v">R$ 450</strong></p>
+            <p class="plan-time" data-i18n="plan1.p">Pronto em 3 a 5 dias úteis</p>
+            <p data-i18n="plan1.d">Para apresentar o seu negócio ou o seu trabalho e receber contatos.</p>
+            <a class="btn" href="#contato" data-plan data-i18n="price.cta">Pedir orçamento</a>
+          </li>
+          <li class="plan">
+            <h3 data-i18n="plan2.t">Loja virtual</h3>
+            <p class="plan-price"><span class="mono" data-i18n="price.from">a partir de</span> <strong data-i18n="plan2.v">R$ 1.250</strong></p>
+            <p class="plan-time" data-i18n="plan2.p">Pronta em 7 a 14 dias úteis</p>
+            <p data-i18n="plan2.d">Para mostrar os seus produtos e receber pedidos pela internet.</p>
+            <a class="btn" href="#contato" data-plan data-i18n="price.cta">Pedir orçamento</a>
+          </li>
+          <li class="plan">
+            <h3 data-i18n="plan3.t">Sistema</h3>
+            <p class="plan-price"><span class="mono" data-i18n="price.from">a partir de</span> <strong data-i18n="plan3.v">R$ 2.100</strong></p>
+            <p class="plan-time" data-i18n="plan3.p">Pronto em 15 a 20 dias úteis</p>
+            <p data-i18n="plan3.d">Para organizar a rotina do negócio, como agenda, atendimento ou documentos.</p>
+            <a class="btn" href="#contato" data-plan data-i18n="price.cta">Pedir orçamento</a>
+          </li>
+        </ul>
+        <div class="included">
+          <h3 data-i18n="inc.title">Em todos os projetos</h3>
+          <ul>
+            <li data-i18n="inc1">Você aprova as telas antes de eu programar.</li>
+            <li data-i18n="inc2">Testado no celular e no computador.</li>
+            <li data-i18n="inc3">Suporte por 30 dias depois da entrega.</li>
+            <li data-i18n="inc4">Pagamento em duas partes: 30% na apresentação do projeto e 70% na entrega final.</li>
+            <li data-i18n="inc5">Duas rodadas de alterações inclusas. As demais são cobradas à parte.</li>
+            <li data-i18n="inc6">Hospedagem e domínio não estão no valor inicial: entram no orçamento, se você quiser, ou são pagos à parte.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <section id="sobre" class="section" aria-labelledby="sobre-title">
       <div class="wrap split">
         <div>
           <h2 id="sobre-title" class="section-title" data-i18n="about.title">Sobre mim</h2>
-          <p class="section-lead" data-i18n="about.lead">Atendo clientes no Brasil e no exterior, em português e em inglês.</p>
+          <p class="section-lead" data-i18n="about.lead">De São Paulo, atendo à distância, em português e em inglês.</p>
         </div>
         <article class="person">
-          <div class="avatar" aria-hidden="true">R</div>
-          <h3>Roberto</h3>
+          <img class="avatar" src="assets/img/roberto.webp" width="214" height="214" loading="lazy" decoding="async" alt="Roberto Belchior, de camisa branca, gravata preta e óculos, em uma foto no espelho." data-i18n-attr="alt:about.photo.alt">
+          <h3>Roberto Belchior</h3>
           <p class="role mono" data-i18n="about.roberto.role">Desenvolvedor Web e Software</p>
-          <p data-i18n="about.roberto.d">Desenvolvo sites e software, do primeiro rascunho à publicação, e cuido de desempenho, segurança e testes.</p>
+          <p data-i18n="about.roberto.d">Você fala comigo do primeiro desenho ao site no ar, sem intermediários.</p>
+          <p data-i18n="about.d2">Os 15 projetos desta página são meus, de uma loja com produtos em 3D a uma assistente que marca horários. Abra, teste e veja como trabalho antes de me contratar.</p>
+          <p data-i18n="about.d3">Cuido do que o seu cliente percebe: página que abre rápido, fácil de usar no celular e clara para quem nunca ouviu falar de você.</p>
         </article>
       </div>
     </section>
@@ -843,11 +889,59 @@
       </div>
     </section>
 
+    <section id="duvidas" class="section" aria-labelledby="duvidas-title">
+      <div class="wrap split">
+        <h2 id="duvidas-title" class="section-title" data-i18n="faq.title">Perguntas frequentes</h2>
+        <div class="faq">
+          <details class="faq-item">
+            <summary data-i18n="faq1.q">Quanto custa um site?</summary>
+            <p data-i18n="faq1.a">Um site simples custa a partir de R$ 450, uma loja virtual a partir de R$ 1.250 e um sistema a partir de R$ 2.100. O valor final depende do que o projeto precisa ter, e você o recebe antes de decidir.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq7.q">Quais são as formas de pagamento?</summary>
+            <p data-i18n="faq7.a">Pix, transferência bancária, cartão de débito e cartão de crédito. São 30% na apresentação do projeto e 70% na entrega final.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq8.q">A hospedagem e o domínio estão inclusos?</summary>
+            <p data-i18n="faq8.a">Não estão no valor inicial. Você escolhe: posso incluí-los no projeto, e o valor aumenta, ou você paga à parte. O orçamento mostra quanto fica.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq10.q">Quantas alterações posso pedir?</summary>
+            <p data-i18n="faq10.a">Duas rodadas estão inclusas no preço. Em cada uma, você reúne tudo o que quer mudar e eu ajusto de uma vez. A partir da terceira, a alteração é cobrada à parte.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq2.q">Posso pedir um site parecido com um dos projetos?</summary>
+            <p data-i18n="faq2.a">Pode. Use o botão “Quero um site assim” do projeto: a mensagem já vai com o link dele. O seu é feito com a sua marca, os seus textos e o que o seu negócio precisa.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq3.q">As empresas dos projetos existem?</summary>
+            <p data-i18n="faq3.a">As marcadas como “marca fictícia” foram inventadas para mostrar o que sei fazer. Os sites funcionam de verdade, e você pode abrir e testar os que têm demonstração.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq4.q">Vejo como o site vai ficar antes de ele ser feito?</summary>
+            <p data-i18n="faq4.a">Sim. Primeiro desenho as telas e mostro para você. A programação só começa depois da sua aprovação.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq5.q">O que preciso ter para começar?</summary>
+            <p data-i18n="faq5.a">O objetivo do site, quem são os seus clientes e para quando você precisa. Logotipo, fotos e textos ajudam, se você já tiver.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq6.q">Consigo atualizar o site depois?</summary>
+            <p data-i18n="faq6.a">Sim. Na entrega, mostro como atualizá-lo.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq9.q">E se eu precisar de ajuda depois da entrega?</summary>
+            <p data-i18n="faq9.a">Você tem 30 dias de suporte a partir da entrega.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <section id="contato" class="section" aria-labelledby="contato-title">
       <div class="wrap split">
         <div class="contact-intro">
           <h2 id="contato-title" class="section-title" data-i18n="contact.title">Vamos conversar sobre o seu projeto</h2>
-          <p class="section-lead" data-i18n="contact.lead">Conte o que você precisa e respondo por e-mail.</p>
+          <p class="section-lead" data-i18n="contact.lead">Conte o que você precisa pelo formulário e respondo por e-mail. Se preferir, chame no WhatsApp pelo botão no topo da página.</p>
           <div class="email-box">
             <p class="mono email-label" data-i18n="contact.emailLabel">E-mail</p>
             <p class="email-row">
@@ -883,6 +977,15 @@
             <button type="submit" class="btn btn-primary" id="submit-btn" data-i18n="form.submit">Enviar mensagem</button>
             <p class="status" id="form-status" role="status" aria-live="polite"></p>
           </div>
+          <div class="privacy" id="privacidade">
+            <p data-i18n="priv.short">Uso o seu nome e o seu e-mail só para responder a esta mensagem.</p>
+            <details>
+              <summary data-i18n="priv.q">Como os seus dados são tratados</summary>
+              <p data-i18n="priv.a1">O envio passa pelo Formspree, um serviço de formulários dos Estados Unidos, que me entrega a mensagem. Pelo WhatsApp, valem também as regras do próprio WhatsApp.</p>
+              <p data-i18n="priv.a2">O site conta as visitas e anota o país, o site de onde você veio e as páginas vistas, sem guardar o seu endereço IP. O tema, o idioma e a pausa da animação ficam salvos só no seu navegador.</p>
+              <p data-i18n="priv.a3">Para ver, corrigir ou apagar os seus dados, escreva para bittracos@gmail.com.</p>
+            </details>
+          </div>
         </form>
       </div>
     </section>
@@ -891,7 +994,7 @@
   <footer class="site-footer">
     <div class="wrap footer-row mono">
       <p>© <span id="year">2026</span> Bit &amp; Traço</p>
-      <p data-i18n="footer.credit">Roberto, desenvolvedor web e software</p>
+      <p data-i18n="footer.credit">Roberto Belchior, desenvolvedor web e software</p>
       <p><a href="https://www.instagram.com/bit_tracos/" target="_blank" rel="noopener noreferrer">Instagram @bit_tracos</a></p>
     </div>
   </footer>

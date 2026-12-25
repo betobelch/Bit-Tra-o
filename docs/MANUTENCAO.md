@@ -27,10 +27,10 @@ Tudo abaixo foi proposto como exemplo e precisa da sua aprovação antes de publ
 | Textos em português e inglês | `index.html` (atributos `data-i18n`) e `assets/js/i18n.js` (objeto `EN`) |
 
 Já definidos: nome **Bit & Traço**, formulário no Formspree (`FORM_ENDPOINT` em `assets/js/main.js`), e-mail **bittracos@gmail.com** (`index.html`, `id="email-addr"`),
-Instagram **@bit_tracos** (contato e rodapé) e a inicial **R** no lugar de foto (`#sobre`).
+Instagram **@bit_tracos** (contato e rodapé) e a foto `assets/img/roberto.webp` (`#sobre`).
 Não há CNPJ nem MEI no rodapé porque ainda não existem.
 
-Preços, prazos de pagamento e garantias não aparecem na página, de propósito.
+Preços, prazos e condições aparecem na página: veja "Preços".
 
 ## Como funciona
 
@@ -52,14 +52,20 @@ Preços, prazos de pagamento e garantias não aparecem na página, de propósito
 - **Segurança:** a página usa uma política de conteúdo (CSP) restrita, sem scripts ou estilos inline, e
   monta mensagens com `textContent`.
 
-## Botão "Comprar" dos projetos
+## Botão "Quero um site assim" dos projetos
 
-Todo card tem `<a data-buy href="#contato" data-i18n="link.buy">Comprar</a>` em `.case-links`. Card novo também leva o botão.
+Todo card tem `<a data-buy href="#contato" data-i18n="link.buy">Quero um site assim</a>` em `.case-links` (nos sistemas, `link.buySys` e "Quero um sistema assim"). Card novo também leva o botão.
 Ele abre o WhatsApp com a mensagem pronta (`buy.msg` no `i18n.js`), o nome do projeto e o link dele, como `/#case-8`, que abre o
 site já na aba certa. O número fica em `WHATSAPP`, em `assets/js/main.js`, só com dígitos (55 + DDD + número). Sem número, ou sem
-JavaScript, o botão leva ao formulário. Não há preço nem pagamento no site.
+JavaScript, o botão leva ao formulário. O site não recebe pagamento.
 
 O botão de WhatsApp do topo (`#whats-btn`) usa o mesmo número, com a mensagem `whats.msg` do `i18n.js`.
+
+## Preços
+
+Os valores e prazos ficam na seção `#precos` do `index.html` e se repetem em `plan1` a `plan3` e `faq1.a` no `i18n.js` (inglês), na resposta
+"Quanto custa um site?" e na descrição da página (`meta.desc` e `og:description`). Ao mudar um preço, troque em todos e no teste `prices:`.
+Os prazos são em dias úteis. As condições (rodadas de alteração, hospedagem, pagamento e suporte) ficam em `inc3` a `inc6` e em `faq7` a `faq10`.
 
 ## Formulário (Formspree)
 

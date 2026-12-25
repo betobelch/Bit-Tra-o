@@ -7,7 +7,7 @@
   // O domínio formspree.io já está liberado em "connect-src" na tag de CSP do index.html.
   var FORM_ENDPOINT = 'https://formspree.io/f/moejlkky';
 
-  // WhatsApp que recebe as mensagens do botão do topo e dos "Comprar", só números: 55 + DDD + número.
+  // WhatsApp que recebe as mensagens do botão do topo e dos "Quero um site assim", só números: 55 + DDD + número.
   // Se ficar vazio, os botões levam ao formulário de contato.
   var WHATSAPP = '5511912100452';
 
@@ -141,7 +141,7 @@
     openFromHash();
   });
 
-  // WhatsApp com mensagem pronta: o botão do topo e os "Comprar", que levam também o link do projeto
+  // WhatsApp com mensagem pronta: o botão do topo e os "Quero um site assim", que levam também o link do projeto
   if (WHATSAPP) {
     var siteUrl = document.querySelector('link[rel="canonical"]').href;
     var linkWhats = function (a, text) {
@@ -151,6 +151,9 @@
     };
     var setWhatsLinks = function () {
       if ($('whats-btn')) linkWhats($('whats-btn'), BT.t('whats.msg'));
+      Array.prototype.forEach.call(document.querySelectorAll('[data-plan]'), function (a) {
+        linkWhats(a, BT.t('plan.msg').replace('{plano}', a.closest('.plan').querySelector('h3').textContent));
+      });
       Array.prototype.forEach.call(document.querySelectorAll('[data-buy]'), function (a) {
         var card = a.closest('.case');
         linkWhats(a, BT.t('buy.msg').replace('{projeto}', card.querySelector('h4').textContent) + '\n' + siteUrl + '#' + card.id);
