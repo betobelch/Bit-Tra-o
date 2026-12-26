@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Próximo Busão: ônibus de São Paulo ao vivo</title>
+    <meta
+      name="description"
+      content="Acompanhe os ônibus de uma linha de São Paulo no mapa, a previsão em cada parada e o intervalo entre eles."
+    />
+    <link rel="icon" href="icone.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="leaflet/leaflet.css" />
+    <link rel="stylesheet" href="estilo.css" />
+    <script src="leaflet/leaflet.js" defer></script>
+    <script src="app.js" type="module"></script>
+  <meta name="robots" content="noindex">
+<link rel="stylesheet" href="/demos/demo.css">
+</head>
+  <body>
+<div class="bt-demo" role="note"><a href="/#cases">← Bit &amp; Traço</a><span>Demonstração · dados fictícios</span></div>
+    <a class="pular" href="#painel">Pular para a busca</a>
+    <main id="painel">
+      <header>
+        <h1>Próximo Busão</h1>
+        <a href="https://github.com/betobelch/proximo-busao">Código e API</a>
+      </header>
+      <p id="demo" class="demo" hidden>Demonstração: os ônibus e os horários são simulados.</p>
+
+      <form id="busca" role="search">
+        <label for="termo">Linha, bairro ou terminal</label>
+        <div class="campo">
+          <input
+            id="termo"
+            name="termo"
+            type="search"
+            autocomplete="off"
+            minlength="2"
+            maxlength="80"
+            required
+          />
+          <button type="submit">Buscar</button>
+        </div>
+        <p id="exemplos" hidden>
+          Experimente <button type="button" class="texto">875A-10</button> ou
+          <button type="button" class="texto">Terminal Lapa</button>
+        </p>
+      </form>
+      <p id="aviso" role="status"></p>
+      <ul id="resultados" class="letreiros"></ul>
+
+      <section id="linha" aria-labelledby="titulo-linha" hidden>
+        <div class="letreiro grande">
+          <h2 id="titulo-linha"><span id="numero"></span> <span id="destino"></span></h2>
+        </div>
+        <p class="origem">
+          <span id="origem"></span>
+          <button id="inverter" type="button" class="texto">Ver sentido contrário</button>
+        </p>
+        <p id="situacao" class="situacao"></p>
+
+        <div class="abas" role="group" aria-label="O que mostrar da linha">
+          <button type="button" data-aba="paradas" aria-pressed="true">Paradas</button>
+          <button type="button" data-aba="intervalos" aria-pressed="false">Intervalos</button>
+        </div>
+        <ol id="paradas"></ol>
+        <div id="intervalos" hidden>
+          <div class="filtro">
+            <label for="tipo-dia">Dias</label>
+            <select id="tipo-dia">
+              <option value="todos">Todos</option>
+              <option value="util">Segunda a sexta</option>
+              <option value="sabado">Sábado</option>
+              <option value="domingo">Domingo</option>
+            </select>
+          </div>
+          <div id="grafico"></div>
+        </div>
+      </section>
+    </main>
+    <div id="mapa" role="region" aria-label="Mapa com os ônibus da linha"></div>
+    <noscript>A demonstração precisa de JavaScript.</noscript>
+  </body>
+</html>

@@ -20,6 +20,8 @@ const fontes = {
   'agendamento': join(BASE, 'Projetos/agendamento-demo'),
   'captacao-leads': join(BASE, 'Projetos/captacao-leads'),
   'leitor-notas': join(BASE, 'Projetos/leitor-notas'),
+  // Próximo Busão: a versão sem servidor sai de `npm run exportar:demo` dentro do projeto.
+  'proximo-busao': join(BASE, 'Projetos/proximo-busao/.data/demo-estatica'),
   // Coleta é Next.js: a versão estática sai de `npm run exportar:demo` dentro do projeto.
   'coleta': join(BASE, 'Projetos/coleta/apps/web/out'),
   // Aprova também: só as telas que funcionam sem servidor (revisão, comparação e referência).
@@ -29,7 +31,7 @@ const fontes = {
 const NEXT = ['coleta', 'aprova'];
 for (const [nome, pasta] of Object.entries(fontes)) {
   if (!existsSync(pasta)) {
-    const dica = NEXT.includes(nome) ? ` (rode \`npm run exportar:demo\` em Projetos/${nome})` : '';
+    const dica = [...NEXT, 'proximo-busao'].includes(nome) ? ` (rode \`npm run exportar:demo\` em Projetos/${nome})` : '';
     throw new Error(`Não achei a pasta de ${nome}: ${pasta}${dica}`);
   }
 }
@@ -67,6 +69,9 @@ cpSync(fontes['leitor-notas'], join(DEMOS, 'leitor-notas'), {
     filter: (src) => { const n = src.split(/[\\/]/).pop(); return !IGNORAR.has(n) && !FORA.has(n); },
   });
 }
+
+// Próximo Busão: já vem pronto; leva só a licença das fontes a mais.
+cpSync(fontes['proximo-busao'], join(DEMOS, 'proximo-busao'), { recursive: true });
 
 // Apps Next.js: sem as páginas de erro do Next (o site tem a sua 404).
 for (const nome of NEXT) {

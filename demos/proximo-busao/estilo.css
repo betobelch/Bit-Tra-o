@@ -1,0 +1,462 @@
+@font-face {
+  font-family: Barlow;
+  src: url(fontes/barlow-latin-400-normal.woff2) format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: Barlow;
+  font-weight: 600;
+  src: url(fontes/barlow-latin-600-normal.woff2) format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-weight: 600;
+  src: url(fontes/barlow-condensed-latin-600-normal.woff2) format('woff2');
+  font-display: swap;
+}
+
+:root {
+  --papel: #fff;
+  --tinta: #17181a;
+  --tinta-2: #565a61;
+  --linha: #dcdee2;
+  --fundo: #f2f3f5;
+  --led: #ffb21a;
+  --painel-led: #17181a;
+  --azul: #1f6fb2;
+  --azul-escuro: #0d3b63;
+}
+
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  height: 100dvh;
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  font:
+    16px/1.45 Barlow,
+    system-ui,
+    sans-serif;
+  color: var(--tinta);
+  background: var(--papel);
+}
+main {
+  overflow-y: auto;
+  padding: 20px 24px 32px;
+  border-right: 1px solid var(--linha);
+}
+#mapa {
+  background: #e8eaed;
+  z-index: 0;
+}
+.pular {
+  position: absolute;
+  left: -999px;
+  z-index: 2;
+  background: var(--papel);
+  padding: 8px 12px;
+}
+.pular:focus {
+  left: 8px;
+  top: 8px;
+}
+:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 2px;
+}
+
+header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+}
+a {
+  color: var(--azul);
+}
+.demo {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--tinta-2);
+}
+
+form {
+  margin-top: 20px;
+}
+label {
+  font-size: 14px;
+  font-weight: 600;
+}
+.campo {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+input,
+select,
+button {
+  font: inherit;
+  color: inherit;
+}
+input {
+  flex: 1;
+  min-width: 0;
+}
+input,
+select {
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid #8b9098;
+  border-radius: 6px;
+  background: var(--papel);
+}
+button {
+  cursor: pointer;
+}
+.campo button {
+  height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--tinta);
+  color: #fff;
+  font-weight: 600;
+}
+.campo button:hover {
+  background: #33363b;
+}
+button.texto {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--azul);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#exemplos {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--tinta-2);
+}
+#aviso {
+  margin: 16px 0 0;
+}
+#aviso:empty {
+  display: none;
+}
+
+/* O letreiro de LED da frente dos ônibus. */
+.letreiros {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.letreiro {
+  display: flex;
+  gap: 14px;
+  width: 100%;
+  min-height: 48px;
+  align-items: center;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--painel-led);
+  color: var(--led);
+  text-align: left;
+  font:
+    600 20px/1.1 'Barlow Condensed',
+    'Arial Narrow',
+    sans-serif;
+}
+button.letreiro:hover {
+  background: #2b2d31;
+}
+.letreiro .num {
+  min-width: 72px;
+}
+.letreiro.grande {
+  margin-top: 20px;
+  padding: 14px 16px;
+}
+.letreiro h2 {
+  margin: 0;
+  font: inherit;
+  font-size: 30px;
+}
+#numero {
+  margin-right: 10px;
+}
+.origem {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin: 8px 0 0;
+  color: var(--tinta-2);
+}
+.origem button {
+  flex: none;
+}
+.situacao {
+  margin: 8px 0 0;
+}
+.situacao.problema {
+  padding-left: 10px;
+  border-left: 4px solid #b3261e;
+}
+
+.abas {
+  display: flex;
+  margin: 20px 0 4px;
+  border-bottom: 1px solid var(--linha);
+}
+.abas button {
+  padding: 10px 0;
+  margin-right: 24px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--tinta-2);
+}
+.abas button[aria-pressed='true'] {
+  border-color: var(--tinta);
+  color: var(--tinta);
+  font-weight: 600;
+}
+
+/* Itinerário: um fio com um ponto por parada, como nos cartazes dos pontos de ônibus. */
+#paradas {
+  list-style: none;
+  margin: 0;
+  padding: 8px 0 0;
+}
+#paradas li {
+  position: relative;
+  padding-left: 24px;
+}
+#paradas li::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--azul);
+}
+#paradas li:first-child::before {
+  top: 20px;
+}
+#paradas li:last-child::before {
+  bottom: calc(100% - 20px);
+}
+#paradas li::after {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 15px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--azul);
+  border-radius: 50%;
+  background: var(--papel);
+}
+#paradas li.aberta::after {
+  background: var(--azul);
+}
+#paradas button {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 6px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  text-align: left;
+  font-size: 15px;
+}
+#paradas button:hover {
+  background: var(--fundo);
+}
+.aberta button {
+  font-weight: 600;
+}
+.previsao {
+  padding: 0 6px 14px;
+}
+.previsao p {
+  margin: 0;
+  color: var(--tinta-2);
+}
+.previsao ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+#paradas .previsao li {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding: 5px 0;
+  border-top: 1px solid var(--linha);
+}
+#paradas .previsao li::before,
+#paradas .previsao li::after {
+  content: none;
+}
+.previsao b {
+  min-width: 62px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.previsao span {
+  color: var(--tinta-2);
+  font-size: 14px;
+}
+
+.filtro {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0;
+}
+#grafico {
+  position: relative;
+}
+#grafico h3 {
+  margin: 0;
+  font-size: 16px;
+}
+#grafico p {
+  margin: 4px 0 12px;
+  font-size: 14px;
+  color: var(--tinta-2);
+}
+#grafico svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.grade {
+  stroke: var(--linha);
+}
+.eixo {
+  fill: var(--tinta-2);
+  font-size: 12px;
+}
+.barra {
+  fill: var(--azul);
+}
+.barra.agora {
+  fill: var(--azul-escuro);
+}
+.alvo {
+  fill: transparent;
+}
+.alvo:hover {
+  fill: rgb(23 24 26 / 6%);
+}
+.dica {
+  position: absolute;
+  z-index: 1;
+  width: 176px;
+  padding: 8px 10px;
+  border-radius: 4px;
+  background: var(--tinta);
+  color: #fff;
+  font-size: 13px;
+  pointer-events: none;
+  transform: translateY(-100%);
+}
+.dica b {
+  display: block;
+  font-size: 15px;
+}
+details {
+  margin-top: 14px;
+  font-size: 14px;
+}
+summary {
+  cursor: pointer;
+  padding: 6px 0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+th,
+td {
+  padding: 5px 0;
+  border-bottom: 1px solid var(--linha);
+  text-align: right;
+  font-weight: 400;
+}
+thead th {
+  font-weight: 600;
+}
+th:first-child {
+  text-align: left;
+}
+
+.onibus {
+  display: grid;
+  place-items: center;
+  border: 2px solid #fff;
+  border-radius: 7px;
+  background: var(--painel-led);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 35%);
+}
+.onibus svg {
+  width: 16px;
+  height: 16px;
+  fill: var(--led);
+}
+.leaflet-container {
+  font: inherit;
+  font-size: 14px;
+}
+
+@media (max-width: 800px) {
+  body {
+    height: auto;
+    grid-template-columns: 1fr;
+  }
+  main {
+    overflow: visible;
+    padding: 16px;
+    border: 0;
+    order: 2;
+  }
+  #mapa {
+    position: sticky;
+    top: 0;
+    height: 42dvh;
+    z-index: 1;
+  }
+  #paradas li {
+    scroll-margin-top: 44dvh;
+  }
+}
+
+body:has(.bt-demo) {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.bt-demo {
+  grid-column: 1 / -1;
+}
+@media (max-width: 800px) {
+  body:has(.bt-demo) {
+    grid-template-rows: none;
+  }
+}

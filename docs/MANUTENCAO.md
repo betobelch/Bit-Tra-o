@@ -151,7 +151,7 @@ Enquanto `FORM_ENDPOINT` estiver vazio, o formulário valida os campos e avisa q
 
 ## Imagens dos cases
 
-Todos os 17 cards mostram um **carrossel de capturas** (1200×750, WebP): no celular dá para arrastar, e no computador as
+Todos os 18 cards mostram um **carrossel de capturas** (1200×750, WebP): no celular dá para arrastar, e no computador as
 setas ficam na barra abaixo da imagem, junto com a legenda e o contador. As setas também respondem às teclas ← e →.
 As capturas do mesmo projeto ficam numa pasta em `assets/img/cases/`:
 
@@ -166,6 +166,7 @@ As capturas do mesmo projeto ficam numa pasta em `assets/img/cases/`:
 | `aprova/` | Aprova | revisão, cliente e estúdio lado a lado, comparação, painel, comprovante, celular |
 | `leitor-notas/` | Leitor de notas | documentos, revisão com alerta, nota duplicada, histórico, celular |
 | `captacao-leads/` | Captação de leads | quadro, entrada com contato repetido, primeira resposta, arrastar, gestor, celular |
+| `proximo-busao/` | Próximo Busão | mapa, previsão, intervalos, documentação da API, celular |
 | `olmira/` | Olmira | início, loja, produto, sacola, linha completa, celular |
 | `prumo-e-cota/` | Prumo e Cota | início, simulador, estimativa, obras, antes e depois, celular |
 | `vento-leste/` | Pousada Vento Leste | início, suítes, pedido de reserva, guia, bastidores do SEO, celular |
@@ -183,7 +184,7 @@ As capturas do mesmo projeto ficam numa pasta em `assets/img/cases/`:
 
 ## Demos dos projetos
 
-A pasta `demos/` tem versões navegáveis de nove projetos, abertas pelos botões dos cards:
+A pasta `demos/` tem versões navegáveis de dez projetos, abertas pelos botões dos cards:
 
 | Endereço | De onde vem |
 |---|---|
@@ -193,6 +194,7 @@ A pasta `demos/` tem versões navegáveis de nove projetos, abertas pelos botõe
 | `/demos/agendamento/` | `Projetos/agendamento-demo` (só as páginas, `config.json`, `css/`, `js/`, `img/` e `fontes/`) |
 | `/demos/leitor-notas/` | `Projetos/leitor-notas` (sem testes, gerador e arquivos de teste) |
 | `/demos/captacao-leads/` | `Projetos/captacao-leads` (sem `testes/` e `ferramentas/`) |
+| `/demos/proximo-busao/` | `Projetos/proximo-busao/.data/demo-estatica`, gerada com `npm run exportar:demo` dentro do projeto |
 | `/demos/coleta/` | `Projetos/coleta/apps/web/out`, gerada com `npm run exportar:demo` dentro do projeto (Next.js estático) |
 | `/demos/aprova/` | `Projetos/aprova/.data/demo-estatica`, gerada com `npm run exportar:demo` dentro do projeto (Next.js estático) |
 
@@ -209,6 +211,8 @@ marca as páginas como `noindex` e tira o script inline do Barro Vivo.
   administrativa (`demo2026`) é só ilustrativa. As capturas do card foram feitas em 17/12/2026, por isso o calendário mostra dezembro.
 - **Captação de leads:** as mensagens são simuladas e os dados ficam no `localStorage` de quem visita. A CSP libera só o Chart.js 4.5.1 no jsDelivr;
   ao mudar a versão no `painel.html` do projeto, mude também em `_headers`. Capturas do card feitas em 25/12/2026.
+- **Próximo Busão:** o simulador do projeto roda no navegador, sem servidor nem token da SPTrans. A CSP libera as imagens do mapa em
+  `tile.openstreetmap.org`. O gráfico usa os 7 dias anteriores à exportação. Capturas do card feitas em 25/12/2026, com o relógio às 8h10 de uma terça.
 - **Leitor de notas:** o OCR e o leitor de PDF vêm do jsDelivr, por isso a CSP dele libera esse endereço, WebAssembly e workers `blob:`.
   Os arquivos do visitante são lidos no navegador e não são enviados. O card não tem link de código: o projeto ainda não tem repositório.
   Capturas do card feitas em 25/12/2026.
