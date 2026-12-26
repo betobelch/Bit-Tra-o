@@ -33,7 +33,7 @@ Um site de cinco páginas (Início, Projetos, Preços, Sobre mim e Contato), sem
 - **Bilíngue (PT/EN):** o português está no HTML e o inglês vem de um dicionário em JavaScript. A escolha fica salva no navegador.
 - **Tema claro/escuro** que segue o sistema e não "pisca" ao carregar.
 - **Fundo animado "design vira código":** curvas com pontos de ancoragem, como no Figma, que se encaixam numa grade e viram pixels. Tem botão de pausa e começa parado para quem pediu "reduzir movimento".
-- **Vitrine com 19 projetos em dois grupos (Sites e Sistemas próprios), em abas**, com carrossel de capturas (arrastável no celular, setas e teclado no computador).
+- **Vitrine com 20 projetos em dois grupos (Sites e Sistemas próprios), em abas**, com carrossel de capturas (arrastável no celular, setas e teclado no computador).
 - **Demos navegáveis** de onze projetos dentro do próprio site, em `/demos/`, com faixa "dados fictícios" e fora do Google (`noindex`).
 - **Formulário de contato** pelo Formspree, com campo-isca anti-spam e mensagens montadas com `textContent`.
 - **Segurança:** política de conteúdo (CSP) restrita sem scripts nem estilos inline, `frame-ancestors` por cabeçalho e uma CSP própria para cada demo.
@@ -52,7 +52,7 @@ Um site de cinco páginas (Início, Projetos, Preços, Sobre mim e Contato), sem
 
 ## Resultado
 
-- **No ar** em [any.bittracos.workers.dev](https://any.bittracos.workers.dev), com 19 projetos, 11 demos navegáveis e 5 sites publicados em endereço próprio.
+- **No ar** em [any.bittracos.workers.dev](https://any.bittracos.workers.dev), com 20 projetos, 11 demos navegáveis e 6 projetos publicados em endereço próprio.
 - **Zero dependências de execução:** o site é servido como arquivos estáticos; não há `npm install`. Um script curto em Node junta o cabeçalho e o rodapé às páginas.
 - **Teste de ponta a ponta automatizado** que confere animação, pausa, tema, idiomas, formulário (envio simulado e campo anti-spam), página 404, `_headers`, `robots.txt`, `sitemap.xml`, menu no celular (360 e 390 px), rolagem lateral, contraste e erros no console.
 - **Acessibilidade pensada desde o início:** navegação das abas por teclado (setas, Home, End), conteúdo completo sem JavaScript, respeito a "reduzir movimento" e laranja escurecido (`#C23B00`) no tema claro para atingir contraste suficiente.

@@ -151,7 +151,7 @@ Enquanto `FORM_ENDPOINT` estiver vazio, o formulário valida os campos e avisa q
 
 ## Imagens dos cases
 
-Todos os 19 cards mostram um **carrossel de capturas** (1200×750, WebP): no celular dá para arrastar, e no computador as
+Todos os 20 cards mostram um **carrossel de capturas** (1200×750, WebP): no celular dá para arrastar, e no computador as
 setas ficam na barra abaixo da imagem, junto com a legenda e o contador. As setas também respondem às teclas ← e →.
 As capturas do mesmo projeto ficam numa pasta em `assets/img/cases/`:
 
@@ -168,6 +168,7 @@ As capturas do mesmo projeto ficam numa pasta em `assets/img/cases/`:
 | `captacao-leads/` | Captação de leads | quadro, entrada com contato repetido, primeira resposta, arrastar, gestor, celular |
 | `proximo-busao/` | Próximo Busão | mapa, previsão, intervalos, documentação da API, celular |
 | `matiz/` | Matiz | prévia, contraste, daltonismo, modo escuro, exportação, celular |
+| `turno/` | Turno | quadro, pendências, trocas, painel do dia, impressão, celular (capturas de 26/12/2026; a demo abre o Worker próprio) |
 | `olmira/` | Olmira | início, loja, produto, sacola, linha completa, celular |
 | `prumo-e-cota/` | Prumo e Cota | início, simulador, estimativa, obras, antes e depois, celular |
 | `vento-leste/` | Pousada Vento Leste | início, suítes, pedido de reserva, guia, bastidores do SEO, celular |
