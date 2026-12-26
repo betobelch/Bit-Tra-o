@@ -151,7 +151,7 @@ Enquanto `FORM_ENDPOINT` estiver vazio, o formulário valida os campos e avisa q
 
 ## Imagens dos cases
 
-Todos os 18 cards mostram um **carrossel de capturas** (1200×750, WebP): no celular dá para arrastar, e no computador as
+Todos os 19 cards mostram um **carrossel de capturas** (1200×750, WebP): no celular dá para arrastar, e no computador as
 setas ficam na barra abaixo da imagem, junto com a legenda e o contador. As setas também respondem às teclas ← e →.
 As capturas do mesmo projeto ficam numa pasta em `assets/img/cases/`:
 
@@ -167,6 +167,7 @@ As capturas do mesmo projeto ficam numa pasta em `assets/img/cases/`:
 | `leitor-notas/` | Leitor de notas | documentos, revisão com alerta, nota duplicada, histórico, celular |
 | `captacao-leads/` | Captação de leads | quadro, entrada com contato repetido, primeira resposta, arrastar, gestor, celular |
 | `proximo-busao/` | Próximo Busão | mapa, previsão, intervalos, documentação da API, celular |
+| `matiz/` | Matiz | prévia, contraste, daltonismo, modo escuro, exportação, celular |
 | `olmira/` | Olmira | início, loja, produto, sacola, linha completa, celular |
 | `prumo-e-cota/` | Prumo e Cota | início, simulador, estimativa, obras, antes e depois, celular |
 | `vento-leste/` | Pousada Vento Leste | início, suítes, pedido de reserva, guia, bastidores do SEO, celular |
@@ -184,7 +185,7 @@ As capturas do mesmo projeto ficam numa pasta em `assets/img/cases/`:
 
 ## Demos dos projetos
 
-A pasta `demos/` tem versões navegáveis de dez projetos, abertas pelos botões dos cards:
+A pasta `demos/` tem versões navegáveis de onze projetos, abertas pelos botões dos cards:
 
 | Endereço | De onde vem |
 |---|---|
@@ -195,6 +196,7 @@ A pasta `demos/` tem versões navegáveis de dez projetos, abertas pelos botões
 | `/demos/leitor-notas/` | `Projetos/leitor-notas` (sem testes, gerador e arquivos de teste) |
 | `/demos/captacao-leads/` | `Projetos/captacao-leads` (sem `testes/` e `ferramentas/`) |
 | `/demos/proximo-busao/` | `Projetos/proximo-busao/.data/demo-estatica`, gerada com `npm run exportar:demo` dentro do projeto |
+| `/demos/matiz/` | `Projetos/matiz/dist`, gerada com `npm run build` dentro do projeto (Vite) |
 | `/demos/coleta/` | `Projetos/coleta/apps/web/out`, gerada com `npm run exportar:demo` dentro do projeto (Next.js estático) |
 | `/demos/aprova/` | `Projetos/aprova/.data/demo-estatica`, gerada com `npm run exportar:demo` dentro do projeto (Next.js estático) |
 
@@ -213,8 +215,10 @@ marca as páginas como `noindex` e tira o script inline do Barro Vivo.
   ao mudar a versão no `painel.html` do projeto, mude também em `_headers`. Capturas do card feitas em 25/12/2026.
 - **Próximo Busão:** o simulador do projeto roda no navegador, sem servidor nem token da SPTrans. A CSP libera as imagens do mapa em
   `tile.openstreetmap.org`. O gráfico usa os 7 dias anteriores à exportação. Capturas do card feitas em 25/12/2026, com o relógio às 8h10 de uma terça.
+- **Matiz:** roda inteiro no navegador e guarda as paletas no `localStorage`. Não leva a faixa do topo, porque ocupa a altura toda da tela. A CSP é a
+  mesma de `public/_headers` do projeto; se mudar uma, mude a outra. Capturas do card feitas em 26/12/2026.
 - **Leitor de notas:** o OCR e o leitor de PDF vêm do jsDelivr, por isso a CSP dele libera esse endereço, WebAssembly e workers `blob:`.
-  Os arquivos do visitante são lidos no navegador e não são enviados. O card não tem link de código: o projeto ainda não tem repositório.
+  Os arquivos do visitante são lidos no navegador e não são enviados.
   Capturas do card feitas em 25/12/2026.
 - **Coleta:** é um app Next.js. Antes de `node tools/montar-demos.mjs`, rode `npm run exportar:demo` em `Projetos/coleta`.
   A ferramenta não injeta a faixa nem o `noindex` no HTML dele (o React recusaria HTML a mais ao hidratar): os dois já vêm

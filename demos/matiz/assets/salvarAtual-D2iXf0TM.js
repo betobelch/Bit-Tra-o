@@ -1,0 +1,1 @@
+import{F as e,I as t,N as n,h as r}from"./jsx-runtime-bX-iB6lq.js";function i(){let{atual:i}=r.getState(),a=n(i);return a.ok?e(`Paleta ${i.nome||`sem nome`} salva neste navegador`):t(a.erro),a.ok}export{i as t};

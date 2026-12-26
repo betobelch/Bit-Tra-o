@@ -22,6 +22,8 @@ const fontes = {
   'leitor-notas': join(BASE, 'Projetos/leitor-notas'),
   // Próximo Busão: a versão sem servidor sai de `npm run exportar:demo` dentro do projeto.
   'proximo-busao': join(BASE, 'Projetos/proximo-busao/.data/demo-estatica'),
+  // Matiz: o build de `npm run build` dentro do projeto.
+  'matiz': join(BASE, 'Projetos/matiz/dist'),
   // Coleta é Next.js: a versão estática sai de `npm run exportar:demo` dentro do projeto.
   'coleta': join(BASE, 'Projetos/coleta/apps/web/out'),
   // Aprova também: só as telas que funcionam sem servidor (revisão, comparação e referência).
@@ -73,6 +75,13 @@ cpSync(fontes['leitor-notas'], join(DEMOS, 'leitor-notas'), {
 // Próximo Busão: já vem pronto; leva só a licença das fontes a mais.
 cpSync(fontes['proximo-busao'], join(DEMOS, 'proximo-busao'), { recursive: true });
 
+// Matiz: o _headers do projeto fica de fora (o do site já traz a CSP da demo). Sem faixa: o app ocupa a tela toda.
+cpSync(fontes['matiz'], join(DEMOS, 'matiz'), { recursive: true, filter: (src) => !src.endsWith('_headers') });
+{
+  const f = join(DEMOS, 'matiz', 'index.html');
+  writeFileSync(f, readFileSync(f, 'utf8').replace('</head>', '  <meta name="robots" content="noindex" />\n  </head>'));
+}
+
 // Apps Next.js: sem as páginas de erro do Next (o site tem a sua 404).
 for (const nome of NEXT) {
   const FORA = new Set(['404', '404.html', '_not-found']);
@@ -114,7 +123,7 @@ function paginas(pasta) {
 
 let total = 0;
 // Os apps Next.js ficam de fora: o React recusaria HTML a mais ao hidratar.
-for (const nome of Object.keys(fontes).filter((n) => !NEXT.includes(n))) {
+for (const nome of Object.keys(fontes).filter((n) => !NEXT.includes(n) && n !== 'matiz')) {
   for (const f of paginas(join(DEMOS, nome))) {
     let html = readFileSync(f, 'utf8');
     if (!/<\/head>/i.test(html) || !/<body[^>]*>/i.test(html)) throw new Error(`Página sem <head> ou <body>: ${f}`);

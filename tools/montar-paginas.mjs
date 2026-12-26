@@ -14,7 +14,7 @@ const PAGINAS = [
   { fonte: 'inicio', caminho: '/', titulo: 'Bit & Traço — desenvolvimento web e software',
     descricao: 'Roberto Belchior, desenvolvedor web em São Paulo. Sites a partir de R$ 450, lojas virtuais e sistemas, do primeiro rascunho ao ar.' },
   { fonte: 'projetos', caminho: '/projetos/', titulo: 'Projetos — Bit & Traço',
-    descricao: 'Veja 18 sites, lojas virtuais e sistemas criados por Roberto Belchior. A maioria tem uma versão que você abre e testa no navegador.' },
+    descricao: 'Veja 19 sites, lojas virtuais e sistemas criados por Roberto Belchior. A maioria tem uma versão que você abre e testa no navegador.' },
   { fonte: 'precos', caminho: '/precos/', titulo: 'Preços e prazos — Bit & Traço',
     descricao: 'Site a partir de R$ 450, loja virtual a partir de R$ 1.250 e sistema a partir de R$ 2.100. Veja prazos, formas de pagamento e perguntas frequentes.' },
   { fonte: 'sobre', caminho: '/sobre/', titulo: 'Sobre mim — Bit & Traço',

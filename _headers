@@ -62,6 +62,11 @@
   ! Content-Security-Policy
   Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org; font-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
 
+# Matiz: calcula o contraste e lê imagens em workers próprios; blob: é para mostrar a imagem escolhida, que não sai do navegador.
+/demos/matiz/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'
+
 # Enquanto o site usa só o endereço bitetraco.pages.dev, ele pode aparecer no Google.
 # Quando houver domínio próprio, tire o "# " das linhas abaixo para manter os endereços *.pages.dev
 # fora do Google (e configure o redirecionamento para o domínio; veja o README).

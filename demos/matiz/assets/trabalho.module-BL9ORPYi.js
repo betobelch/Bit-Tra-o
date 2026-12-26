@@ -1,0 +1,1 @@
+var e={salvar:`_salvar_v7289_1`,lista:`_lista_v7289_19`,fita:`_fita_v7289_27`,nome:`_nome_v7289_36`,nota:`_nota_v7289_39`,botoes:`_botoes_v7289_43`,atalhos:`_atalhos_v7289_47`,caixa:`_caixa_v7289_67`};export{e as t};
