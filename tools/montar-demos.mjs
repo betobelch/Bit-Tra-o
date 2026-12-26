@@ -20,6 +20,7 @@ const fontes = {
   'agendamento': join(BASE, 'Projetos/agendamento-demo'),
   'captacao-leads': join(BASE, 'Projetos/captacao-leads'),
   'leitor-notas': join(BASE, 'Projetos/leitor-notas'),
+  'olmira-nuvemshop': join(BASE, 'Projetos/olmira-nuvemshop'),
   // Próximo Busão: a versão sem servidor sai de `npm run exportar:demo` dentro do projeto.
   'proximo-busao': join(BASE, 'Projetos/proximo-busao/.data/demo-estatica'),
   // Matiz: o build de `npm run build` dentro do projeto.
@@ -70,6 +71,11 @@ cpSync(fontes['leitor-notas'], join(DEMOS, 'leitor-notas'), {
     recursive: true,
     filter: (src) => { const n = src.split(/[\\/]/).pop(); return !IGNORAR.has(n) && !FORA.has(n); },
   });
+}
+
+// Olmira para Nuvemshop: só o que a prévia usa (sem guia, testes e ferramentas).
+for (const n of ['index.html', 'loja.js', 'regras.js', 'estilo.css', 'catalogo.json', 'imagens', 'fontes']) {
+  cpSync(join(fontes['olmira-nuvemshop'], n), join(DEMOS, 'olmira-nuvemshop', n), { recursive: true });
 }
 
 // Próximo Busão: já vem pronto; leva só a licença das fontes a mais.

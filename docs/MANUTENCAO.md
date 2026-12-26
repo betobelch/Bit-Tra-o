@@ -151,7 +151,7 @@ Enquanto `FORM_ENDPOINT` estiver vazio, o formulário valida os campos e avisa q
 
 ## Imagens dos cases
 
-Todos os 21 cards mostram um **carrossel de capturas** (1200×750, WebP): no celular dá para arrastar, e no computador as
+Todos os 22 cards mostram um **carrossel de capturas** (1200×750, WebP): no celular dá para arrastar, e no computador as
 setas ficam na barra abaixo da imagem, junto com a legenda e o contador. As setas também respondem às teclas ← e →.
 As capturas do mesmo projeto ficam numa pasta em `assets/img/cases/`:
 
@@ -171,6 +171,7 @@ As capturas do mesmo projeto ficam numa pasta em `assets/img/cases/`:
 | `turno/` | Turno | quadro, pendências, trocas, painel do dia, impressão, celular (capturas de 26/12/2026; a demo abre o Worker próprio) |
 | `turno-api/` | Turno API | conflito entre gestores, histórico, documentação da API, celular (capturas de 26/12/2026, do front ligado ao servidor local; sem demo no ar) |
 | `olmira/` | Olmira | início, loja, produto, sacola, linha completa, celular |
+| `olmira-nuvemshop/` | Olmira para Nuvemshop | início, filtros, produto, cupom, promoção, celular (de `docs/` do projeto) |
 | `prumo-e-cota/` | Prumo e Cota | início, simulador, estimativa, obras, antes e depois, celular |
 | `vento-leste/` | Pousada Vento Leste | início, suítes, pedido de reserva, guia, bastidores do SEO, celular |
 | `varanda/` | Varanda Consultoria | início, serviços, evento, inscrição, bastidores do SEO, celular |
@@ -187,7 +188,7 @@ As capturas do mesmo projeto ficam numa pasta em `assets/img/cases/`:
 
 ## Demos dos projetos
 
-A pasta `demos/` tem versões navegáveis de onze projetos, abertas pelos botões dos cards:
+A pasta `demos/` tem versões navegáveis de doze projetos, abertas pelos botões dos cards:
 
 | Endereço | De onde vem |
 |---|---|
@@ -198,6 +199,7 @@ A pasta `demos/` tem versões navegáveis de onze projetos, abertas pelos botõe
 | `/demos/leitor-notas/` | `Projetos/leitor-notas` (sem testes, gerador e arquivos de teste) |
 | `/demos/captacao-leads/` | `Projetos/captacao-leads` (sem `testes/` e `ferramentas/`) |
 | `/demos/proximo-busao/` | `Projetos/proximo-busao/.data/demo-estatica`, gerada com `npm run exportar:demo` dentro do projeto |
+| `/demos/olmira-nuvemshop/` | `Projetos/olmira-nuvemshop` (só a prévia: página, `catalogo.json`, imagens e fontes). Quando a loja existir na Nuvemshop, trocar o link do card por ela |
 | `/demos/matiz/` | `Projetos/matiz/dist`, gerada com `npm run build` dentro do projeto (Vite) |
 | `/demos/coleta/` | `Projetos/coleta/apps/web/out`, gerada com `npm run exportar:demo` dentro do projeto (Next.js estático) |
 | `/demos/aprova/` | `Projetos/aprova/.data/demo-estatica`, gerada com `npm run exportar:demo` dentro do projeto (Next.js estático) |

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olmira: prévia de loja virtual</title>
+<meta name="description" content="Prévia navegável de uma loja demonstrativa de cosméticos, com cupons, promoção, filtros e frete simulados.">
+<link rel="icon" href="imagens/marca/favicon.png">
+<link rel="preload" href="fontes/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/demos/demo.css">
+</head>
+<body>
+<div class="bt-demo" role="note"><a href="/#cases">← Bit &amp; Traço</a><span>Demonstração · dados fictícios</span></div>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<p class="aviso">Loja demonstrativa: nenhum pedido será entregue.</p>
+<header class="topo">
+  <a class="logo" href="#/"><img src="imagens/marca/logo.png" width="718" height="111" alt="Olmira, página inicial"></a>
+  <nav aria-label="Principal">
+    <a href="#/catalogo">Catálogo</a>
+    <a href="#/catalogo/kits">Kits</a>
+    <a href="#/sobre">Sobre</a>
+  </nav>
+  <button type="button" class="botao-carrinho" id="abrir-carrinho">Carrinho (<span id="contador">0</span>)</button>
+</header>
+<main id="conteudo" tabindex="-1"><noscript><p class="vazio">Esta prévia precisa de JavaScript para mostrar os produtos.</p></noscript></main>
+<footer>
+  <p><strong>Olmira</strong><br>Loja demonstrativa. Marca e produtos fictícios. Nenhum pedido será entregue.</p>
+  <nav aria-label="Rodapé">
+    <a href="#/sobre">Sobre</a>
+    <button type="button" class="como-link" data-zap="">Tire sua dúvida</button>
+    <a href="https://any.bittracos.workers.dev/contato/">Quero uma loja assim</a>
+  </nav>
+</footer>
+<dialog id="carrinho" aria-labelledby="titulo-carrinho">
+  <div class="cabeca"><h2 id="titulo-carrinho">Carrinho</h2><button type="button" class="como-link" data-fechar>Fechar</button></div>
+  <div id="itens"></div>
+</dialog>
+<dialog id="mensagem" aria-labelledby="titulo-mensagem">
+  <div class="cabeca"><h2 id="titulo-mensagem"></h2><button type="button" class="como-link" data-fechar>Fechar</button></div>
+  <div id="texto-mensagem"></div>
+</dialog>
+<p class="so-leitor" role="status" id="status"></p>
+<script type="module" src="loja.js"></script>
+</body>
+</html>
