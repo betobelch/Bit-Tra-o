@@ -465,7 +465,7 @@
     'inc4': 'Payment in two parts: 30% when I present the project and 70% on final delivery.',
     'inc5': 'Two rounds of changes included. Further rounds are charged separately.',
     'inc6': 'Hosting and the domain are not in the starting price: they go into the quote, if you want, or are paid separately.',
-    'about.photo.alt': 'Roberto Belchior in a white shirt, black tie and glasses, in a mirror photo.',
+    'about.photo.alt': 'Roberto Belchior, with dark curly hair and a black T-shirt, in a portrait against a dark grey background.',
     'about.d2': 'The 22 projects on this site are mine, from a store with 3D products to an assistant that books appointments. Open them, try them and see how I work before you hire me.',
     'about.d3': 'I take care of what your customers notice: pages that load fast, are easy to use on a phone and are clear to someone who has never heard of you.',
     'faq7.q': 'What payment methods do you accept?',
