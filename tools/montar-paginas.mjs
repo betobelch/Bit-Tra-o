@@ -12,11 +12,11 @@ const URL_SITE = 'https://any.bittracos.workers.dev';
 // Ao criar ou renomear uma página, atualize também sitemap.xml, o menu em paginas/_base.html e as traduções.
 const PAGINAS = [
   { fonte: 'inicio', caminho: '/', titulo: 'Bit & Traço — desenvolvimento web e software',
-    descricao: 'Roberto Belchior, desenvolvedor web em São Paulo. Sites a partir de R$ 450, lojas virtuais e sistemas, do primeiro rascunho ao ar.' },
+    descricao: 'Roberto Belchior, desenvolvedor web em São Paulo. Sites a partir de R$ 890, lojas virtuais e sistemas, do primeiro rascunho ao ar.' },
   { fonte: 'projetos', caminho: '/projetos/', titulo: 'Projetos — Bit & Traço',
     descricao: 'Veja 22 sites, lojas virtuais e sistemas criados por Roberto Belchior. A maioria tem uma versão que você abre e testa no navegador.' },
   { fonte: 'precos', caminho: '/precos/', titulo: 'Preços e prazos — Bit & Traço',
-    descricao: 'Site a partir de R$ 450, loja virtual a partir de R$ 1.250 e sistema a partir de R$ 2.100. Veja prazos, formas de pagamento e perguntas frequentes.' },
+    descricao: 'Site a partir de R$ 890, loja virtual a partir de R$ 1.250 e sistema a partir de R$ 2.100. Veja prazos, formas de pagamento e perguntas frequentes.' },
   { fonte: 'sobre', caminho: '/sobre/', titulo: 'Sobre mim — Bit & Traço',
     descricao: 'Roberto Belchior, desenvolvedor web e software em São Paulo. Conheça as quatro etapas de um projeto, da conversa à entrega.' },
   { fonte: 'contato', caminho: '/contato/', titulo: 'Contato — Bit & Traço',
