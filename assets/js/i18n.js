@@ -85,7 +85,6 @@
     'link.buy': 'I want a site like this',
     'link.demo': 'Live demo',
     'link.site': 'Visit the site ↗',
-    'link.github': 'Code on GitHub ↗',
     'carousel.prev': 'Previous image',
     'carousel.next': 'Next image',
     'tag.ai': 'AI',

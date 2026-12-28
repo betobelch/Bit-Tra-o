@@ -187,8 +187,6 @@ main > .section:first-child { border-top: 0; padding-top: clamp(48px, 7vw, 88px)
 .case-body p:not(.case-kind) { margin-top: 18px; max-width: 46ch; }
 .case-body .tags { margin-top: auto; padding-top: 24px; }
 .case-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-.code-link { align-self: center; padding: 8px 4px; color: var(--muted); font-size: .875rem; text-decoration: underline; text-underline-offset: 3px; }
-.code-link:hover { color: var(--accent-text); }
 @keyframes case-in { from { opacity: 0; } to { opacity: 1; } }
 
 /* carrossel de capturas: arrastar no celular, setas na barra de baixo */

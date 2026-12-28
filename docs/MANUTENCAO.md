@@ -235,8 +235,8 @@ marca as páginas como `noindex` e tira o script inline do Barro Vivo.
 - **Sites em endereço próprio:** Olmira, Prumo e Cota, Pousada Vento Leste, Varanda Consultoria e Nuvale não ficam em `demos/`. Cada um tem o seu
   Worker (`olmira`, `prumo-e-cota`, `pousada-vento-leste`, `varanda-consultoria`) e o botão do card abre o endereço dele em outra aba.
   Os quatro têm repositório público no GitHub com o mesmo nome do Worker. Capturas dos cards da pousada e da consultoria refeitas em 25/12/2026.
-- **Sem link:** o auditor, porque o repositório
-  dele (`betobelch/auditor-sites`) é privado.
+- **Sem links do GitHub:** desde 28/12/2026 nenhum card leva ao código, e o teste confere isso. O auditor, a Lia 2.0 e a Turno API
+  não têm demo pública, então ficam só com o botão "Quero um sistema assim".
 - O endereço `any.bittracos.workers.dev` também aparece em `tools/montar-demos.mjs` (`URL_SITE`): troque quando houver domínio.
 
 ## Quando comprar o domínio
