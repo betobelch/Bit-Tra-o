@@ -65,7 +65,7 @@
 # Próximo Busão: o Leaflet posiciona o mapa com estilos inline, e as imagens do mapa vêm do OpenStreetMap.
 /demos/proximo-busao/*
   ! Content-Security-Policy
-  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org; font-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self'; font-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
 
 # Matiz: calcula o contraste e lê imagens em workers próprios; blob: é para mostrar a imagem escolhida, que não sai do navegador.
 /demos/matiz/*

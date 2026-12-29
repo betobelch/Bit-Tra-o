@@ -34,9 +34,12 @@ async function buscar(termo) {
   $('resultados').replaceChildren();
   $('aviso').textContent = 'Buscando…';
   try {
-    const { dados } = await api(`/linhas?porPagina=30&busca=${encodeURIComponent(termo)}`);
+    const { dados, meta } = await api(`/linhas?porPagina=100&busca=${encodeURIComponent(termo)}`);
+    const { total } = meta.paginacao;
     $('aviso').textContent = dados.length
-      ? ''
+      ? total > dados.length
+        ? `Mostrando ${dados.length} de ${total} resultados. Escreva mais para filtrar.`
+        : ''
       : `Nenhuma linha com “${termo}”. Tente o número, como 875A, ou o nome do terminal.`;
     $('resultados').replaceChildren(
       ...dados.map((l) => {
@@ -289,10 +292,13 @@ async function mostrarIntervalos() {
   const id = atual?.id;
   if (!id) return;
   try {
+    $('grafico').setAttribute('aria-busy', 'true');
     const { dados, meta } = await api(`/linhas/${id}/intervalos?tipoDia=${$('tipo-dia').value}`);
     if (atual?.id === id) desenharIntervalos($('grafico'), dados, meta.simulado);
   } catch (e) {
     $('grafico').textContent = e.message;
+  } finally {
+    $('grafico').removeAttribute('aria-busy');
   }
 }
 $('tipo-dia').addEventListener('change', () => void mostrarIntervalos());

@@ -221,7 +221,7 @@ marca as páginas como `noindex` e tira o script inline do Barro Vivo.
   administrativa (`demo2026`) é só ilustrativa. As capturas do card foram feitas em 17/12/2026, por isso o calendário mostra dezembro.
 - **Captação de leads:** as mensagens são simuladas e os dados ficam no `localStorage` de quem visita. A CSP libera só o Chart.js 4.5.1 no jsDelivr;
   ao mudar a versão no `painel.html` do projeto, mude também em `_headers`. Capturas do card feitas em 25/12/2026.
-- **Próximo Busão:** o simulador do projeto roda no navegador, sem servidor nem token da SPTrans. A CSP libera as imagens do mapa em
+- **Próximo Busão:** o simulador do projeto roda no navegador, sem servidor nem token da SPTrans. São 226 linhas; cada uma é baixada de `linhas/` ao abrir, por isso a CSP tem `connect-src`. A CSP libera as imagens do mapa em
   `tile.openstreetmap.org`. O gráfico usa os 7 dias anteriores à exportação. Capturas do card feitas em 25/12/2026, com o relógio às 8h10 de uma terça.
 - **Matiz:** roda inteiro no navegador e guarda as paletas no `localStorage`. Não leva a faixa do topo, porque ocupa a altura toda da tela. A CSP é a
   mesma de `public/_headers` do projeto; se mudar uma, mude a outra. Capturas do card feitas em 26/12/2026.

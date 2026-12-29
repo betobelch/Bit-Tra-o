@@ -333,7 +333,7 @@
     'case19.s5.c': 'On a phone',
     'case19.s5.alt': 'Three phone screens: a search for Terminal Lapa, arrivals at a stop on Avenida Paulista and the chart of time between buses.',
     'case19.kind': 'São Paulo buses on the map, live',
-    'case19.d': 'Pick a line, watch its buses move on the map and see how many minutes are left at each stop. It also sends a Telegram message when the bus is close and shows which hours have the longest wait. The same base works for tracking deliveries, teams or fleets. In the demo, the São Paulo lines and stops are real and the buses are simulated.',
+    'case19.d': 'Pick a line, watch its buses move on the map and see how many minutes are left at each stop. It also sends a Telegram message when the bus is close and shows which hours have the longest wait. The same base works for tracking deliveries, teams or fleets. The demo has 226 São Paulo lines, with real stops and simulated buses.',
     'case20.shots': 'Matiz screenshots',
     'case20.s1.c': 'The brand color becomes a scale, with a live preview',
     'case20.s1.alt': 'The Matiz screen: on the left, eleven wine shades generated from #7A2553 and the lightness, saturation and hue controls; on the right, a fictional orders dashboard painted with those colors.',
