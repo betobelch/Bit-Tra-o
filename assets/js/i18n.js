@@ -74,7 +74,7 @@
     'cases.sistemas': 'My own systems',
     'cases.sistemas.lead': 'Tools that take repetitive work off your day. Pick one from the tabs.',
     'cases.sites': 'Websites',
-    'cases.sites.lead': 'Pick one from the tabs. I start with the three that best show what is possible.',
+    'cases.sites.lead': 'Pick one from the tabs. I start with the four that best show what is possible.',
     'cases.sites.all': 'See all 13 websites',
     'cases.sistemas.all': 'See all 11 systems',
     'tag.tool': 'tool',
