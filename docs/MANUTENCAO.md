@@ -46,7 +46,7 @@ Tudo abaixo foi proposto como exemplo e precisa da sua aprovação antes de publ
 | Textos em português e inglês | `paginas/` (atributos `data-i18n`) e `assets/js/i18n.js` (objeto `EN`) |
 
 Já definidos: nome **Bit & Traço**, formulário no Formspree (`FORM_ENDPOINT` em `assets/js/main.js`), e-mail **bittracos@gmail.com** (`paginas/contato.html`, `id="email-addr"`),
-Instagram **@bit_tracos** (contato e rodapé) e a foto `assets/img/roberto.webp` (`paginas/sobre.html`).
+Instagram **@bit_tracos** (contato e rodapé) e a foto `assets/img/roberto.webp`, 800×800 (`paginas/sobre.html`).
 Não há CNPJ nem MEI no rodapé porque ainda não existem.
 
 Preços, prazos e condições aparecem em `/precos/`: veja "Preços".
@@ -68,6 +68,8 @@ Preços, prazos e condições aparecem em `/precos/`: veja "Preços".
   as outras. Ao adicionar um projeto, atualize o número no botão (`cases.sites.all` e `cases.sistemas.all`, PT e EN) e o total em `home.all`, `about.d2` e na descrição de `/projetos/`.
 - **Cores:** variáveis no começo de `assets/css/styles.css`. O laranja é `#FF5A1F`. No tema claro, textos
   em laranja usam `#C23B00` porque o laranja puro não tem contraste suficiente sobre branco (3,1:1).
+- **Onde o laranja entra:** no botão principal, na aba e no item de menu ativos, nos passos de "Como trabalho" e na curva. Setas, etiquetas e o
+  WhatsApp do cabeçalho são neutros. A curva do fundo só aparece na abertura e na chamada do fim (no computador): as outras seções têm fundo sólido.
 - **Fontes:** TeX Gyre Adventor (texto) e Latin Modern Mono (detalhes), em `assets/fonts/`, com a licença
   em `assets/fonts/LICENSES.txt`.
 - **Segurança:** a página usa uma política de conteúdo (CSP) restrita, sem scripts ou estilos inline, e

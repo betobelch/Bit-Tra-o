@@ -22,9 +22,9 @@
 
   // curvas cinza (desenho) e a curva laranja (a principal)
   var curves = [
-    { amp: 0.070, k: 1.15, sp: 0.35, ph: 0.0, off: -0.15, a: 0.30, lw: 1.25 },
-    { amp: 0.085, k: 0.90, sp: -0.28, ph: 1.7, off: -0.05, a: 0.24, lw: 1.25 },
-    { amp: 0.060, k: 1.50, sp: 0.42, ph: 3.1, off: 0.08, a: 0.20, lw: 1.25 },
+    { amp: 0.070, k: 1.15, sp: 0.35, ph: 0.0, off: -0.01, a: 0.30, lw: 1.25 },
+    { amp: 0.085, k: 0.90, sp: -0.28, ph: 1.7, off: 0.03, a: 0.24, lw: 1.25 },
+    { amp: 0.060, k: 1.50, sp: 0.42, ph: 3.1, off: 0.07, a: 0.20, lw: 1.25 },
     { amp: 0.100, k: 1.00, sp: 0.30, ph: 0.6, off: 0.0, a: 1.0, lw: 2.5, orange: true }
   ];
 
@@ -73,6 +73,9 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     cell = W < 700 ? 22 : 28;
     cy = H * 0.76;
+    // em telas baixas, a curva desce para não passar atrás do parágrafo da abertura
+    var lead = document.querySelector('.hero .lead');
+    if (lead) cy = Math.min(H * 0.9, Math.max(cy, lead.getBoundingClientRect().bottom + window.scrollY + H * 0.14));
     buildGrid();
     drawNow();
   }
@@ -218,13 +221,14 @@
     }
   }
 
-  // opacidade do fundo: forte na abertura do site, mais discreto ao rolar e nas páginas internas, onde há texto por cima
+  // opacidade do fundo: forte na abertura do site, mais discreto na chamada do fim da página.
+  // As seções com texto têm fundo sólido (styles.css), então a curva nunca passa atrás de um parágrafo
   var hasHero = !!document.querySelector('.hero');
   var scrollQueued = false;
   function applyScroll() {
     scrollQueued = false;
     var k = hasHero ? clamp01(window.scrollY / (H * 0.85)) : 1;
-    canvas.style.opacity = String(1 - 0.82 * k);
+    canvas.style.opacity = String(1 - 0.45 * k);
   }
   function queueScroll() {
     if (scrollQueued) return;
